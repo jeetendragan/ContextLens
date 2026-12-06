@@ -187,6 +187,10 @@ enum ContextCapture {
 
         ctx.linkURL = linkURL(at: el)
         readHovered(el, point: point, into: &ctx)
+        if ctx.hoveredWord == nil, !inWebArea(el) {
+            // Apps whose position lookup is unreliable but report bounds per range (Preview's PDFs).
+            readHoveredViaBounds(el, point: point, into: &ctx)
+        }
         if ctx.hoveredWord == nil || inWebArea(el) {
             // Chrome, Safari and Electron (Slack) expose positions through text markers instead
             // (Chrome's character-range answer points at the element's start, so markers win on web pages).
@@ -220,6 +224,7 @@ enum ContextCapture {
         guard let text = AX.string(el, kAXValueAttribute), !text.isEmpty, text.count <= 3000 else { return }
         let ns = text as NSString
         var hitRange: NSRange?
+        var best = CGFloat.greatestFiniteMagnitude
         var checked = 0
         ns.enumerateSubstrings(in: NSRange(location: 0, length: ns.length), options: .byWords) { _, r, _, stop in
             checked += 1
@@ -229,10 +234,11 @@ enum ContextCapture {
                   let b = AX.param(el, kAXBoundsForRangeParameterizedAttribute, rv),
                   CFGetTypeID(b) == AXValueGetTypeID() else { stop.pointee = true; return }
             var rect = CGRect.zero
+            // Word boxes can overlap the next line (PDFs): of the boxes holding the point, take the closest.
             if AXValueGetValue(b as! AXValue, .cgRect, &rect), rect.width > 0,
                rect.insetBy(dx: -2, dy: -2).contains(point) {
-                hitRange = r
-                stop.pointee = true
+                let d = abs(rect.midY - point.y) * 2 + abs(rect.midX - point.x)
+                if d < best { best = d; hitRange = r }
             }
         }
         guard let r = hitRange else { return }
@@ -310,7 +316,7 @@ enum ContextCapture {
         guard AXValueGetValue(rangeRef as! AXValue, .cfRange, &r), r.location >= 0 else { return }
         // Chrome answers this with the element's start, wherever the pointer is. Check the character's
         // bounds when the app can give them, and let the text-marker path try instead if they're elsewhere.
-        var one = CFRange(location: r.location, length: max(1, r.length))
+        var one = CFRange(location: r.location, length: 1)
         if let rv = AXValueCreate(.cfRange, &one),
            let b = AX.param(el, kAXBoundsForRangeParameterizedAttribute, rv), CFGetTypeID(b) == AXValueGetTypeID() {
             var rect = CGRect.zero
