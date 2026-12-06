@@ -335,8 +335,8 @@ final class LensController {
                 stacked=\(under != nil) cards=\(self.cards.count)
                 """)
 
-            if parent != nil && ctx.selection == nil {
-                card.vm.showError("Select some text in the card first, then press \(AppSettings.shared.shortcut.label) again.")
+            if parent != nil && ctx.selection == nil && ctx.hoveredWord == nil {
+                card.vm.showError("Point at a word or select some text in the card, then press \(AppSettings.shared.shortcut.label) again.")
                 return
             }
             guard ctx.hasAnyText || ctx.screenshotJPEG != nil else {
@@ -385,6 +385,12 @@ final class LensController {
             } else if inLine.count == 1, atPoint.hoveredWord == nil {
                 ctx.linkURL = inLine[0].url
             }
+        }
+        // Nothing selected and no link: look up the word under the pointer, with its line as context.
+        if ctx.selection == nil, ctx.linkURL == nil, let w = atPoint.hoveredWord {
+            ctx.hoveredWord = w
+            ctx.hoveredSentence = atPoint.hoveredSentence
+            ctx.elementText = atPoint.elementText
         }
         return ctx
     }

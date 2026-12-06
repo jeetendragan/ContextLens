@@ -10,6 +10,7 @@ import ApplicationServices
 ///   lookup <x> <y> [bundle-id]     run a full lookup at (x, y), top-left screen coordinates;
 ///                                  with a bundle id, refuse unless that app's window is what's at (x, y)
 ///   capture <x> <y> [bundle-id]    capture only (no Claude call)
+///   probe <x> <y>                  describe the accessibility element at (x, y) and its ancestors
 ///   closeall                       close every card and preview
 /// Every command writes ~/Library/Application Support/Context Lens/debug/result.json when it is done.
 /// `Scripts/lens-debug.swift` wraps this.
@@ -63,6 +64,12 @@ enum DebugHarness {
                 }
             }
             lens?.trigger(at: point, captureOnly: cmd == "capture", openSettings: {})
+        case "probe":
+            guard parts.count == 3, let x = Double(parts[1]), let y = Double(parts[2]) else { return }
+            Task.detached {
+                let r = DebugAX.probe(CGPoint(x: x, y: y))
+                await MainActor.run { write(r) }
+            }
         case "closeall":
             lens?.closeAll()
             write(["ok": true])
@@ -103,6 +110,27 @@ enum DebugHarness {
 
 /// Finding text on screen through accessibility, for the debug harness.
 enum DebugAX {
+    static func probe(_ p: CGPoint) -> [String: Any] {
+        var hit: AXUIElement?
+        guard AXUIElementCopyElementAtPosition(AXUIElementCreateSystemWide(), Float(p.x), Float(p.y), &hit) == .success,
+              var el = hit else { return ["error": "no element"] }
+        var chain: [[String: Any]] = []
+        for _ in 0..<6 {
+            var names: CFArray?, pnames: CFArray?
+            AXUIElementCopyAttributeNames(el, &names)
+            AXUIElementCopyParameterizedAttributeNames(el, &pnames)
+            chain.append([
+                "role": AX.role(el) ?? "?", "subrole": AX.string(el, kAXSubroleAttribute) ?? "",
+                "value": String((AX.text(of: el) ?? "").prefix(120)),
+                "children": AX.children(el).count,
+                "attrs": (names as? [String]) ?? [], "params": (pnames as? [String]) ?? [],
+            ])
+            guard let parent = AX.element(el, kAXParentAttribute) else { break }
+            el = parent
+        }
+        return ["chain": chain]
+    }
+
     /// The app whose element is at a screen point (top-left coordinates).
     static func bundleAt(_ p: CGPoint) -> String? {
         var hit: AXUIElement?
