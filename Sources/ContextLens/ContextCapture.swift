@@ -290,7 +290,7 @@ enum ContextCapture {
     }
 
     /// Returns true if this is the first time we enabled it for this process.
-    private static func enableWebAccessibility(_ pid: pid_t) -> Bool {
+    static func enableWebAccessibility(_ pid: pid_t) -> Bool {
         lock.lock()
         let isNew = webEnabledPIDs.insert(pid).inserted
         lock.unlock()
