@@ -1,0 +1,9 @@
+.build/
+build/
+build.noindex/
+*.p12
+*.pem
+*.key
+anthropic-api-key
+.DS_Store
+.swiftpm/
