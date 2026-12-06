@@ -349,6 +349,29 @@ final class LensController {
         }
     }
 
+    /// Opens a card for a context that's already been read (an underlined term). `mouse` is in Cocoa coordinates.
+    func lookup(_ ctx: CapturedContext, at mouse: NSPoint, origin: pid_t?, onDone: ((LensViewModel) -> Void)? = nil) {
+        let settings = AppSettings.shared
+        guard let apiKey = settings.apiKey, !apiKey.isEmpty else { return }
+        let client = ClaudeClient(apiKey: apiKey, model: settings.model, webSearch: settings.webSearch)
+        closeUnpinned(origin: origin)
+        let card = LensCard(size: panelSize,
+                            onClose: { [weak self] in self?.close($0) },
+                            onPreview: { [weak self] in self?.preview($1, title: $2, from: $0) })
+        card.originPID = origin
+        card.vm.onDone = onDone
+        cards.append(card)
+        card.vm.showReading()
+        place(card, near: mouse, above: nil)
+        lensLog.notice("term card: \(ctx.selection ?? "-", privacy: .public)")
+        card.vm.start(context: ctx, client: client)
+    }
+
+    /// The card showing a lookup, if it's still open.
+    func hasOpenCard(summary: String) -> Bool {
+        cards.contains { ($0 as? LensCard)?.vm.contextSummary == summary && $0.panel.isVisible }
+    }
+
     /// The selection inside one of our cards, with the card's own text as context.
     private func captureFromCard(_ card: LensCard, point: CGPoint, atPoint: CapturedContext) -> CapturedContext {
         var ctx = CapturedContext()

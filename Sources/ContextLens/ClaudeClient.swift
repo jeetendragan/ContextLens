@@ -22,6 +22,7 @@ struct ClaudeClient {
 
     func stream(system: String,
                 messages: [[String: Any]],
+                overrides: [String: Any] = [:],
                 onEvent: @escaping @MainActor (StreamEvent) -> Void) async throws {
         var req = URLRequest(url: URL(string: "https://api.anthropic.com/v1/messages")!)
         req.httpMethod = "POST"
@@ -40,6 +41,7 @@ struct ClaudeClient {
             "messages": messages,
             "stream": true,
         ]
+        body.merge(overrides) { _, new in new }
         if webSearch {
             body["tools"] = [["type": Self.webSearchType(for: model), "name": "web_search", "max_uses": 3]]
         }
