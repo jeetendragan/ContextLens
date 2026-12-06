@@ -31,10 +31,14 @@ A macOS menu-bar app (Swift Package, no Xcode project). Point at any text on scr
 ## Coordinates gotcha
 `NSEvent.mouseLocation` is bottom-left origin (Cocoa); AX and CoreGraphics/ScreenCaptureKit use top-left origin of the primary display. Convert with `y = NSScreen.screens[0].frame.maxY - y`.
 
+## Testing without the hotkey (debug harness)
+- `Debug.swift`: opt-in (`defaults write com.jeet.ContextLens debugHooks -bool YES`, relaunch) distributed-notification commands: `locate|select <bundle> <text>`, `lookup|capture <x> <y> [bundle]`, `probe <x> <y>`, `closeall`. Results land in `~/Library/Application Support/Context Lens/debug/result.json`.
+- Build the driver once: `swiftc -O Scripts/lens-debug.swift -o build.noindex/lens-debug`. Then `Scripts/lens-test.sh <bundle-id> <text> [capture|lookup|select]` activates the app, finds the text via AX, runs Context Lens there, and prints the capture + card. `lookup` calls the API (costs tokens); `capture` doesn't.
+- The shell itself has no Accessibility permission; all AX work happens inside the app.
+
 ## Status / history
-- v0.1 built successfully on Jeet's Mac.
-- Fixed: Settings window opened with zero height (Form in NSHostingController had no intrinsic height) → explicit `.frame(width: 480, height: 560)` + `setContentSize`.
-- Not yet verified end-to-end: card rendering, AX capture in Chrome/Safari/Slack, screenshot path, web search citations.
+- Git repo (local only, one commit per feature). Verified by script on 2026-12-05: TextEdit (hover, selection, plain-text URLs), Safari (words, hyperlinks, URLs), Preview PDFs, cards (hover a word in a card → stacked card). Chrome hover: AX character positions often unavailable in background testing; we drop Chrome's bogus range-at-0 answer and let Claude pick from the element text. Needs a hands-on check.
+- App-specific AX quirks: Chrome and Preview answer AXRangeForPosition with 0 (validated against AXBoundsForRange; fallback = per-word bounds, closest box). Chrome hit tests can stop at containers (walk down). Safari address bar keeps focus after opening a page (ignore focused one-line fields away from the pointer).
 
 ## Next ideas
 - Cache cards per entity for instant repeat lookups.
