@@ -15,6 +15,9 @@ struct CapturedContext {
     var screenshotJPEG: Data?
     /// Set when the pointer is on a hyperlink: the hotkey opens it in a preview instead of a card.
     var linkURL: URL?
+    /// Keyboard focus is in a one-line field away from the pointer (an address or search bar):
+    /// its selection, or what ⌘C would copy from it, isn't what the user is pointing at.
+    var focusInFieldElsewhere = false
 
     var hasAnyText: Bool {
         selection != nil || hoveredWord != nil || elementText != nil || pageText != nil
@@ -96,7 +99,8 @@ enum ContextCapture {
         // through accessibility. Copy it instead (the user's clipboard is restored). Skipped for code
         // editors, which copy the whole current line when nothing is selected. With no selection, most
         // apps don't touch the clipboard, so this costs only a short wait.
-        if ctx.selection == nil, AXIsProcessTrusted(), let frontPID, !copiesLineWithoutSelection(frontPID),
+        if ctx.selection == nil, !ctx.focusInFieldElsewhere, AXIsProcessTrusted(), let frontPID,
+           !copiesLineWithoutSelection(frontPID),
            let copied = SelectionCopier.copySelection(from: frontPID) {
             ctx.selection = String(copied.prefix(2000))
         }
@@ -150,6 +154,10 @@ enum ContextCapture {
             if let f = AX.element(app, kAXFocusedUIElementAttribute) { focusedCandidates.append(f) }
         }
         for focused in focusedCandidates where !AX.isSecure(focused) {
+            if isField(focused), !contains(focused, point) {
+                ctx.focusInFieldElsewhere = true
+                continue
+            }
             var sel = AX.string(focused, kAXSelectedTextAttribute)
             if (sel ?? "").trimmed.isEmpty,
                let range = AX.param(focused, "AXSelectedTextMarkerRange", kCFNull) ?? AX.raw(focused, "AXSelectedTextMarkerRange"),
@@ -185,6 +193,20 @@ enum ContextCapture {
         }
         readSurroundings(of: el, into: &ctx)
         return ctx
+    }
+
+    private static func isField(_ el: AXUIElement) -> Bool {
+        let role = AX.role(el) ?? ""
+        return role == "AXTextField" || role == "AXComboBox" || role == "AXSearchField"
+    }
+
+    private static func contains(_ el: AXUIElement, _ p: CGPoint) -> Bool {
+        guard let pv = AX.raw(el, kAXPositionAttribute), let sv = AX.raw(el, kAXSizeAttribute),
+              CFGetTypeID(pv) == AXValueGetTypeID(), CFGetTypeID(sv) == AXValueGetTypeID() else { return true }
+        var pos = CGPoint.zero, size = CGSize.zero
+        AXValueGetValue(pv as! AXValue, .cgPoint, &pos)
+        AXValueGetValue(sv as! AXValue, .cgSize, &size)
+        return CGRect(origin: pos, size: size).insetBy(dx: -4, dy: -4).contains(p)
     }
 
     /// Returns true if this is the first time we enabled it for this process.
