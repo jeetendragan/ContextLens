@@ -10,6 +10,7 @@ final class WebCard: NSObject, StackCard, WKNavigationDelegate {
     weak var owner: LensCard?
     var pinned = false
     var originPID: pid_t?
+    var source: SourceKey?
     private let webView: WKWebView
     private let state = WebState()
 

@@ -78,6 +78,91 @@ enum DebugHarness {
                                                  "AXEnhancedUserInterface" as CFString,
                                                  (parts[2] == "1" ? kCFBooleanTrue : kCFBooleanFalse)!)
             write(["result": r.rawValue])
+        case "source", "presstab":
+            // source <bundle-id>: the window / tab Context Lens sees in front in that app, and its tabs.
+            // presstab <bundle-id> <index>: switch to that tab (AXPress), then report the source.
+            let rest = parts.dropFirst().joined(separator: " ").split(separator: " ").map(String.init)
+            guard let bundle = rest.first,
+                  let app = NSRunningApplication.runningApplications(withBundleIdentifier: bundle).first
+            else { return write(["error": "usage: \(cmd) <bundle-id> [index]"]) }
+            let pid = app.processIdentifier
+            let index = rest.count > 1 ? Int(rest[1]) : nil
+            let before = lens?.sourceDebug() ?? [:]
+            Task.detached {
+                var r: [String: Any] = [:]
+                let k0 = SourceTracker.current(pid: pid)
+                if cmd == "presstab", let index, let w = k0.window, let strip = SourceTracker.tabStrip(in: w) {
+                    let tabs = SourceTracker.tabButtons(of: strip)
+                    if index < tabs.count {
+                        r["press"] = AXUIElementPerformAction(tabs[index], kAXPressAction as CFString).rawValue
+                        usleep(700_000)
+                    }
+                }
+                let k = SourceTracker.current(pid: pid)
+                r["source"] = k.description
+                r["sameAsBefore"] = k.matches(k0)
+                if let w = k.window, let strip = SourceTracker.tabStrip(in: w) {
+                    r["strip"] = AX.role(strip) ?? "-"
+                    r["tabs"] = SourceTracker.tabButtons(of: strip).map {
+                        "\(AX.role($0) ?? "-")/\(AX.string($0, kAXSubroleAttribute) ?? "-") \(SourceTracker.tabTitle($0) ?? "-")"
+                    }
+                }
+                usleep(600_000)
+                let after = await MainActor.run { lens?.sourceDebug() ?? [:] }
+                r["cardsBefore"] = before
+                r["cards"] = after
+                let result = r
+                await MainActor.run { write(result) }
+            }
+        case "tree", "closewin", "press":
+            // tree <bundle-id>: the front window's accessibility tree outside web content (roles, titles).
+            // closewin <bundle-id>: press the front window's close button.
+            guard parts.count >= 2,
+                  let app = NSRunningApplication.runningApplications(withBundleIdentifier: parts[1]).first
+            else { return write(["error": "usage: \(cmd) <bundle-id>"]) }
+            let pid = app.processIdentifier
+            Task.detached {
+                let appEl = AXUIElementCreateApplication(pid)
+                guard let w = AX.element(appEl, kAXFocusedWindowAttribute) else {
+                    return await MainActor.run { write(["error": "no window"]) }
+                }
+                if cmd == "closewin" {
+                    let r = AX.element(w, kAXCloseButtonAttribute).map {
+                        AXUIElementPerformAction($0, kAXPressAction as CFString).rawValue
+                    } ?? -1
+                    return await MainActor.run { write(["closed": r]) }
+                }
+                if cmd == "press" {
+                    // press <bundle-id> <label>: press the first button outside web content with that title/description.
+                    let label = parts.count == 3 ? parts[2] : ""
+                    var queue = [w]
+                    while !queue.isEmpty {
+                        let el = queue.removeFirst()
+                        if AX.role(el) == "AXWebArea" { continue }
+                        let t = AX.string(el, kAXTitleAttribute) ?? ""
+                        let d = AX.string(el, kAXDescriptionAttribute) ?? ""
+                        if AX.role(el) == "AXButton", t == label || d == label {
+                            let r = AXUIElementPerformAction(el, kAXPressAction as CFString).rawValue
+                            return await MainActor.run { write(["pressed": r]) }
+                        }
+                        queue += AX.children(el)
+                    }
+                    return await MainActor.run { write(["error": "not found"]) }
+                }
+                var lines: [String] = []
+                func walk(_ el: AXUIElement, _ d: Int) {
+                    guard d < 9, lines.count < 300 else { return }
+                    let role = AX.role(el) ?? "-"
+                    let t = AX.string(el, kAXTitleAttribute) ?? AX.string(el, kAXDescriptionAttribute) ?? ""
+                    let v = (AX.raw(el, kAXValueAttribute) as? NSNumber).map { " v=\($0)" } ?? ""
+                    lines.append(String(repeating: "  ", count: d) + "\(role)/\(AX.string(el, kAXSubroleAttribute) ?? "-") \(t.prefix(50))\(v)")
+                    if role == "AXWebArea" { return }
+                    for c in AX.children(el) { walk(c, d + 1) }
+                }
+                walk(w, 0)
+                let result = lines
+                await MainActor.run { write(["tree": result]) }
+            }
         case "closeall":
             lens?.closeAll()
             write(["ok": true])
