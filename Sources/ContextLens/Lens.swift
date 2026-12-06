@@ -31,6 +31,8 @@ final class LensViewModel: ObservableObject {
     private var client: ClaudeClient?
     private var history: [[String: Any]] = []
     private var stopReason: String?
+    /// Called once the answer ends (finished or failed). Used by the debug harness.
+    var onDone: ((LensViewModel) -> Void)?
 
     func showReading() {
         cancel()
@@ -46,6 +48,7 @@ final class LensViewModel: ObservableObject {
         isWorking = false
         status = ""
         error = message
+        onDone?(self)
     }
 
     func start(context: CapturedContext, client: ClaudeClient) {
@@ -112,6 +115,7 @@ final class LensViewModel: ObservableObject {
         default:
             if empty { error = "No answer came back. Try again." }
         }
+        onDone?(self)
     }
 
     private func handle(_ ev: StreamEvent) {
@@ -229,15 +233,18 @@ final class LensController {
         }
     }
 
-    func trigger(openSettings: @escaping () -> Void) {
+    /// `override` (top-left screen coordinates) and `captureOnly` come from the debug harness.
+    func trigger(at override: CGPoint? = nil, captureOnly: Bool = false, openSettings: @escaping () -> Void) {
+        let debug = override != nil
         let settings = AppSettings.shared
         guard let apiKey = settings.apiKey, !apiKey.isEmpty else {
             openSettings()
             return
         }
 
-        let mouse = NSEvent.mouseLocation                        // Cocoa: bottom-left origin
         let primaryHeight = NSScreen.screens.first?.frame.maxY ?? 0
+        let mouse = override.map { NSPoint(x: $0.x, y: primaryHeight - $0.y) }
+            ?? NSEvent.mouseLocation                             // Cocoa: bottom-left origin
         let point = CGPoint(x: mouse.x, y: primaryHeight - mouse.y) // CG/AX: top-left origin
         let front = NSWorkspace.shared.frontmostApplication
         let frontPID = front?.processIdentifier
@@ -276,9 +283,14 @@ final class LensController {
                 closeUnpinned(origin: origin)
             }
 
+            if captureOnly {
+                DebugHarness.report(ctx, outcome: "captured")
+                return
+            }
             // A real hyperlink under the pointer, or text that is itself a URL (selected or hovered).
             let link = (ctx.selection == nil ? ctx.linkURL : nil) ?? URLSniffer.url(for: ctx)
             if let link {
+                if debug { DebugHarness.report(ctx, outcome: "preview", preview: link) }
                 // Pointing at a hyperlink: open the page itself rather than a card about it.
                 lensLog.notice("link: \(link.absoluteString, privacy: .public)")
                 let title = ctx.elementText ?? link.host ?? link.absoluteString
@@ -294,6 +306,10 @@ final class LensController {
                                 onClose: { [weak self] in self?.close($0) },
                                 onPreview: { [weak self] in self?.preview($1, title: $2, from: $0) })
             card.originPID = origin
+            if debug {
+                let captured = ctx
+                card.vm.onDone = { DebugHarness.report(captured, outcome: "card", card: $0) }
+            }
             cards.append(card)
             card.vm.showReading()
             place(card, near: mouse, above: under)
@@ -420,6 +436,10 @@ final class LensController {
         } else {
             removeMonitors()
         }
+    }
+
+    func closeAll() {
+        for card in cards { close(card) }
     }
 
     /// Closes the undragged cards that belong to one app (leaves other apps' cards alone).

@@ -1,0 +1,146 @@
+import AppKit
+import ApplicationServices
+
+/// Test hooks for driving lookups from a script, without moving the pointer or pressing the hotkey.
+/// Off unless `defaults write com.jeet.ContextLens debugHooks -bool YES`.
+///
+/// Post the distributed notification "com.jeet.ContextLens.debug" whose object is a command line:
+///   locate <bundle-id> <text>      write the screen point of <text> in that app's front window
+///   select <bundle-id> <text>      select <text> in that app (text views only), then locate it
+///   lookup <x> <y>                 run a full lookup at (x, y), top-left screen coordinates
+///   capture <x> <y>                capture only (no Claude call)
+///   closeall                       close every card and preview
+/// Every command writes ~/Library/Application Support/Context Lens/debug/result.json when it is done.
+/// `Scripts/lens-debug.swift` wraps this.
+@MainActor
+enum DebugHarness {
+    static let name = Notification.Name("com.jeet.ContextLens.debug")
+    static var enabled: Bool { UserDefaults.standard.bool(forKey: "debugHooks") }
+
+    static var dir: URL {
+        FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("Context Lens/debug", isDirectory: true)
+    }
+
+    private static weak var lens: LensController?
+
+    static func install(lens: LensController) {
+        guard enabled else { return }
+        self.lens = lens
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        DistributedNotificationCenter.default().addObserver(forName: name, object: nil, queue: .main) { note in
+            let line = note.object as? String ?? ""
+            MainActor.assumeIsolated { handle(line) }
+        }
+        lensLog.notice("debug hooks on")
+    }
+
+    private static func handle(_ line: String) {
+        let parts = line.split(separator: " ", maxSplits: 2).map(String.init)
+        guard let cmd = parts.first else { return }
+        lensLog.notice("debug: \(line, privacy: .public)")
+        switch cmd {
+        case "locate", "select":
+            guard parts.count == 3 else { return write(["error": "usage: \(cmd) <bundle-id> <text>"]) }
+            let bundle = parts[1], text = parts[2], doSelect = cmd == "select"
+            Task.detached {
+                let r = DebugAX.locate(bundle: bundle, text: text, select: doSelect)
+                await MainActor.run { write(r) }
+            }
+        case "lookup", "capture":
+            guard parts.count == 3, let x = Double(parts[1]), let y = Double(parts[2]) else {
+                return write(["error": "usage: \(cmd) <x> <y>"])
+            }
+            lens?.trigger(at: CGPoint(x: x, y: y), captureOnly: cmd == "capture", openSettings: {})
+        case "closeall":
+            lens?.closeAll()
+            write(["ok": true])
+        default:
+            write(["error": "unknown command \(cmd)"])
+        }
+    }
+
+    /// Called by the lens controller when a debug-triggered lookup ends.
+    static func report(_ ctx: CapturedContext?, outcome: String, card: LensViewModel? = nil, preview: URL? = nil) {
+        var r: [String: Any] = ["outcome": outcome]
+        if let ctx {
+            r["capture"] = [
+                "app": ctx.appName, "window": ctx.windowTitle ?? NSNull(), "url": ctx.url ?? NSNull(),
+                "selection": ctx.selection ?? NSNull(), "word": ctx.hoveredWord ?? NSNull(),
+                "sentence": ctx.hoveredSentence ?? NSNull(),
+                "element": ctx.elementText.map { String($0.prefix(400)) } ?? NSNull(),
+                "pageChars": ctx.pageText?.count ?? 0, "link": ctx.linkURL?.absoluteString ?? NSNull(),
+            ] as [String: Any]
+        }
+        if let card {
+            r["markdown"] = card.copyText
+            r["error"] = card.error ?? NSNull()
+            r["sources"] = card.sources.map { $0.url }
+            r["summary"] = card.contextSummary
+        }
+        if let preview { r["preview"] = preview.absoluteString }
+        write(r)
+    }
+
+    private static func write(_ dict: [String: Any]) {
+        var d = dict
+        d["time"] = Date().timeIntervalSince1970
+        guard let data = try? JSONSerialization.data(withJSONObject: d, options: [.prettyPrinted, .sortedKeys]) else { return }
+        try? data.write(to: dir.appendingPathComponent("result.json"), options: .atomic)
+    }
+}
+
+/// Finding text on screen through accessibility, for the debug harness.
+enum DebugAX {
+    static func locate(bundle: String, text: String, select: Bool) -> [String: Any] {
+        guard let app = NSRunningApplication.runningApplications(withBundleIdentifier: bundle).first else {
+            return ["error": "\(bundle) is not running"]
+        }
+        let axApp = AXUIElementCreateApplication(app.processIdentifier)
+        AXUIElementSetMessagingTimeout(axApp, 1.0)
+        AXUIElementSetAttributeValue(axApp, "AXManualAccessibility" as CFString, kCFBooleanTrue)
+        guard let win = AX.element(axApp, kAXFocusedWindowAttribute) ?? AX.element(axApp, kAXMainWindowAttribute) else {
+            return ["error": "no window"]
+        }
+        var visited = 0
+        let deadline = Date().addingTimeInterval(4)
+        var queue: [AXUIElement] = [win]
+        while !queue.isEmpty, visited < 30_000, Date() < deadline {
+            let el = queue.removeFirst()
+            visited += 1
+            if let value = AX.string(el, kAXValueAttribute), let r = value.range(of: text) {
+                let ns = NSRange(r, in: value)
+                if select {
+                    var cf = CFRange(location: ns.location, length: ns.length)
+                    if let v = AXValueCreate(.cfRange, &cf) {
+                        AXUIElementSetAttributeValue(el, kAXSelectedTextRangeAttribute as CFString, v)
+                    }
+                }
+                if let p = point(of: ns, in: el, total: (value as NSString).length) {
+                    return ["x": p.x, "y": p.y, "role": AX.role(el) ?? "?", "visited": visited]
+                }
+            }
+            queue.append(contentsOf: AX.children(el))
+        }
+        return ["error": "text not found", "visited": visited]
+    }
+
+    private static func point(of range: NSRange, in el: AXUIElement, total: Int) -> CGPoint? {
+        var cf = CFRange(location: range.location, length: range.length)
+        if let v = AXValueCreate(.cfRange, &cf),
+           let b = AX.param(el, kAXBoundsForRangeParameterizedAttribute, v), CFGetTypeID(b) == AXValueGetTypeID() {
+            var rect = CGRect.zero
+            if AXValueGetValue(b as! AXValue, .cgRect, &rect), rect.width > 0 {
+                return CGPoint(x: rect.midX, y: rect.midY)
+            }
+        }
+        // No per-character bounds: estimate along a single-line element.
+        guard let pv = AX.raw(el, kAXPositionAttribute), let sv = AX.raw(el, kAXSizeAttribute) else { return nil }
+        var pos = CGPoint.zero, size = CGSize.zero
+        AXValueGetValue(pv as! AXValue, .cgPoint, &pos)
+        AXValueGetValue(sv as! AXValue, .cgSize, &size)
+        guard size.width > 0 else { return nil }
+        let frac = (Double(range.location) + Double(range.length) / 2) / Double(max(total, 1))
+        return CGPoint(x: pos.x + size.width * frac, y: pos.y + size.height / 2)
+    }
+}
