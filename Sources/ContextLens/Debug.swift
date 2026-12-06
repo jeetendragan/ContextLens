@@ -1,4 +1,5 @@
 import AppKit
+import Carbon.HIToolbox
 import ApplicationServices
 
 /// Test hooks for driving lookups from a script, without moving the pointer or pressing the hotkey.
@@ -13,6 +14,11 @@ import ApplicationServices
 ///   probe <x> <y>                  describe the accessibility element at (x, y) and its ancestors
 ///   enhance <bundle-id> <0|1>      set AXEnhancedUserInterface on an app (experiment)
 ///   closeall                       close every card and preview
+///   highlight <bundle-id>          underline terms in that app's front window (as if the shortcut were held)
+///   hltext <bundle-id>             only read the window's visible text (no Claude call)
+///   hlopen <term>                  open the card for an underlined term (as if hovered)
+///   hloff                          clear the underlines
+///   presskey <ms>                  press the shortcut for <ms> milliseconds (synthetic key events)
 /// Every command writes ~/Library/Application Support/Context Lens/debug/result.json when it is done.
 /// `Scripts/lens-debug.swift` wraps this.
 @MainActor
@@ -26,10 +32,13 @@ enum DebugHarness {
     }
 
     private static weak var lens: LensController?
+    private static weak var highlighter: TermHighlighter?
 
-    static func install(lens: LensController) {
+    static func install(lens: LensController, highlighter: TermHighlighter) {
         guard enabled else { return }
         self.lens = lens
+        self.highlighter = highlighter
+        highlighter.onReport = { r, marks in reportHighlight(r, marks) }
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         DistributedNotificationCenter.default().addObserver(forName: name, object: nil, queue: .main) { note in
             let line = note.object as? String ?? ""
@@ -81,9 +90,70 @@ enum DebugHarness {
         case "closeall":
             lens?.closeAll()
             write(["ok": true])
+        case "highlight", "hltext":
+            guard parts.count >= 2, let app = NSRunningApplication.runningApplications(withBundleIdentifier: parts[1]).first
+            else { return write(["error": "usage: \(cmd) <running bundle-id>"]) }
+            let pid = app.processIdentifier
+            if cmd == "highlight" {
+                highlighter?.start(pid: pid, openSettings: {})
+                return
+            }
+            Task.detached {
+                let t0 = Date()
+                let st = ScreenTextReader.read(pid: pid)
+                let ms = Int(Date().timeIntervalSince(t0) * 1000)
+                let r: [String: Any] = [
+                    "ms": ms, "blocks": st?.blocks.count ?? -1, "nodes": st?.nodes ?? 0,
+                    "url": st?.url ?? NSNull(), "title": st?.windowTitle ?? NSNull(),
+                    "clip": st.map { "\($0.clip)" } ?? "-",
+                    "text": String((st?.joined ?? "").prefix(3000)),
+                ]
+                await MainActor.run { write(r) }
+            }
+        case "hlopen":
+            guard parts.count >= 2, let h = highlighter else { return }
+            let term = parts.dropFirst().joined(separator: " ")
+            h.onCardDone = { vm in
+                write(["outcome": "card", "term": term, "markdown": vm.copyText, "error": vm.error ?? NSNull(),
+                       "summary": vm.contextSummary])
+            }
+            h.open(term)
+        case "hloff":
+            highlighter?.stop()
+            write(["ok": true])
+        case "presskey":
+            let ms = parts.count >= 2 ? (Int(parts[1]) ?? 100) : 100
+            let sc = AppSettings.shared.shortcut
+            let src = CGEventSource(stateID: .hidSystemState)
+            var flags = CGEventFlags()
+            if sc.modifiers & UInt32(cmdKey) != 0 { flags.insert(.maskCommand) }
+            if sc.modifiers & UInt32(optionKey) != 0 { flags.insert(.maskAlternate) }
+            if sc.modifiers & UInt32(controlKey) != 0 { flags.insert(.maskControl) }
+            if sc.modifiers & UInt32(shiftKey) != 0 { flags.insert(.maskShift) }
+            let down = CGEvent(keyboardEventSource: src, virtualKey: CGKeyCode(sc.keyCode), keyDown: true)
+            let up = CGEvent(keyboardEventSource: src, virtualKey: CGKeyCode(sc.keyCode), keyDown: false)
+            down?.flags = flags
+            up?.flags = flags
+            down?.post(tap: .cghidEventTap)
+            DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(ms)) {
+                up?.post(tap: .cghidEventTap)
+                write(["ok": true, "pressedMs": ms, "highlightActive": highlighter?.isActive ?? false])
+            }
         default:
             write(["error": "unknown command \(cmd)"])
         }
+    }
+
+    static func reportHighlight(_ r: TermHighlighter.Report, _ marks: [TermHighlighter.Mark]) {
+        write([
+            "outcome": r.outcome, "readMs": r.readMs, "firstTermMs": r.firstTermMs, "totalMs": r.totalMs,
+            "blocks": r.blocks, "chars": r.chars, "nodes": r.nodes, "cached": r.cached, "fromAI": r.fromAI,
+            "unplaced": r.unplaced, "error": r.error ?? NSNull(),
+            "marks": marks.map { m in
+                ["term": m.term.text, "kind": m.term.kind,
+                 "rects": m.rects.map { [Int($0.minX), Int($0.minY), Int($0.width), Int($0.height)] }] as [String: Any]
+            },
+        ])
     }
 
     /// Called by the lens controller when a debug-triggered lookup ends.

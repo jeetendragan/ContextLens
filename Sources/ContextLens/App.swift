@@ -20,6 +20,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var statusItem: NSStatusItem?
     private var hotKey: HotKey?
     private let lens = LensController()
+    private lazy var highlighter = TermHighlighter(lens: lens)
+    /// Tap vs hold: a press starts a timer; releasing before it fires is a tap (a lookup),
+    /// holding past it underlines the terms worth looking up in the front window.
+    private var keyDown = false
+    private var pressHandled = false
+    private var holdTimer: Timer?
+    static let holdDelay: TimeInterval = 0.35
     private var settingsWindow: NSWindow?
     private var hintItem: NSMenuItem?
 
@@ -29,7 +36,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         setupStatusItem()
 
         registerHotKey()
-        DebugHarness.install(lens: lens)
+        DebugHarness.install(lens: lens, highlighter: highlighter)
         NotificationCenter.default.addObserver(forName: .shortcutChanged, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.registerHotKey() }
         }
@@ -62,16 +69,43 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private func registerHotKey() {
         let sc = AppSettings.shared.shortcut
         hotKey = nil   // unregister the old one first
-        let hk = HotKey(keyCode: sc.keyCode, modifiers: sc.modifiers) { [weak self] in
-            Task { @MainActor in
-                guard let self else { return }
-                self.lens.trigger(openSettings: { self.showSettings() })
-            }
-        }
+        let hk = HotKey(keyCode: sc.keyCode, modifiers: sc.modifiers,
+                        onPress: { [weak self] in Task { @MainActor in self?.shortcutPressed() } },
+                        onRelease: { [weak self] in Task { @MainActor in self?.shortcutReleased() } })
         hotKey = hk
         HotKeyStatus.shared.registered = hk.isRegistered
         hintItem?.title = "Point at text and press \(sc.label)"
         lensLog.notice("hotkey \(sc.label, privacy: .public) registered=\(hk.isRegistered)")
+    }
+
+    private func shortcutPressed() {
+        guard !keyDown else { return }   // ignore key repeat
+        keyDown = true
+        pressHandled = false
+        if highlighter.isActive {
+            // Pressing again while terms are underlined turns them off.
+            highlighter.stop()
+            pressHandled = true
+            return
+        }
+        guard AppSettings.shared.holdToHighlight else { return }
+        holdTimer?.invalidate()
+        holdTimer = Timer.scheduledTimer(withTimeInterval: Self.holdDelay, repeats: false) { [weak self] _ in
+            MainActor.assumeIsolated {
+                guard let self, self.keyDown, !self.pressHandled else { return }
+                self.pressHandled = true
+                self.highlighter.start(openSettings: { [weak self] in self?.showSettings() })
+            }
+        }
+    }
+
+    private func shortcutReleased() {
+        keyDown = false
+        holdTimer?.invalidate()
+        holdTimer = nil
+        guard !pressHandled else { return }
+        pressHandled = true
+        lens.trigger(openSettings: { [weak self] in self?.showSettings() })
     }
 
     /// Menu-bar-only apps have no main menu, so ⌘V/⌘C/⌘X/⌘A never reach text fields.

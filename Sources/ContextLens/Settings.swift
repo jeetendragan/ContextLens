@@ -42,6 +42,12 @@ final class AppSettings {
         set { defaults.set(newValue, forKey: "hoverDelay") }
     }
 
+    /// Holding the shortcut underlines the terms worth looking up in the front window.
+    var holdToHighlight: Bool {
+        get { defaults.object(forKey: "holdToHighlight") as? Bool ?? true }
+        set { defaults.set(newValue, forKey: "holdToHighlight") }
+    }
+
     var includeScreenshot: Bool {
         get { defaults.object(forKey: "includeScreenshot") as? Bool ?? true }
         set { defaults.set(newValue, forKey: "includeScreenshot") }
@@ -180,6 +186,7 @@ struct SettingsView: View {
 
 struct GeneralPane: View {
     @State private var launchAtLogin = LoginItem.isEnabled
+    @AppStorage("holdToHighlight") private var holdToHighlight = true
     @State private var loginError: String?
 
     var body: some View {
@@ -187,6 +194,9 @@ struct GeneralPane: View {
             Section("Shortcut") {
                 ShortcutRecorder()
                 Text("Point at text (or select it) and press the shortcut. It works in every app.")
+                    .font(.caption).foregroundStyle(.secondary)
+                Toggle("Hold the shortcut to underline terms worth looking up", isOn: $holdToHighlight)
+                Text("Hold it for a moment and Context Lens underlines the names, places, acronyms and jargon in the front window. Hover over or click an underline for its card.")
                     .font(.caption).foregroundStyle(.secondary)
             }
             Section("Startup") {
@@ -200,6 +210,7 @@ struct GeneralPane: View {
             Section("How to use") {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("• Point at a name, company or term and press \(AppSettings.shared.shortcut.label) for a card.")
+                    Text("• Hold \(AppSettings.shared.shortcut.label) to underline the terms worth knowing on the page; hover over one or click it for its card. Esc, a click elsewhere or another press clears them.")
                     Text("• Point at a link (or a web address in plain text) to open the page in a preview.")
                     Text("• Select text inside a card or preview and press the shortcut again to stack a new card.")
                     Text("• Esc closes the card you're in. Drag a card by its top bar to keep it open.")
