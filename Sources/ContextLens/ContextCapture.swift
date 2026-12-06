@@ -18,6 +18,8 @@ struct CapturedContext {
     /// Keyboard focus is in a one-line field away from the pointer (an address or search bar):
     /// its selection, or what ⌘C would copy from it, isn't what the user is pointing at.
     var focusInFieldElsewhere = false
+    /// How the hovered word was found (for logs and the debug harness).
+    var wordSource = ""
 
     var hasAnyText: Bool {
         selection != nil || hoveredWord != nil || elementText != nil || pageText != nil
@@ -173,7 +175,9 @@ enum ContextCapture {
         // 2. Element under the cursor.
         var hit: AXUIElement?
         guard AXUIElementCopyElementAtPosition(system, Float(point.x), Float(point.y), &hit) == .success,
-              let el = hit, !AX.isSecure(el) else { return ctx }
+              var el = hit, !AX.isSecure(el) else { return ctx }
+        // Chrome's hit test can stop at a container (it refines asynchronously): walk down to the text.
+        if AX.text(of: el) == nil, let deeper = deepest(under: el, at: point) { el = deeper }
 
         var pid: pid_t = 0
         AXUIElementGetPid(el, &pid)
@@ -183,9 +187,20 @@ enum ContextCapture {
 
         ctx.linkURL = linkURL(at: el)
         readHovered(el, point: point, into: &ctx)
-        if ctx.hoveredWord == nil {
-            // Chrome, Safari and Electron (Slack) expose positions through text markers instead.
+        if ctx.hoveredWord == nil || inWebArea(el) {
+            // Chrome, Safari and Electron (Slack) expose positions through text markers instead
+            // (Chrome's character-range answer points at the element's start, so markers win on web pages).
+            let fallback = (ctx.hoveredWord, ctx.hoveredSentence, ctx.wordSource)
+            ctx.hoveredWord = nil
             readHoveredViaTextMarkers(el, point: point, into: &ctx)
+            if ctx.hoveredWord == nil { readHoveredViaBounds(el, point: point, into: &ctx) }
+            if ctx.hoveredWord == nil {
+                // Chrome builds per-character layout info only after the first request: ask again shortly.
+                usleep(200_000)
+                readHoveredViaTextMarkers(el, point: point, into: &ctx)
+                if ctx.hoveredWord == nil { readHoveredViaBounds(el, point: point, into: &ctx) }
+            }
+            if ctx.hoveredWord == nil { (ctx.hoveredWord, ctx.hoveredSentence, ctx.wordSource) = fallback }
         }
         if ctx.hoveredWord == nil, let e = AX.string(el, kAXValueAttribute)?.trimmed, !e.isEmpty, e.count <= 60 {
             // A short element (a link, a name, a label) is itself the best guess for the target.
@@ -195,18 +210,73 @@ enum ContextCapture {
         return ctx
     }
 
+    /// Finds the hovered word by asking for each word's on-screen bounds (Chrome, where position
+    /// lookups don't work but per-range bounds do).
+    private static func readHoveredViaBounds(_ el: AXUIElement, point: CGPoint, into ctx: inout CapturedContext) {
+        guard let text = AX.string(el, kAXValueAttribute), !text.isEmpty, text.count <= 3000 else { return }
+        let ns = text as NSString
+        var hitRange: NSRange?
+        var checked = 0
+        ns.enumerateSubstrings(in: NSRange(location: 0, length: ns.length), options: .byWords) { _, r, _, stop in
+            checked += 1
+            if checked > 400 { stop.pointee = true; return }
+            var cf = CFRange(location: r.location, length: r.length)
+            guard let rv = AXValueCreate(.cfRange, &cf),
+                  let b = AX.param(el, kAXBoundsForRangeParameterizedAttribute, rv),
+                  CFGetTypeID(b) == AXValueGetTypeID() else { stop.pointee = true; return }
+            var rect = CGRect.zero
+            if AXValueGetValue(b as! AXValue, .cgRect, &rect), rect.width > 0,
+               rect.insetBy(dx: -2, dy: -2).contains(point) {
+                hitRange = r
+                stop.pointee = true
+            }
+        }
+        guard let r = hitRange else { return }
+        ctx.hoveredWord = ns.substring(with: r)
+        ctx.hoveredSentence = TextUtil.sentence(in: text, at: r.location)
+        ctx.wordSource = "bounds"
+    }
+
+    private static func inWebArea(_ el: AXUIElement) -> Bool {
+        var cur: AXUIElement? = el
+        for _ in 0..<15 {
+            guard let c = cur else { return false }
+            if AX.role(c) == "AXWebArea" { return true }
+            cur = AX.element(c, kAXParentAttribute)
+        }
+        return false
+    }
+
+    /// The innermost descendant with text whose frame contains the point (a few levels down).
+    private static func deepest(under el: AXUIElement, at p: CGPoint) -> AXUIElement? {
+        var cur = el
+        var found: AXUIElement?
+        for _ in 0..<8 {
+            let kids = AX.children(cur).prefix(200).filter { frame(of: $0)?.contains(p) ?? false }
+            guard let next = kids.first(where: { AX.text(of: $0) != nil }) ?? kids.first else { break }
+            if AX.text(of: next) != nil { found = next }
+            cur = next
+        }
+        return found
+    }
+
+    private static func frame(of el: AXUIElement) -> CGRect? {
+        guard let pv = AX.raw(el, kAXPositionAttribute), let sv = AX.raw(el, kAXSizeAttribute),
+              CFGetTypeID(pv) == AXValueGetTypeID(), CFGetTypeID(sv) == AXValueGetTypeID() else { return nil }
+        var pos = CGPoint.zero, size = CGSize.zero
+        AXValueGetValue(pv as! AXValue, .cgPoint, &pos)
+        AXValueGetValue(sv as! AXValue, .cgSize, &size)
+        return CGRect(origin: pos, size: size)
+    }
+
     private static func isField(_ el: AXUIElement) -> Bool {
         let role = AX.role(el) ?? ""
         return role == "AXTextField" || role == "AXComboBox" || role == "AXSearchField"
     }
 
     private static func contains(_ el: AXUIElement, _ p: CGPoint) -> Bool {
-        guard let pv = AX.raw(el, kAXPositionAttribute), let sv = AX.raw(el, kAXSizeAttribute),
-              CFGetTypeID(pv) == AXValueGetTypeID(), CFGetTypeID(sv) == AXValueGetTypeID() else { return true }
-        var pos = CGPoint.zero, size = CGSize.zero
-        AXValueGetValue(pv as! AXValue, .cgPoint, &pos)
-        AXValueGetValue(sv as! AXValue, .cgSize, &size)
-        return CGRect(origin: pos, size: size).insetBy(dx: -4, dy: -4).contains(p)
+        guard let f = frame(of: el) else { return true }
+        return f.insetBy(dx: -4, dy: -4).contains(p)
     }
 
     /// Returns true if this is the first time we enabled it for this process.
@@ -234,6 +304,17 @@ enum ContextCapture {
 
         var r = CFRange()
         guard AXValueGetValue(rangeRef as! AXValue, .cfRange, &r), r.location >= 0 else { return }
+        // Chrome answers this with the element's start, wherever the pointer is. Check the character's
+        // bounds when the app can give them, and let the text-marker path try instead if they're elsewhere.
+        var one = CFRange(location: r.location, length: max(1, r.length))
+        if let rv = AXValueCreate(.cfRange, &one),
+           let b = AX.param(el, kAXBoundsForRangeParameterizedAttribute, rv), CFGetTypeID(b) == AXValueGetTypeID() {
+            var rect = CGRect.zero
+            if AXValueGetValue(b as! AXValue, .cgRect, &rect), rect.width > 0,
+               !rect.insetBy(dx: -8, dy: -6).contains(point) {
+                return
+            }
+        }
 
         var source = text
         var offset = 0
@@ -251,6 +332,7 @@ enum ContextCapture {
         guard let s = source else { return }
         let idx = r.location - offset
         ctx.hoveredWord = TextUtil.word(in: s, at: idx)
+        ctx.wordSource = "range@\(r.location)"
         ctx.hoveredSentence = TextUtil.sentence(in: s, at: idx)
     }
 
@@ -300,6 +382,11 @@ enum ContextCapture {
             cur = AX.element(c, kAXParentAttribute)
         }
 
+        // The web area answers for the whole page; Chrome's per-element answers can point at the element's start.
+        if let area = candidates.last, AX.role(area) == "AXWebArea" {
+            candidates.removeLast()
+            candidates.insert(area, at: 0)
+        }
         for host in candidates {
             guard let marker = AX.param(host, "AXTextMarkerForPosition", axPoint) else { continue }
 
@@ -316,6 +403,7 @@ enum ContextCapture {
                 .compactMap { $0 }.first(where: isWord)
             guard let word else { continue }
             ctx.hoveredWord = word
+            ctx.wordSource = "marker:" + (AX.role(host) ?? "?")
 
             if let sentence = string("AXSentenceTextMarkerRangeForTextMarker"), sentence.count <= 500 {
                 ctx.hoveredSentence = sentence

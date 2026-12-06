@@ -11,6 +11,7 @@ import ApplicationServices
 ///                                  with a bundle id, refuse unless that app's window is what's at (x, y)
 ///   capture <x> <y> [bundle-id]    capture only (no Claude call)
 ///   probe <x> <y>                  describe the accessibility element at (x, y) and its ancestors
+///   enhance <bundle-id> <0|1>      set AXEnhancedUserInterface on an app (experiment)
 ///   closeall                       close every card and preview
 /// Every command writes ~/Library/Application Support/Context Lens/debug/result.json when it is done.
 /// `Scripts/lens-debug.swift` wraps this.
@@ -70,6 +71,13 @@ enum DebugHarness {
                 let r = DebugAX.probe(CGPoint(x: x, y: y))
                 await MainActor.run { write(r) }
             }
+        case "enhance":
+            guard parts.count == 3, let app = NSRunningApplication.runningApplications(withBundleIdentifier: parts[1]).first
+            else { return }
+            let r = AXUIElementSetAttributeValue(AXUIElementCreateApplication(app.processIdentifier),
+                                                 "AXEnhancedUserInterface" as CFString,
+                                                 (parts[2] == "1" ? kCFBooleanTrue : kCFBooleanFalse)!)
+            write(["result": r.rawValue])
         case "closeall":
             lens?.closeAll()
             write(["ok": true])
@@ -87,7 +95,7 @@ enum DebugHarness {
                 "selection": ctx.selection ?? NSNull(), "word": ctx.hoveredWord ?? NSNull(),
                 "sentence": ctx.hoveredSentence ?? NSNull(),
                 "element": ctx.elementText.map { String($0.prefix(400)) } ?? NSNull(),
-                "pageChars": ctx.pageText?.count ?? 0, "link": ctx.linkURL?.absoluteString ?? NSNull(),
+                "pageChars": ctx.pageText?.count ?? 0, "wordSource": ctx.wordSource, "link": ctx.linkURL?.absoluteString ?? NSNull(),
             ] as [String: Any]
         }
         if let card {
@@ -110,25 +118,66 @@ enum DebugHarness {
 
 /// Finding text on screen through accessibility, for the debug harness.
 enum DebugAX {
+    nonisolated(unsafe) static var lastHow = ""
     static func probe(_ p: CGPoint) -> [String: Any] {
         var hit: AXUIElement?
         guard AXUIElementCopyElementAtPosition(AXUIElementCreateSystemWide(), Float(p.x), Float(p.y), &hit) == .success,
               var el = hit else { return ["error": "no element"] }
         var chain: [[String: Any]] = []
+        var pt = p
+        let axPoint = AXValueCreate(.cgPoint, &pt)!
         for _ in 0..<6 {
+            var markerWord = "-"
+            if let m = AX.param(el, "AXTextMarkerForPosition", axPoint) {
+                markerWord = "marker"
+                if let r = AX.param(el, "AXRightWordTextMarkerRangeForTextMarker", m) {
+                    markerWord = (AX.param(el, "AXStringForTextMarkerRange", r) as? String) ?? "range-no-string"
+                } else { markerWord = "no-word-range" }
+            }
+            var b0 = "-"
+            var cf = CFRange(location: 0, length: 3)
+            if let rv = AXValueCreate(.cfRange, &cf), let b = AX.param(el, kAXBoundsForRangeParameterizedAttribute, rv),
+               CFGetTypeID(b) == AXValueGetTypeID() {
+                var rect = CGRect.zero
+                AXValueGetValue(b as! AXValue, .cgRect, &rect)
+                b0 = "\(rect)"
+            }
+            var fr = "-"
+            if let pv = AX.raw(el, kAXPositionAttribute), let sv = AX.raw(el, kAXSizeAttribute) {
+                var pos = CGPoint.zero, size = CGSize.zero
+                AXValueGetValue(pv as! AXValue, .cgPoint, &pos); AXValueGetValue(sv as! AXValue, .cgSize, &size)
+                fr = "\(CGRect(origin: pos, size: size))"
+            }
             var names: CFArray?, pnames: CFArray?
             AXUIElementCopyAttributeNames(el, &names)
             AXUIElementCopyParameterizedAttributeNames(el, &pnames)
             chain.append([
                 "role": AX.role(el) ?? "?", "subrole": AX.string(el, kAXSubroleAttribute) ?? "",
                 "value": String((AX.text(of: el) ?? "").prefix(120)),
-                "children": AX.children(el).count,
+                "children": AX.children(el).count, "markerWord": markerWord, "bounds03": b0, "frame": fr,
                 "attrs": (names as? [String]) ?? [], "params": (pnames as? [String]) ?? [],
             ])
             guard let parent = AX.element(el, kAXParentAttribute) else { break }
             el = parent
         }
         return ["chain": chain]
+    }
+
+    private static func markerBounds(of range: NSRange, in el: AXUIElement) -> CGRect? {
+        var web: AXUIElement? = el
+        while let w = web, AX.role(w) != "AXWebArea" { web = AX.element(w, kAXParentAttribute) }
+        guard let area = web,
+              let elRange = AX.param(el, "AXTextMarkerRangeForUIElement", el),
+              let start = AX.param(area, "AXStartTextMarkerForTextMarkerRange", elRange),
+              let base = (AX.param(area, "AXIndexForTextMarker", start) as? NSNumber)?.intValue,
+              let m1 = AX.param(area, "AXTextMarkerForIndex", NSNumber(value: base + range.location)),
+              let m2 = AX.param(area, "AXTextMarkerForIndex", NSNumber(value: base + range.location + range.length)),
+              let tr = AX.param(area, "AXTextMarkerRangeForUnorderedTextMarkers", [m1, m2] as CFArray),
+              let b = AX.param(area, "AXBoundsForTextMarkerRange", tr), CFGetTypeID(b) == AXValueGetTypeID()
+        else { return nil }
+        var rect = CGRect.zero
+        guard AXValueGetValue(b as! AXValue, .cgRect, &rect), rect.width > 0 else { return nil }
+        return rect
     }
 
     /// The app whose element is at a screen point (top-left coordinates).
@@ -166,7 +215,15 @@ enum DebugAX {
                     }
                 }
                 if let p = point(of: ns, in: el, total: (value as NSString).length) {
-                    return ["x": p.x, "y": p.y, "role": AX.role(el) ?? "?", "visited": visited]
+                    var frame: [Double] = []
+                    if let pv = AX.raw(el, kAXPositionAttribute), let sv = AX.raw(el, kAXSizeAttribute) {
+                        var pos = CGPoint.zero, size = CGSize.zero
+                        AXValueGetValue(pv as! AXValue, .cgPoint, &pos)
+                        AXValueGetValue(sv as! AXValue, .cgSize, &size)
+                        frame = [pos.x, pos.y, size.width, size.height]
+                    }
+                    return ["x": p.x, "y": p.y, "role": AX.role(el) ?? "?", "visited": visited, "frame": frame,
+                            "how": lastHow]
                 }
             }
             queue.append(contentsOf: AX.children(el))
@@ -180,9 +237,13 @@ enum DebugAX {
            let b = AX.param(el, kAXBoundsForRangeParameterizedAttribute, v), CFGetTypeID(b) == AXValueGetTypeID() {
             var rect = CGRect.zero
             if AXValueGetValue(b as! AXValue, .cgRect, &rect), rect.width > 0 {
+                lastHow = "bounds"
                 return CGPoint(x: rect.midX, y: rect.midY)
             }
         }
+        // Web content (Chrome): go through text markers on the page.
+        if let r = markerBounds(of: range, in: el) { lastHow = "markers"; return CGPoint(x: r.midX, y: r.midY) }
+        lastHow = "estimate"
         // No per-character bounds: estimate along a single-line element.
         guard let pv = AX.raw(el, kAXPositionAttribute), let sv = AX.raw(el, kAXSizeAttribute) else { return nil }
         var pos = CGPoint.zero, size = CGSize.zero
