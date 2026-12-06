@@ -7,8 +7,9 @@ import ApplicationServices
 /// Post the distributed notification "com.jeet.ContextLens.debug" whose object is a command line:
 ///   locate <bundle-id> <text>      write the screen point of <text> in that app's front window
 ///   select <bundle-id> <text>      select <text> in that app (text views only), then locate it
-///   lookup <x> <y>                 run a full lookup at (x, y), top-left screen coordinates
-///   capture <x> <y>                capture only (no Claude call)
+///   lookup <x> <y> [bundle-id]     run a full lookup at (x, y), top-left screen coordinates;
+///                                  with a bundle id, refuse unless that app's window is what's at (x, y)
+///   capture <x> <y> [bundle-id]    capture only (no Claude call)
 ///   closeall                       close every card and preview
 /// Every command writes ~/Library/Application Support/Context Lens/debug/result.json when it is done.
 /// `Scripts/lens-debug.swift` wraps this.
@@ -43,15 +44,25 @@ enum DebugHarness {
         case "locate", "select":
             guard parts.count == 3 else { return write(["error": "usage: \(cmd) <bundle-id> <text>"]) }
             let bundle = parts[1], text = parts[2], doSelect = cmd == "select"
+            NSRunningApplication.runningApplications(withBundleIdentifier: bundle).first?.activate()
             Task.detached {
+                usleep(500_000)
                 let r = DebugAX.locate(bundle: bundle, text: text, select: doSelect)
                 await MainActor.run { write(r) }
             }
         case "lookup", "capture":
-            guard parts.count == 3, let x = Double(parts[1]), let y = Double(parts[2]) else {
-                return write(["error": "usage: \(cmd) <x> <y>"])
+            let rest = parts.count == 3 ? parts[2].split(separator: " ").map(String.init) : []
+            guard parts.count == 3, let x = Double(parts[1]), let y = Double(rest[0]) else {
+                return write(["error": "usage: \(cmd) <x> <y> [bundle-id]"])
             }
-            lens?.trigger(at: CGPoint(x: x, y: y), captureOnly: cmd == "capture", openSettings: {})
+            let point = CGPoint(x: x, y: y)
+            if rest.count > 1 {
+                let owner = DebugAX.bundleAt(point)
+                guard owner == rest[1] else {
+                    return write(["error": "covered", "at": owner ?? "nothing"])
+                }
+            }
+            lens?.trigger(at: point, captureOnly: cmd == "capture", openSettings: {})
         case "closeall":
             lens?.closeAll()
             write(["ok": true])
@@ -92,6 +103,16 @@ enum DebugHarness {
 
 /// Finding text on screen through accessibility, for the debug harness.
 enum DebugAX {
+    /// The app whose element is at a screen point (top-left coordinates).
+    static func bundleAt(_ p: CGPoint) -> String? {
+        var hit: AXUIElement?
+        guard AXUIElementCopyElementAtPosition(AXUIElementCreateSystemWide(), Float(p.x), Float(p.y), &hit) == .success,
+              let el = hit else { return nil }
+        var pid: pid_t = 0
+        AXUIElementGetPid(el, &pid)
+        return NSRunningApplication(processIdentifier: pid)?.bundleIdentifier
+    }
+
     static func locate(bundle: String, text: String, select: Bool) -> [String: Any] {
         guard let app = NSRunningApplication.runningApplications(withBundleIdentifier: bundle).first else {
             return ["error": "\(bundle) is not running"]

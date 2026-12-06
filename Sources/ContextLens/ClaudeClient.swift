@@ -4,6 +4,8 @@ enum StreamEvent {
     case text(String)
     case searching
     case citation(url: String, title: String)
+    /// A page the web search returned (used as sources when the answer cites nothing).
+    case searchResult(url: String, title: String)
     case stopped(reason: String)
 }
 
@@ -66,6 +68,14 @@ struct ClaudeClient {
                 let block = obj["content_block"] as? [String: Any]
                 if block?["type"] as? String == "server_tool_use" {
                     await onEvent(.searching)
+                }
+                if block?["type"] as? String == "web_search_tool_result",
+                   let results = block?["content"] as? [[String: Any]] {
+                    for r in results {
+                        if let url = r["url"] as? String {
+                            await onEvent(.searchResult(url: url, title: (r["title"] as? String) ?? url))
+                        }
+                    }
                 }
             case "content_block_delta":
                 guard let delta = obj["delta"] as? [String: Any] else { continue }

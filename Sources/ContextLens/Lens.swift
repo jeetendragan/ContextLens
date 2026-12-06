@@ -31,6 +31,7 @@ final class LensViewModel: ObservableObject {
     private var client: ClaudeClient?
     private var history: [[String: Any]] = []
     private var stopReason: String?
+    private var searchResults: [Source] = []
     /// Called once the answer ends (finished or failed). Used by the debug harness.
     var onDone: ((LensViewModel) -> Void)?
 
@@ -86,6 +87,7 @@ final class LensViewModel: ObservableObject {
         isWorking = true
         status = "Thinking…"
         stopReason = nil
+        searchResults = []
         let messages = history
         task = Task { [weak self] in
             do {
@@ -104,6 +106,8 @@ final class LensViewModel: ObservableObject {
     private func finish() {
         isWorking = false
         status = ""
+        // No inline citations: show the top pages the search found, so facts stay traceable.
+        if sources.isEmpty { sources = Array(searchResults.prefix(4)) }
         let empty = turns.last?.markdown.trimmed.isEmpty ?? true
         switch stopReason {
         case "refusal":
@@ -133,6 +137,10 @@ final class LensViewModel: ObservableObject {
             stopReason = reason
             let n = turns[i].markdown.count, src = sources.count
             lensLog.notice("stop_reason=\(reason, privacy: .public) sources=\(src) chars=\(n)")
+        case .searchResult(let url, let title):
+            if !searchResults.contains(where: { $0.url == url }) {
+                searchResults.append(Source(url: url, title: title))
+            }
         case .citation(let url, let title):
             if sources.count < 6, !sources.contains(where: { $0.url == url }) {
                 sources.append(Source(url: url, title: title))
