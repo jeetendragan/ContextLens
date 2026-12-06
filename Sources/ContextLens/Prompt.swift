@@ -50,6 +50,9 @@ enum Prompt {
         if let e = c.elementText, e != c.hoveredSentence {
             t += "Text of the element under the cursor: \"\(e.prefix(600))\"\n"
         }
+        if c.selection == nil && c.hoveredWord == nil && c.elementText != nil {
+            t += "The exact word under the cursor couldn't be read; the cursor is on the element text above. Pick the thing in it I most likely want to know about (a name or an unfamiliar term).\n"
+        }
         if c.selection == nil && c.hoveredWord == nil && c.elementText == nil {
             t += c.screenshotJPEG != nil
                 ? "No text under the cursor could be read; use the screenshot to find what the red ring points at.\n"

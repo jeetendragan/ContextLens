@@ -200,7 +200,11 @@ enum ContextCapture {
                 readHoveredViaTextMarkers(el, point: point, into: &ctx)
                 if ctx.hoveredWord == nil { readHoveredViaBounds(el, point: point, into: &ctx) }
             }
-            if ctx.hoveredWord == nil { (ctx.hoveredWord, ctx.hoveredSentence, ctx.wordSource) = fallback }
+            // A range at 0 on a web page is Chrome's non-answer: better no word (Claude then picks the
+            // key term from the element's text) than the wrong one.
+            if ctx.hoveredWord == nil, fallback.2 != "range@0" {
+                (ctx.hoveredWord, ctx.hoveredSentence, ctx.wordSource) = fallback
+            }
         }
         if ctx.hoveredWord == nil, let e = AX.string(el, kAXValueAttribute)?.trimmed, !e.isEmpty, e.count <= 60 {
             // A short element (a link, a name, a label) is itself the best guess for the target.
