@@ -483,12 +483,12 @@ enum URLSniffer {
     static func url(for c: CapturedContext) -> URL? {
         if let sel = c.selection { return url(inWhole: sel) }
         // No selection: the URL token that contains the hovered word.
+        // The whole token first: the "word" may be just part of it (e.g. the host of a longer URL).
         guard let word = c.hoveredWord else { return nil }
-        if let u = url(inWhole: word) { return u }
         for text in [c.hoveredSentence, c.elementText].compactMap({ $0 }) {
             for (u, token) in links(in: text) where token.contains(word) { return u }
         }
-        return nil
+        return url(inWhole: word)
     }
 
     /// The text as a whole is a URL (allowing surrounding punctuation and line-wrapped URLs).
@@ -523,7 +523,10 @@ enum URLSniffer {
         let ns = text as NSString
         return (detector?.matches(in: text, range: NSRange(location: 0, length: ns.length)) ?? []).compactMap { m in
             guard let u = m.url, let s = u.scheme?.lowercased(), s == "http" || s == "https" else { return nil }
-            return (u, ns.substring(with: m.range))
+            let token = ns.substring(with: m.range)
+            // Bare domains get https, not the detector's default http.
+            if !token.lowercased().hasPrefix("http"), let secure = URL(string: "https://" + token) { return (secure, token) }
+            return (u, token)
         }
     }
 }
