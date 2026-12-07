@@ -44,7 +44,8 @@ enum TermFinder {
         """
     }
 
-    static func find(_ st: ScreenText, apiKey: String, onTerm: @escaping @MainActor (FoundTerm) -> Void) async throws {
+    @discardableResult
+    static func find(_ st: ScreenText, apiKey: String, onTerm: @escaping @MainActor (FoundTerm) -> Void) async throws -> Usage {
         let text = String(st.joined.prefix(ScreenTextReader.maxChars))
         var user = "App: \(st.appName)\n"
         if let w = st.windowTitle, !w.isEmpty { user += "Window title: \(w)\n" }
@@ -58,9 +59,14 @@ enum TermFinder {
             messages: [["role": "user", "content": user]],
             overrides: ["max_tokens": 1800, "thinking": ["type": "disabled"], "output_config": ["effort": "low"]]
         ) { ev in
-            if case .text(let t) = ev { parser.feed(t) }
+            switch ev {
+            case .text(let t): parser.feed(t)
+            case .usage(let u): parser.usage = u
+            default: break
+            }
         }
         await parser.flush()
+        return await parser.usage
     }
 
     /// Splits the streamed reply into lines of "term<TAB>kind" as they arrive.
@@ -68,6 +74,7 @@ enum TermFinder {
     final class LineParser {
         private var buffer = ""
         private var seen = Set<String>()
+        var usage = Usage()
         private let text: String
         private let onTerm: @MainActor (FoundTerm) -> Void
 
@@ -270,6 +277,8 @@ final class TermHighlighter {
         var cached = 0, fromAI = 0, unplaced: [String] = []
         var ocrPlaced = 0, ocrMs = -1
         var error: String?
+        var errorKind: String?
+        var usage = Usage()
     }
 
     private let lens: LensController
@@ -342,6 +351,7 @@ final class TermHighlighter {
             guard let st, !st.blocks.isEmpty else {
                 self.hud.show("No text to read in this window", near: mouse, hideAfter: 1.5)
                 self.report.outcome = "no-text"
+                self.recordMetrics(app: NSRunningApplication(processIdentifier: pid)?.localizedName ?? "")
                 self.finish()
                 self.stop(keepHUD: true)
                 return
@@ -361,14 +371,17 @@ final class TermHighlighter {
                 var placing: [Task<Void, Never>] = []
                 do {
                     // Terms stream in one per line; each is underlined as soon as it lands.
-                    try await TermFinder.find(st, apiKey: apiKey) { term in
+                    self.report.usage = try await TermFinder.find(st, apiKey: apiKey) { term in
                         found.append(term)
                         placing.append(Task { await self.place(term, s) })
                     }
                 } catch is CancellationError {
                     return
+                } catch let e as URLError where e.code == .cancelled {
+                    return
                 } catch {
                     self.report.error = error.localizedDescription
+                    self.report.errorKind = ClaudeError.kind(of: error)
                 }
                 for p in placing { await p.value }
                 guard s == self.session else { return }
@@ -393,12 +406,29 @@ final class TermHighlighter {
                 read=\(r.readMs)ms first=\(r.firstTermMs)ms total=\(self.elapsed)ms \
                 cached=\(r.cached) ai=\(r.fromAI) marks=\(self.marks.count) ocr=\(r.ocrPlaced)/\(r.ocrMs)ms unplaced=\(r.unplaced.count)
                 """)
+            self.recordMetrics(app: st.appName)
             self.finish()
             if self.marks.isEmpty { self.stop(keepHUD: true) }
         }
     }
 
     private var unplaced: [String] = []
+
+    /// One underline pass, for the Health pane.
+    private func recordMetrics(app: String) {
+        let r = report
+        var f: [String: Any] = [
+            "outcome": r.outcome, "app": app,
+            "readMs": r.readMs, "firstTermMs": r.firstTermMs, "totalMs": elapsed,
+            "blocks": r.blocks, "chars": r.chars,
+            "cached": r.cached, "ai": r.fromAI, "marks": marks.count, "unplaced": r.unplaced.count,
+            "ocrPlaced": r.ocrPlaced, "ocrMs": r.ocrMs,
+            "model": TermFinder.model, "cost": Pricing.cost(model: TermFinder.model, usage: r.usage),
+        ]
+        f.merge(r.usage.fields) { _, new in new }
+        if let k = r.errorKind { f["errorKind"] = k }
+        Metrics.shared.record("highlight", f)
+    }
 
     private var elapsed: Int { Int(Date().timeIntervalSince(t0) * 1000) }
 
@@ -475,7 +505,7 @@ final class TermHighlighter {
         let v = TermMarkView(frame: NSRect(origin: .zero, size: p.frame.size))
         v.onEnter = { [weak self] in self?.hover(term, on: true) }
         v.onExit = { [weak self] in self?.hover(term, on: false) }
-        v.onClick = { [weak self] in self?.open(term) }
+        v.onClick = { [weak self] in self?.open(term, via: "click") }
         p.contentView = v
         p.orderFrontRegardless()
         return p
@@ -490,13 +520,13 @@ final class TermHighlighter {
         if let m = marks.first(where: { $0.term.text == term }), !m.term.label.isEmpty, let last = m.rects.last {
             chip.show(m.term.label, beside: cocoaFrame(last))
         }
-        let work = DispatchWorkItem { [weak self] in self?.open(term) }
+        let work = DispatchWorkItem { [weak self] in self?.open(term, via: "hover") }
         hoverWork = work
         DispatchQueue.main.asyncAfter(deadline: .now() + Self.hoverDelay, execute: work)
     }
 
     /// Opens the card for an underlined term.
-    func open(_ term: String) {
+    func open(_ term: String, via: String = "debug") {
         hoverWork?.cancel()
         guard let st = screen, let mark = marks.first(where: { $0.term.text == term }) else { return }
         var ctx = CapturedContext()
@@ -514,6 +544,7 @@ final class TermHighlighter {
         // Hovering the same underline again shouldn't restart a card that's still open.
         if lastOpened == term, lens.hasOpenCard(summary: ctx.summaryLine) { return }
         lastOpened = term
+        Metrics.shared.record("term_open", ["kind": mark.term.kind, "via": via])
 
         // Place the card off the term: below its last line.
         var anchor = NSEvent.mouseLocation

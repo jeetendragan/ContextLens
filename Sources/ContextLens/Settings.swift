@@ -143,7 +143,7 @@ enum Keychain {
 // MARK: - Settings window
 
 enum SettingsSection: String, CaseIterable, Identifiable {
-    case general = "General", ai = "AI", cards = "Cards & previews", permissions = "Permissions", about = "About"
+    case general = "General", ai = "AI", cards = "Cards & previews", permissions = "Permissions", health = "Health", about = "About"
     var id: String { rawValue }
     var icon: String {
         switch self {
@@ -151,6 +151,7 @@ enum SettingsSection: String, CaseIterable, Identifiable {
         case .ai: "sparkles"
         case .cards: "rectangle.stack"
         case .permissions: "lock.shield"
+        case .health: "waveform.path.ecg"
         case .about: "info.circle"
         }
     }
@@ -173,6 +174,7 @@ struct SettingsView: View {
                 case .ai: AIPane()
                 case .cards: CardsPane()
                 case .permissions: PermissionsPane()
+                case .health: HealthPane()
                 case .about: AboutPane()
                 }
             }
@@ -181,6 +183,9 @@ struct SettingsView: View {
         }
         .frame(width: 780, height: 560)
         .onAppear { section = initial }
+        .onReceive(NotificationCenter.default.publisher(for: .showSettingsSection)) { note in
+            if let s = note.object as? SettingsSection { section = s }
+        }
     }
 }
 
@@ -470,4 +475,9 @@ enum LoginItem {
             return "Couldn't change this: \(error.localizedDescription)"
         }
     }
+}
+
+extension Notification.Name {
+    /// Switches the main window to a section (object: SettingsSection).
+    static let showSettingsSection = Notification.Name("ContextLens.showSettingsSection")
 }
