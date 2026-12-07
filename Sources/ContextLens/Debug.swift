@@ -1,4 +1,5 @@
 import AppKit
+import ScreenCaptureKit
 import Carbon.HIToolbox
 import ApplicationServices
 
@@ -150,6 +151,96 @@ enum DebugHarness {
                 let out = lines, ok = found != nil, visited = n
                 await MainActor.run { write(["tree": out, "found": ok, "visited": visited]) }
             }
+        case "hlprobe":
+            // hlprobe <bundle> <term>: how each way of measuring the term's position answers.
+            guard parts.count == 3, let app = NSRunningApplication.runningApplications(withBundleIdentifier: parts[1]).first else { return }
+            let term = parts[2]
+            Task.detached {
+                guard let st = ScreenTextReader.read(pid: app.processIdentifier) else {
+                    await MainActor.run { write(["error": "no text"]) }
+                    return
+                }
+                var out: [String: Any] = ["blocks": st.blocks.count, "clip": "\(st.clip)", "webArea": st.webArea != nil]
+                if let i = st.blocks.firstIndex(where: { $0.text.contains(term) }) {
+                    let b = st.blocks[i]
+                    let r = (b.text as NSString).range(of: term)
+                    var cf = CFRange(location: b.offset + r.location, length: r.length)
+                    let rv = AXValueCreate(.cfRange, &cf)!
+                    var attrs: CFArray?
+                    AXUIElementCopyParameterizedAttributeNames(b.element, &attrs)
+                    out["block"] = b.text
+                    out["role"] = AX.role(b.element) ?? "?"
+                    out["frame"] = "\(b.frame)"
+                    out["params"] = (attrs as? [String]) ?? []
+                    out["boundsForRange"] = AXGeom.rect(AX.param(b.element, kAXBoundsForRangeParameterizedAttribute, rv)).map { "\($0)" } ?? "nil"
+                    if let area = st.webArea {
+                        out["markerBounds"] = TermLocator.markerBounds(of: r, in: b.element, area: area).map { "\($0)" } ?? "nil"
+                        out["elRange"] = AX.param(b.element, "AXTextMarkerRangeForUIElement", b.element) != nil
+                    }
+                    let w = TermLocator.walkedMarkerBounds(of: r, in: b.element, frame: b.frame, expected: term)
+                    out["walked"] = "\(w.0.map { "\($0)" } ?? "nil") got=\(w.1 ?? "nil")"
+                    if let area = st.webArea, let er = AX.param(b.element, "AXTextMarkerRangeForUIElement", b.element) {
+                        out["elRangeBounds"] = AXGeom.rect(AX.param(b.element, "AXBoundsForTextMarkerRange", er)).map { "\($0)" } ?? "nil"
+                        out["elRangeBoundsArea"] = AXGeom.rect(AX.param(area, "AXBoundsForTextMarkerRange", er)).map { "\($0)" } ?? "nil"
+                        out["elRangeString"] = (AX.param(area, "AXStringForTextMarkerRange", er) as? String) ?? "nil"
+                        let st1 = AX.param(area, "AXStartTextMarkerForTextMarkerRange", er)
+                        out["areaStart"] = st1 != nil
+                        out["areaIndex"] = st1.flatMap { AX.param(area, "AXIndexForTextMarker", $0) as? NSNumber }?.intValue ?? -1
+                        var ap: CFArray?
+                        AXUIElementCopyParameterizedAttributeNames(area, &ap)
+                        out["areaParams"] = ((ap as? [String]) ?? []).filter { $0.contains("Index") || $0.contains("Start") }
+                    }
+                    out["locate"] = TermLocator.locate(term, in: st).map { "\($0.rects)" } ?? "nil"
+                } else {
+                    out["error"] = "term not in any block"
+                }
+                let o = out
+                await MainActor.run { write(o) }
+            }
+        case "rowscan":
+            // rowscan <bundle> <y> <x0> <x1> <step>: the word the page reports at points along a row.
+            let a = parts.count == 3 ? parts[2].split(separator: " ").compactMap { Double($0) } : []
+            guard a.count == 4, let app = NSRunningApplication.runningApplications(withBundleIdentifier: parts[1]).first else { return }
+            Task.detached {
+                guard let st = ScreenTextReader.read(pid: app.processIdentifier), let area = st.webArea else { return }
+                var rows: [String] = []
+                var x = a[1]
+                let t0 = Date()
+                while x <= a[2] {
+                    var p = CGPoint(x: x, y: a[0])
+                    let pv = AXValueCreate(.cgPoint, &p)!
+                    var word = "-", b = "-"
+                    if let m = AX.param(area, "AXTextMarkerForPosition", pv),
+                       let r = AX.param(area, "AXRightWordTextMarkerRangeForTextMarker", m) {
+                        word = (AX.param(area, "AXStringForTextMarkerRange", r) as? String) ?? "?"
+                        b = AXGeom.rect(AX.param(area, "AXBoundsForTextMarkerRange", r)).map { "\(Int($0.minX)),\(Int($0.minY)),\(Int($0.width))" } ?? "nil"
+                    }
+                    rows.append("\(Int(x)): \(word) [\(b)]")
+                    x += a[3]
+                }
+                let out = rows, ms = Int(Date().timeIntervalSince(t0) * 1000)
+                await MainActor.run { write(["rows": out, "ms": ms]) }
+            }
+        case "shot":
+            // shot <x> <y> <w> <h>: PNG of that screen area, our own windows included, to debug/shot.png.
+            let a = parts.dropFirst().joined(separator: " ").split(separator: " ").compactMap { Double($0) }
+            guard a.count == 4 else { return }
+            Task {
+                let rect = CGRect(x: a[0], y: a[1], width: a[2], height: a[3])
+                do {
+                    let content = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: true)
+                    guard let display = content.displays.first(where: { CGDisplayBounds($0.displayID).contains(rect.origin) }) else { return }
+                    let b = CGDisplayBounds(display.displayID)
+                    let filter = SCContentFilter(display: display, excludingWindows: [])
+                    let config = SCStreamConfiguration()
+                    config.sourceRect = rect.offsetBy(dx: -b.minX, dy: -b.minY)
+                    config.width = Int(rect.width * 2); config.height = Int(rect.height * 2)
+                    let img = try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: config)
+                    let url = dir.appendingPathComponent("shot.png")
+                    try NSBitmapImageRep(cgImage: img).representation(using: .png, properties: [:])?.write(to: url)
+                    write(["ok": url.path])
+                } catch { write(["error": error.localizedDescription]) }
+            }
         case "hloff":
             highlighter?.stop()
             write(["ok": true])
@@ -180,7 +271,7 @@ enum DebugHarness {
         write([
             "outcome": r.outcome, "readMs": r.readMs, "firstTermMs": r.firstTermMs, "totalMs": r.totalMs,
             "blocks": r.blocks, "chars": r.chars, "nodes": r.nodes, "cached": r.cached, "fromAI": r.fromAI,
-            "unplaced": r.unplaced, "error": r.error ?? NSNull(),
+            "unplaced": r.unplaced, "error": r.error ?? NSNull(), "ocrPlaced": r.ocrPlaced, "ocrMs": r.ocrMs,
             "marks": marks.map { m in
                 ["term": m.term.text, "kind": m.term.kind, "gloss": m.term.gloss,
                  "rects": m.rects.map { [Int($0.minX), Int($0.minY), Int($0.width), Int($0.height)] }] as [String: Any]

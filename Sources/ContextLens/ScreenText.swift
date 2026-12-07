@@ -276,6 +276,23 @@ enum TermLocator {
         return nil
     }
 
+    /// Chrome: no per-character bounds and no marker indexes, but markers can be walked one
+    /// character at a time from the start of the element. The range's text is checked against `expected`.
+    static func walkedMarkerBounds(of range: NSRange, in el: AXUIElement, frame: CGRect, expected: String) -> (CGRect?, String?) {
+        var f = frame
+        guard range.location + range.length <= 2000,
+              let fv = AXValueCreate(.cgRect, &f),
+              var m = AX.param(el, "AXStartTextMarkerForBounds", fv) else { return (nil, "no start") }
+        func next(_ x: CFTypeRef) -> CFTypeRef? { AX.param(el, "AXNextTextMarkerForTextMarker", x) }
+        for _ in 0..<range.location { guard let n = next(m) else { return (nil, "walk") }; m = n }
+        var end = m
+        for _ in 0..<range.length { guard let n = next(end) else { return (nil, "walk end") }; end = n }
+        guard let tr = AX.param(el, "AXTextMarkerRangeForUnorderedTextMarkers", [m, end] as CFArray) else { return (nil, "range") }
+        let got = AX.param(el, "AXStringForTextMarkerRange", tr) as? String
+        guard got == expected else { return (nil, got) }
+        return (AXGeom.rect(AX.param(el, "AXBoundsForTextMarkerRange", tr)), got)
+    }
+
     static func markerBounds(of range: NSRange, in el: AXUIElement, area: AXUIElement) -> CGRect? {
         guard let elRange = AX.param(el, "AXTextMarkerRangeForUIElement", el),
               let start = AX.param(area, "AXStartTextMarkerForTextMarkerRange", elRange),

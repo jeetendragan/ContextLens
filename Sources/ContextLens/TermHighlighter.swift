@@ -22,7 +22,7 @@ enum TermFinder {
     /// Always the fast model with thinking off: this has to land within about a second.
     static let model = "claude-haiku-5-5"
 
-    static func limit(for chars: Int) -> Int { min(30, max(4, chars / 150)) }
+    static func limit(for chars: Int) -> Int { min(40, max(6, chars / 100)) }
 
     static func system(limit: Int) -> String {
         let today = ISO8601DateFormatter.string(from: Date(), timeZone: .current, formatOptions: [.withFullDate])
@@ -32,8 +32,8 @@ enum TermFinder {
         Underline every named entity on the screen a reader might want to know about: people, companies, investors (VC firms, funds, angels), organisations, products, places, events and works (books, papers, films). In a list of names, such as a list of investors, underline each name.
         Also underline acronyms, technical jargon and specialised concepts, but only the ones a smart general reader may not know.
         Use the full name as written ("New Enterprise Associates (NEA)", "Jensen Huang"), not a fragment of it.
-        Skip everyday words, the site's or app's own name, navigation and interface labels (Home, Sign in, Share, Reply, Subscribe), source and citation chips (e.g. "Wikipedia +2"), dates, numbers, prices, and private people in chats unless they are clearly public figures.
-        Pick at most \(limit), in reading order.
+        Skip everyday words, the site's or app's own name, navigation and interface labels (Home, Sign in, Share, Reply, Subscribe), source and citation chips and the sites they name (e.g. "Wikipedia +2", "Tracxn +1"), dates, numbers, prices, and private people in chats unless they are clearly public figures.
+        Pick at most \(limit), in reading order. Names come first: if you must leave something out, leave out jargon, never a name.
         Copy each term exactly as it appears in the text (same spelling and capitalisation), from within one line of the text, and list each term once.
 
         Output one term per line as: term<TAB>kind<TAB>gloss
@@ -268,6 +268,7 @@ final class TermHighlighter {
         var readMs = 0, firstTermMs = -1, totalMs = 0
         var blocks = 0, chars = 0, nodes = 0
         var cached = 0, fromAI = 0, unplaced: [String] = []
+        var ocrPlaced = 0, ocrMs = -1
         var error: String?
     }
 
@@ -284,6 +285,19 @@ final class TermHighlighter {
     private var originPID: pid_t?
     private var session = 0
     private var task: Task<Void, Never>?
+    /// Reading the screen with Vision, started alongside the Claude call; used where accessibility has no positions.
+    private var ocrTask: Task<ScreenOCR?, Never>?
+
+    private func startOCR(_ st: ScreenText) {
+        ocrTask?.cancel()
+        let clip = st.clip
+        let t = Date()
+        ocrTask = Task { [weak self] in
+            let r = await ScreenOCR.read(clip)
+            await MainActor.run { if self?.report.ocrMs == -1 { self?.report.ocrMs = Int(Date().timeIntervalSince(t) * 1000) } }
+            return r
+        }
+    }
     private var monitors: [Any] = []
     private var activationObserver: NSObjectProtocol?
     private var hoverWork: DispatchWorkItem?
@@ -333,6 +347,7 @@ final class TermHighlighter {
                 return
             }
             self.screen = st
+            self.startOCR(st)
             self.report.blocks = st.blocks.count
             self.report.chars = st.joined.count
             self.report.nodes = st.nodes
@@ -376,7 +391,7 @@ final class TermHighlighter {
             lensLog.notice("""
                 highlight: app=\(st.appName, privacy: .public) blocks=\(st.blocks.count) chars=\(r.chars) \
                 read=\(r.readMs)ms first=\(r.firstTermMs)ms total=\(self.elapsed)ms \
-                cached=\(r.cached) ai=\(r.fromAI) marks=\(self.marks.count) unplaced=\(r.unplaced.count)
+                cached=\(r.cached) ai=\(r.fromAI) marks=\(self.marks.count) ocr=\(r.ocrPlaced)/\(r.ocrMs)ms unplaced=\(r.unplaced.count)
                 """)
             self.finish()
             if self.marks.isEmpty { self.stop(keepHUD: true) }
@@ -397,7 +412,17 @@ final class TermHighlighter {
         guard s == session, let st = screen else { return }
         guard !marks.contains(where: { $0.term.text.lowercased() == term.text.lowercased() }) else { return }
         let taken = marks.flatMap(\.rects)
-        let hit = await Task.detached { TermLocator.locate(term.text, in: st, avoiding: taken) }.value
+        var hit = await Task.detached { TermLocator.locate(term.text, in: st, avoiding: taken) }.value
+        guard s == session else { return }
+        if hit == nil, let ocr = await ocrTask?.value, s == session {
+            // No positions from accessibility (Chrome): find the term in what's on screen.
+            if let rects = ocr.locate(term.text, avoiding: marks.flatMap(\.rects)) {
+                let i = st.blocks.firstIndex { $0.text.localizedCaseInsensitiveContains(term.text) } ?? 0
+                let r = (st.blocks[i].text as NSString).range(of: term.text, options: .caseInsensitive)
+                hit = TermLocator.Hit(block: i, range: r.location == NSNotFound ? NSRange(location: 0, length: 0) : r, rects: rects)
+                report.ocrPlaced += 1
+            }
+        }
         guard s == session else { return }
         guard let hit else { unplaced.append(term.text); return }
         // Another placement may have finished while this one was looking.
@@ -413,6 +438,8 @@ final class TermHighlighter {
         session += 1
         task?.cancel()
         task = nil
+        ocrTask?.cancel()
+        ocrTask = nil
         hoverWork?.cancel()
         scrollWork?.cancel()
         for m in marks { m.panels.forEach { $0.orderOut(nil) } }
@@ -553,6 +580,7 @@ final class TermHighlighter {
             self.marks = []
             guard let st, !st.blocks.isEmpty else { return }
             self.screen = st
+            self.startOCR(st)
             let known = self.cache.lookup(st).known
             var all = terms
             for t in known where !all.contains(t) { all.append(t) }
