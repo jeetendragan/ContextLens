@@ -32,6 +32,8 @@ final class LensViewModel: ObservableObject {
     private var history: [[String: Any]] = []
     private var stopReason: String?
     private var searchResults: [Source] = []
+    private var started = Date()
+    private var firstSearchMs = -1, firstTextMs = -1, searches = 0
     /// Called once the answer ends (finished or failed). Used by the debug harness.
     var onDone: ((LensViewModel) -> Void)?
 
@@ -86,6 +88,8 @@ final class LensViewModel: ObservableObject {
         guard let client else { return }
         isWorking = true
         status = "Thinking…"
+        started = Date()
+        firstSearchMs = -1; firstTextMs = -1; searches = 0
         stopReason = nil
         searchResults = []
         let messages = history
@@ -127,16 +131,21 @@ final class LensViewModel: ObservableObject {
         let i = turns.count - 1
         switch ev {
         case .text(let t):
+            if firstTextMs < 0, !t.trimmed.isEmpty { firstTextMs = Int(Date().timeIntervalSince(started) * 1000) }
             turns[i].markdown += t
             status = "Writing…"
         case .searching:
             // Anything written before a search is preamble; the card comes after.
             turns[i].markdown = ""
+            searches += 1
+            if firstSearchMs < 0 { firstSearchMs = Int(Date().timeIntervalSince(started) * 1000) }
+            firstTextMs = -1   // text before a search is preamble
             status = "Searching the web…"
         case .stopped(let reason):
             stopReason = reason
             let n = turns[i].markdown.count, src = sources.count
-            lensLog.notice("stop_reason=\(reason, privacy: .public) sources=\(src) chars=\(n)")
+            let total = Int(Date().timeIntervalSince(started) * 1000)
+            lensLog.notice("stop_reason=\(reason, privacy: .public) sources=\(src) chars=\(n) timing: search1=\(self.firstSearchMs)ms searches=\(self.searches) firstText=\(self.firstTextMs)ms total=\(total)ms")
         case .searchResult(let url, let title):
             if !searchResults.contains(where: { $0.url == url }) {
                 searchResults.append(Source(url: url, title: title))
