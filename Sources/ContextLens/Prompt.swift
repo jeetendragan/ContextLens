@@ -15,6 +15,7 @@ enum Prompt {
         3. Then fill in the most useful at-a-glance facts for that kind of thing, ranked by that intent.
            - Person: current role and affiliation, what they're known for, how prominent they are (e.g. notable positions, audience size, major coverage), and anything recent.
            - Company or org: what it does, size or funding or ticker and price, HQ, notable recent news.
+           - Investor (VC firm, fund, angel): what kind of investor, stage and sector focus, fund size or assets, best-known portfolio companies, key partners, and their part in the deal or company on the page.
            - Restaurant, shop or venue: cuisine or type, neighbourhood and address, price range, rating, whether to book, and how it compares with others mentioned nearby.
            - Product, paper, repo, place, event: the equivalent key facts.
            - Term, acronym or concept: a plain-language definition, a short example, and what it means in this context.
@@ -45,6 +46,9 @@ enum Prompt {
 
         var t = "Look up what I'm pointing at.\n\n"
         if let s = c.selection { t += "Selected text (this is the target): \"\(s)\"\n" }
+        if let h = c.entityHint {
+            t += "Already identified from the page as: \(h). Use the card layout for that kind of thing, and confirm with web search.\n"
+        }
         if let w = c.hoveredWord { t += "Word under the cursor: \"\(w)\"\n" }
         if let s = c.hoveredSentence { t += "Sentence around the cursor: \"\(s)\"\n" }
         if let e = c.elementText, e != c.hoveredSentence {

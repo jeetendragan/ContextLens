@@ -8,6 +8,9 @@ struct ScreenTextBlock: @unchecked Sendable {
     /// UTF-16 offset of `text` within the element's value (non-zero for a scrolled text area).
     let offset: Int
     let frame: CGRect
+    /// A button or link whose text has no per-character positions (Google's inline entity chips):
+    /// it is located by its frame.
+    var atomic = false
 }
 
 /// The visible text of the front window, with the elements it came from (for on-screen positions).
@@ -103,6 +106,19 @@ enum ScreenTextReader {
         "AXTextField", "AXSearchField", "AXComboBox", "AXScrollBar", "AXImage",
     ]
 
+    /// Chrome and Safari read these out around search highlights; they aren't on screen.
+    private static let hiddenMarkers: Set<String> = ["[Highlight start]", "[Highlight end]"]
+
+    /// A button or link with a short title and no children, sitting inline right after text on the same line.
+    private static func inlineChip(_ el: AXUIElement, frame f: CGRect, after prev: ScreenTextBlock?) -> ScreenTextBlock? {
+        guard let prev, f.height > 0, f.height <= 32, f.width > 0,
+              abs(prev.frame.maxY - f.maxY) < 6, f.minX - prev.frame.maxX < 24, f.minX - prev.frame.maxX > -24,
+              AX.children(el).isEmpty,
+              let title = AX.string(el, kAXTitleAttribute)?.trimmed, title.count >= 2, title.count <= 60
+        else { return nil }
+        return ScreenTextBlock(element: el, text: title, offset: 0, frame: f, atomic: true)
+    }
+
     /// Depth-first in reading order; skips subtrees that are off screen.
     private static func collect(from root: AXUIElement, into st: inout ScreenText, deadline: Date) {
         var stack: [AXUIElement] = [root]
@@ -123,12 +139,19 @@ enum ScreenTextReader {
                 }
             }
             if let f = frame, f.width > 0, f.height > 0, !f.intersects(st.clip) { continue }
+            if role == "AXButton" || role == "AXLink", let f = frame, let b = inlineChip(el, frame: f, after: st.blocks.last) {
+                // Google shows linked names ("Jeff Bezos") as buttons inside a sentence, with no text inside.
+                st.blocks.append(b)
+                chars += b.text.count
+                continue
+            }
             if skipRoles.contains(role) { continue }
 
             switch role {
             case "AXStaticText":
                 guard let f = frame, f.width > 0, f.height > 0,
-                      let v = AX.string(el, kAXValueAttribute), !v.trimmed.isEmpty else { continue }
+                      let v = AX.string(el, kAXValueAttribute), !v.trimmed.isEmpty,
+                      !hiddenMarkers.contains(v.trimmed) else { continue }
                 if st.blocks.last?.text == v { continue }
                 st.blocks.append(ScreenTextBlock(element: el, text: v, offset: 0, frame: f))
                 chars += v.count
@@ -203,6 +226,14 @@ enum TermLocator {
     }
 
     private static func rects(for r: NSRange, text: String, block: ScreenTextBlock, in st: ScreenText) -> [CGRect]? {
+        if block.atomic {
+            // No character positions: the whole chip, or the matching share of it.
+            let len = max((block.text as NSString).length, 1)
+            let f = block.frame
+            let rect = r.length >= len ? f : CGRect(x: f.minX + f.width * CGFloat(r.location) / CGFloat(len), y: f.minY,
+                                                   width: f.width * CGFloat(r.length) / CGFloat(len), height: f.height)
+            return st.clip.contains(CGPoint(x: rect.midX, y: rect.midY)) ? [rect] : nil
+        }
         // One box per word, merged per line: a term can wrap onto the next line.
         var wordRanges: [NSRange] = []
         (text as NSString).enumerateSubstrings(in: NSRange(location: 0, length: (text as NSString).length),

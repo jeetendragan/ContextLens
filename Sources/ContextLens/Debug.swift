@@ -118,6 +118,38 @@ enum DebugHarness {
                        "summary": vm.contextSummary])
             }
             h.open(term)
+        case "axtree":
+            // axtree <bundle> <text>: dump the subtree of the parent of the element whose value holds <text>.
+            guard parts.count == 3, let app = NSRunningApplication.runningApplications(withBundleIdentifier: parts[1]).first else { return }
+            let needle = parts[2]
+            Task.detached {
+                let ax = AXUIElementCreateApplication(app.processIdentifier)
+                var lines: [String] = []
+                guard let win = AX.element(ax, kAXFocusedWindowAttribute) ?? AX.element(ax, kAXMainWindowAttribute) else {
+                    await MainActor.run { write(["error": "no window"]) }
+                    return
+                }
+                var queue = [win]
+                var found: AXUIElement?
+                var n = 0
+                let deadline = Date().addingTimeInterval(8)
+                while !queue.isEmpty, n < 6000, Date() < deadline {
+                    let el = queue.removeFirst(); n += 1
+                    if AX.role(el) == "AXStaticText", let v = AX.string(el, kAXValueAttribute), v.contains(needle) { found = el; break }
+                    queue.append(contentsOf: AX.children(el))
+                }
+                var root = found
+                for _ in 0..<3 { if let r = root, let p = AX.element(r, kAXParentAttribute) { root = p } }
+                func dump(_ el: AXUIElement, _ d: Int) {
+                    guard lines.count < 200 else { return }
+                    let f = AXGeom.frame(of: el).map { "\(Int($0.minX)),\(Int($0.minY)) \(Int($0.width))x\(Int($0.height))" } ?? "-"
+                    lines.append(String(repeating: "  ", count: d) + "\(AX.role(el) ?? "?") v=\((AX.string(el, kAXValueAttribute) ?? "").prefix(50)) t=\((AX.string(el, kAXTitleAttribute) ?? "").prefix(40)) d=\((AX.string(el, kAXDescriptionAttribute) ?? "").prefix(40)) [\(f)]")
+                    for k in AX.children(el) { dump(k, d + 1) }
+                }
+                if let root { dump(root, 0) }
+                let out = lines, ok = found != nil, visited = n
+                await MainActor.run { write(["tree": out, "found": ok, "visited": visited]) }
+            }
         case "hloff":
             highlighter?.stop()
             write(["ok": true])
@@ -150,7 +182,7 @@ enum DebugHarness {
             "blocks": r.blocks, "chars": r.chars, "nodes": r.nodes, "cached": r.cached, "fromAI": r.fromAI,
             "unplaced": r.unplaced, "error": r.error ?? NSNull(),
             "marks": marks.map { m in
-                ["term": m.term.text, "kind": m.term.kind,
+                ["term": m.term.text, "kind": m.term.kind, "gloss": m.term.gloss,
                  "rects": m.rects.map { [Int($0.minX), Int($0.minY), Int($0.width), Int($0.height)] }] as [String: Any]
             },
         ])

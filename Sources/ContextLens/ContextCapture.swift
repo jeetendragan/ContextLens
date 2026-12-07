@@ -20,6 +20,8 @@ struct CapturedContext {
     var focusInFieldElsewhere = false
     /// How the hovered word was found (for logs and the debug harness).
     var wordSource = ""
+    /// What the target already is, from the underline pass ("Investor · VC firm, led the Series E").
+    var entityHint: String?
 
     var hasAnyText: Bool {
         selection != nil || hoveredWord != nil || elementText != nil || pageText != nil
