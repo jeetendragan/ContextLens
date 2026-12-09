@@ -255,6 +255,8 @@ struct AIPane: View {
                     Text("Stored on this Mac in a file only your account can read.")
                         .font(.caption).foregroundStyle(.secondary)
                     Spacer()
+                    Link("Get a key…", destination: URL(string: "https://platform.claude.com/settings/keys")!)
+                        .font(.caption)
                     if saved { Text("Saved").font(.caption).foregroundStyle(.green) }
                 }
             }
