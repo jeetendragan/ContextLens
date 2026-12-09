@@ -176,10 +176,18 @@ protocol StackCard: AnyObject {
 }
 
 @MainActor
-func makeCardPanel(size: NSSize) -> LensPanel {
+func makeCardPanel(size: NSSize, glass: Bool = false) -> LensPanel {
+    // A glass card draws its own rounded, translucent body: the window itself is clear and borderless.
+    let style: NSWindow.StyleMask = glass ? [.nonactivatingPanel, .borderless, .resizable]
+                                          : [.nonactivatingPanel, .titled, .fullSizeContentView, .resizable]
     let panel = LensPanel(contentRect: NSRect(origin: .zero, size: size),
-                          styleMask: [.nonactivatingPanel, .titled, .fullSizeContentView, .resizable],
-                          backing: .buffered, defer: false)
+                          styleMask: style, backing: .buffered, defer: false)
+    if glass {
+        panel.isOpaque = false
+        panel.backgroundColor = .clear
+        panel.hasShadow = true
+        panel.minSize = NSSize(width: 340, height: 260)
+    }
     panel.isFloatingPanel = true
     panel.level = .floating
     panel.titleVisibility = .hidden
@@ -204,13 +212,15 @@ final class LensCard: StackCard {
     var originPID: pid_t?
 
     init(size: NSSize, onClose: @escaping (StackCard) -> Void, onPreview: @escaping (LensCard, URL, String) -> Void) {
-        panel = makeCardPanel(size: size)
+        panel = makeCardPanel(size: size, glass: true)
         panel.contentView = NSHostingView(rootView: LensView(vm: vm,
                                                              onClose: { [weak self] in if let self { onClose(self) } },
                                                              onDrag: { [weak self] in self?.pinned = true },
                                                              onPreview: { [weak self] url, title in
                                                                  if let self { onPreview(self, url, title) }
                                                              }))
+        // The shadow follows the card's rounded shape once it has been drawn.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { [weak panel] in panel?.invalidateShadow() }
     }
 
     func stop() { vm.cancel() }
@@ -223,7 +233,7 @@ final class LensController {
     private var cards: [StackCard] = []         // bottom → top
     private let previewSize = NSSize(width: 560, height: 680)
     private var keyMonitor: Any?
-    private let panelSize = NSSize(width: 400, height: 440)
+    private let panelSize = NSSize(width: 420, height: 510)
     private let cascade: CGFloat = 32
     private var activationObserver: NSObjectProtocol?
 
@@ -548,116 +558,7 @@ final class LensController {
     }
 }
 
-// MARK: - Views
-
-struct LensView: View {
-    @ObservedObject var vm: LensViewModel
-    var onClose: () -> Void
-    var onDrag: () -> Void = {}
-    var onPreview: (URL, String) -> Void = { _, _ in }
-    @State private var followUp = ""
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            header
-            Divider()
-            ScrollView {
-                VStack(alignment: .leading, spacing: 14) {
-                    ForEach(vm.turns) { turn in
-                        if let q = turn.question {
-                            Text("↳ \(q)").font(.callout.weight(.semibold)).foregroundStyle(.secondary)
-                        }
-                        if turn.markdown.isEmpty && vm.isWorking && turn.id == vm.turns.last?.id {
-                            Text(vm.status).foregroundStyle(.secondary).font(.callout)
-                        } else {
-                            MarkdownBlock(text: turn.markdown)
-                        }
-                    }
-                    if let error = vm.error {
-                        Text(error).foregroundStyle(.red).font(.callout)
-                    }
-                }
-                .padding(14)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            }
-            if !vm.sources.isEmpty {
-                Divider()
-                sources
-            }
-            Divider()
-            TextField("Ask a follow-up…", text: $followUp)
-                .textFieldStyle(.plain)
-                .padding(.horizontal, 14)
-                .padding(.vertical, 10)
-                .disabled(vm.isWorking)
-                .onSubmit {
-                    vm.ask(followUp)
-                    followUp = ""
-                }
-        }
-        .frame(minWidth: 320, minHeight: 240)
-        .environment(\.openURL, OpenURLAction { url in
-            guard let scheme = url.scheme?.lowercased(), scheme == "http" || scheme == "https" else { return .systemAction }
-            onPreview(url, url.host ?? url.absoluteString)
-            return .handled
-        })
-    }
-
-    private var header: some View {
-        HStack(spacing: 8) {
-            Image(systemName: "sparkle.magnifyingglass").foregroundStyle(.secondary)
-            Text(vm.contextSummary)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
-                .truncationMode(.tail)
-            Spacer()
-            if vm.isWorking {
-                ProgressView().controlSize(.small)
-            }
-            Button {
-                NSPasteboard.general.clearContents()
-                NSPasteboard.general.setString(vm.copyText, forType: .string)
-            } label: {
-                Image(systemName: "doc.on.doc")
-            }
-            .buttonStyle(.plain)
-            .help("Copy")
-            Button(action: onClose) {
-                Image(systemName: "xmark")
-            }
-            .buttonStyle(.plain)
-            .help("Close (Esc)")
-        }
-        .padding(.horizontal, 14)
-        .padding(.top, 10)
-        .padding(.bottom, 8)
-        .background(WindowDragArea(onDrag: onDrag))
-        .help("Drag to move")
-    }
-
-    private var sources: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 6) {
-                ForEach(vm.sources) { s in
-                    if let url = URL(string: s.url) {
-                        Link(s.domain, destination: url)
-                            .font(.caption)
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 3)
-                            .background(Capsule().fill(Color.secondary.opacity(0.12)))
-                            .overlay(HoverArea(delay: AppSettings.shared.hoverDelay) {
-                                if AppSettings.shared.hoverPreviews { onPreview(url, s.title) }
-                            })
-                            .help(s.title)
-                    }
-                }
-            }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 8)
-        }
-    }
-}
+// MARK: - Views (the card itself is in CardView.swift)
 
 /// Fires after the pointer rests on a view for `delay` seconds. Works in our non-activating panels,
 /// which don't get SwiftUI hover events while another app is active. Doesn't block clicks.
@@ -738,49 +639,5 @@ struct WindowDragArea: NSViewRepresentable {
         override func resetCursorRects() {
             addCursorRect(bounds, cursor: .openHand)
         }
-    }
-}
-
-/// Line-based Markdown renderer that copes with partial (streaming) text.
-struct MarkdownBlock: View {
-    let text: String
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            ForEach(Array(text.components(separatedBy: "\n").enumerated()), id: \.offset) { _, raw in
-                line(raw)
-            }
-        }
-        .textSelection(.enabled)
-        .frame(maxWidth: .infinity, alignment: .leading)
-    }
-
-    @ViewBuilder
-    private func line(_ raw: String) -> some View {
-        let l = raw.trimmed
-        if l.isEmpty || l == "---" {
-            EmptyView()
-        } else if l.hasPrefix("# ") {
-            inline(String(l.dropFirst(2))).font(.title3.weight(.semibold))
-        } else if l.hasPrefix("#") {
-            inline(l.drop(while: { $0 == "#" }).trimmed).font(.headline)
-        } else if l.hasPrefix("- ") || l.hasPrefix("* ") || l.hasPrefix("• ") {
-            HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text("•").foregroundStyle(.secondary)
-                inline(String(l.dropFirst(2)))
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-        } else if l.hasPrefix("_") && l.hasSuffix("_") && l.count > 2 {
-            inline(l).font(.callout).foregroundStyle(.secondary)
-        } else {
-            inline(l).fixedSize(horizontal: false, vertical: true)
-        }
-    }
-
-    private func inline(_ s: String) -> Text {
-        if let a = try? AttributedString(markdown: s, options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace)) {
-            return Text(a)
-        }
-        return Text(s)
     }
 }

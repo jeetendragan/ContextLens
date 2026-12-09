@@ -7,6 +7,7 @@ import SwiftUI
 @MainActor
 struct ContextLensMain {
     static func main() {
+        CardRender.runIfAsked()
         let app = NSApplication.shared
         let delegate = AppDelegate()
         app.delegate = delegate
