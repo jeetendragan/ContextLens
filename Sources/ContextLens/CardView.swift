@@ -625,8 +625,11 @@ struct CardMarkdown: View {
                     Text(label.uppercased())
                         .font(.system(size: 9.5, weight: .semibold))
                         .tracking(0.5)
+                        // Never break inside a word ("HEADQUARTER-S"): shrink a long one instead.
+                        .lineLimit(label.split(separator: " ").count)
+                        .minimumScaleFactor(0.75)
                         .foregroundStyle(.secondary)
-                        .frame(width: 82, alignment: .leading)
+                        .frame(width: 84, alignment: .leading)
                         .fixedSize(horizontal: false, vertical: true)
                     inline(value)
                         .font(.system(size: 12.5))
