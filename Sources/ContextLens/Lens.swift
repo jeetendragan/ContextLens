@@ -34,6 +34,13 @@ final class LensViewModel: ObservableObject {
     private var searchResults: [Source] = []
     private var started = Date()
     private var firstSearchMs = -1, firstTextMs = -1, searches = 0
+    private var usage = Usage()
+    /// A run is in flight and hasn't been recorded in the health metrics yet.
+    private var runOpen = false
+    /// Where the lookup came from, for the health metrics: tap, underline, stacked or page.
+    var metricsSource = "tap"
+    /// At least one answer in this card finished with text.
+    private(set) var answered = false
     /// Called once the answer ends (finished or failed). Used by the debug harness.
     var onDone: ((LensViewModel) -> Void)?
     /// Asking a follow-up by voice.
@@ -55,6 +62,11 @@ final class LensViewModel: ObservableObject {
     }
 
     func showError(_ message: String) {
+        showError(message, kind: nil)
+    }
+
+    private func showError(_ message: String, kind: String?, status httpStatus: Int? = nil) {
+        if runOpen { recordRun(outcome: "error", errorKind: kind ?? "other", status: httpStatus) }
         isWorking = false
         status = ""
         error = message
@@ -86,6 +98,7 @@ final class LensViewModel: ObservableObject {
     }
 
     func cancel() {
+        if runOpen { recordRun(outcome: "cancelled") }
         task?.cancel()
         task = nil
         isWorking = false
@@ -98,6 +111,8 @@ final class LensViewModel: ObservableObject {
         status = "Thinking…"
         started = Date()
         firstSearchMs = -1; firstTextMs = -1; searches = 0
+        usage = Usage()
+        runOpen = true
         stopReason = nil
         searchResults = []
         let messages = history
@@ -110,7 +125,8 @@ final class LensViewModel: ObservableObject {
             } catch is CancellationError {
             } catch let e as URLError where e.code == .cancelled {
             } catch {
-                self?.showError(error.localizedDescription)
+                self?.showError(error.localizedDescription, kind: ClaudeError.kind(of: error),
+                                status: (error as? ClaudeError)?.status)
             }
         }
     }
@@ -131,7 +147,55 @@ final class LensViewModel: ObservableObject {
         default:
             if empty { error = "No answer came back. Try again." }
         }
+        let outcome: String
+        switch stopReason {
+        case "refusal": outcome = "refusal"
+        case "max_tokens" where empty: outcome = "max_tokens"
+        case "pause_turn" where empty: outcome = "pause_turn"
+        default: outcome = empty ? "empty" : "ok"
+        }
+        if !empty { answered = true }
+        recordRun(outcome: outcome)
         onDone?(self)
+    }
+
+    /// One finished (or failed, or abandoned) answer, for the Health pane.
+    private func recordRun(outcome: String, errorKind: String? = nil, status: Int? = nil) {
+        runOpen = false
+        let model = client?.model ?? ""
+        var f: [String: Any] = [
+            "outcome": outcome, "model": model,
+            "source": turns.count > 1 ? "follow-up" : metricsSource,
+            "app": appName,
+            "firstSearchMs": firstSearchMs, "firstTextMs": firstTextMs,
+            "totalMs": Int(Date().timeIntervalSince(started) * 1000),
+            "searches": searches, "sources": sources.count,
+            "chars": turns.last?.markdown.count ?? 0,
+            "cost": Pricing.cost(model: model, usage: usage),
+        ]
+        f.merge(usage.fields) { _, new in new }
+        if let errorKind { f["errorKind"] = errorKind }
+        if let status { f["status"] = status }
+        if let kind = Self.entityKind(in: turns.first?.markdown ?? "") { f["kind"] = kind }
+        Metrics.shared.record("card", f)
+    }
+
+    /// The app the lookup started in (from the context summary "App · “term”").
+    private var appName: String {
+        contextSummary.components(separatedBy: " · ").first ?? ""
+    }
+
+    /// The entity type from the card's "_type · identity_" line ("person", "company", …).
+    static func entityKind(in markdown: String) -> String? {
+        for line in markdown.split(separator: "\n").prefix(4) {
+            let l = line.trimmingCharacters(in: .whitespaces)
+            guard l.hasPrefix("_") || l.hasPrefix("*") else { continue }
+            let inner = l.trimmingCharacters(in: CharacterSet(charactersIn: "_* "))
+            let kind = (inner.components(separatedBy: " · ").first ?? inner)
+                .trimmingCharacters(in: .whitespaces).lowercased()
+            if !kind.isEmpty, kind.count <= 24 { return kind }
+        }
+        return nil
     }
 
     private func handle(_ ev: StreamEvent) {
@@ -158,6 +222,8 @@ final class LensViewModel: ObservableObject {
             if !searchResults.contains(where: { $0.url == url }) {
                 searchResults.append(Source(url: url, title: title))
             }
+        case .usage(let u):
+            usage = u
         case .citation(let url, let title):
             if sources.count < 6, !sources.contains(where: { $0.url == url }) {
                 sources.append(Source(url: url, title: title))
@@ -218,6 +284,9 @@ final class LensCard: StackCard {
     /// Set once the user drags the card: then it stays until closed (Esc / ×), even on outside clicks.
     var pinned = false
     var originPID: pid_t?
+    let openedAt = Date()
+    /// Pages previewed from this card's sources (for the health metrics).
+    var previews = 0
 
     init(size: NSSize, onClose: @escaping (StackCard) -> Void, onPreview: @escaping (LensCard, URL, String) -> Void) {
         panel = makeCardPanel(size: size, glass: true)
@@ -293,6 +362,7 @@ final class LensController {
         let webUnder = under as? WebCard
         let origin = under?.originPID ?? frontPID
 
+        let t0 = Date()
         Task {
             var ctx: CapturedContext
             if let parent {
@@ -322,9 +392,20 @@ final class LensController {
                 DebugHarness.report(ctx, outcome: "captured")
                 return
             }
+            let captureMs = Int(Date().timeIntervalSince(t0) * 1000)
+            let source = parent != nil ? "stacked" : webUnder != nil ? "page" : "tap"
+            func recordCapture(_ outcome: String) {
+                Metrics.shared.record("capture", [
+                    "outcome": outcome, "ms": captureMs, "source": source, "app": ctx.appName,
+                    "how": ctx.selection != nil ? "selection" : ctx.hoveredWord != nil ? "word"
+                        : ctx.elementText != nil ? "element" : ctx.pageText != nil ? "page" : "none",
+                    "wordSource": ctx.wordSource,
+                ])
+            }
             // A real hyperlink under the pointer, or text that is itself a URL (selected or hovered).
             let link = (ctx.selection == nil ? ctx.linkURL : nil) ?? URLSniffer.url(for: ctx)
             if let link {
+                recordCapture("link")
                 if debug { DebugHarness.report(ctx, outcome: "preview", preview: link) }
                 // Pointing at a hyperlink: open the page itself rather than a card about it.
                 lensLog.notice("link: \(link.absoluteString, privacy: .public)")
@@ -341,6 +422,7 @@ final class LensController {
                                 onClose: { [weak self] in self?.close($0) },
                                 onPreview: { [weak self] in self?.preview($1, title: $2, from: $0) })
             card.originPID = origin
+            card.vm.metricsSource = source
             if debug {
                 let captured = ctx
                 card.vm.onDone = { DebugHarness.report(captured, outcome: "card", card: $0) }
@@ -363,15 +445,18 @@ final class LensController {
                 """)
 
             if parent != nil && ctx.selection == nil && ctx.hoveredWord == nil {
+                recordCapture("card-noword")
                 card.vm.showError("Point at a word or select some text in the card, then press \(AppSettings.shared.shortcut.label) again.")
                 return
             }
             guard ctx.hasAnyText || ctx.screenshotJPEG != nil else {
+                recordCapture(AXIsProcessTrusted() ? "empty" : "no-ax")
                 card.vm.showError(AXIsProcessTrusted()
                     ? "Couldn't read anything under the cursor. Try selecting the text first, or allow Screen Recording in Settings so Context Lens can see apps that don't expose text."
                     : "Context Lens needs the Accessibility permission to read text under your cursor. Open System Settings → Privacy & Security → Accessibility and turn on Context Lens.")
                 return
             }
+            recordCapture("card")
             card.vm.start(context: ctx, client: client)
         }
     }
@@ -386,6 +471,7 @@ final class LensController {
                             onClose: { [weak self] in self?.close($0) },
                             onPreview: { [weak self] in self?.preview($1, title: $2, from: $0) })
         card.originPID = origin
+        card.vm.metricsSource = "underline"
         card.vm.onDone = onDone
         cards.append(card)
         card.vm.showReading()
@@ -447,6 +533,7 @@ final class LensController {
 
     /// Opens a source link in a floating web panel beside the card it came from.
     func preview(_ url: URL, title: String, from owner: LensCard) {
+        owner.previews += 1
         openPreview(url, title: title, owner: owner, origin: owner.originPID, beside: owner.panel.frame)
     }
 
@@ -483,10 +570,19 @@ final class LensController {
             web.panel.makeKeyAndOrderFront(nil)   // opened by the hotkey: Esc should close it
         }
         installMonitors()
+        Metrics.shared.record("preview", ["from": owner != nil ? "card" : "pointer"])
         lensLog.notice("preview: \(url.host ?? "-", privacy: .public)")
     }
 
     func close(_ card: StackCard) {
+        if let lens = card as? LensCard {
+            Metrics.shared.record("card_closed", [
+                "lifetimeMs": Int(Date().timeIntervalSince(lens.openedAt) * 1000),
+                "followUps": max(0, lens.vm.turns.count - 1),
+                "pinned": lens.pinned, "previews": lens.previews,
+                "answered": lens.vm.answered, "source": lens.vm.metricsSource,
+            ])
+        }
         card.stop()
         card.panel.orderOut(nil)
         cards.removeAll { $0 === card }

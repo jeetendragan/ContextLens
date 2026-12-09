@@ -1,5 +1,6 @@
 import AppKit
 import ScreenCaptureKit
+import SwiftUI
 import Carbon.HIToolbox
 import ApplicationServices
 
@@ -269,6 +270,24 @@ enum DebugHarness {
                            "locale": AppSettings.shared.voiceLocale ?? "system"])
                 } catch { write(["error": error.localizedDescription]) }
             }
+        case "healthshot":
+            // healthshot <events.jsonl> [24h|7d|30d|90d]: render the Health pane from that file to debug/health.png.
+            let args = parts.dropFirst().joined(separator: " ").split(separator: " ").map(String.init)
+            guard let path = args.first else { return }
+            let range: HealthStats.Range = ["24h": .day, "30d": .month, "90d": .quarter][args.count > 1 ? args[1] : ""] ?? .week
+            let events = Metrics.parse(URL(fileURLWithPath: path))
+            let stats = HealthStats(events: events, range: range, now: events.last?.date ?? Date())
+            let renderer = ImageRenderer(content: HealthPane(stats: stats).frame(width: 590).background(Color.white))
+            renderer.scale = 2
+            let url = dir.appendingPathComponent("health.png")
+            if let img = renderer.cgImage {
+                try? NSBitmapImageRep(cgImage: img).representation(using: .png, properties: [:])?.write(to: url)
+            }
+            let c = stats.current
+            write(["ok": url.path, "events": events.count, "lookups": c.lookups, "ok_cards": c.ok,
+                   "success": c.successRate ?? -1, "firstTextP50": c.firstTextP50 ?? -1, "totalP90": c.totalP90 ?? -1,
+                   "cost": c.cost, "placement": c.placementRate ?? -1, "crashes": c.crashes,
+                   "kinds": stats.kinds.map { "\($0.label)=\($0.value)" }])
         case "hloff":
             highlighter?.stop()
             write(["ok": true])

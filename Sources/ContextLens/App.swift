@@ -37,6 +37,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         setupStatusItem()
 
         registerHotKey()
+        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "dev"
+        handleSIGTERM()
+        Metrics.shared.markLaunch(version: version, model: AppSettings.shared.model,
+                                  hotkey: HotKeyStatus.shared.registered)
         DebugHarness.install(lens: lens, highlighter: highlighter)
         NotificationCenter.default.addObserver(forName: .shortcutChanged, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.registerHotKey() }
@@ -59,6 +63,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         if !atLogin || (AppSettings.shared.apiKey ?? "").isEmpty {
             showSettings()
         }
+    }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        Metrics.shared.markCleanExit()
+    }
+
+    /// `kill`/`pkill` (build.sh, Activity Monitor's Quit) sends SIGTERM, which skips applicationWillTerminate.
+    /// That's a deliberate quit, not a crash, so note it as a clean exit before going.
+    private var termSource: DispatchSourceSignal?
+    private func handleSIGTERM() {
+        signal(SIGTERM, SIG_IGN)
+        let src = DispatchSource.makeSignalSource(signal: SIGTERM, queue: .main)
+        src.setEventHandler {
+            Metrics.shared.markCleanExit()
+            exit(0)
+        }
+        src.resume()
+        termSource = src
     }
 
     /// Opening the app again while it runs (Spotlight, Finder, Dock) shows the window.
@@ -152,6 +174,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let settings = NSMenuItem(title: "Open Context Lens…", action: #selector(showSettings), keyEquivalent: ",")
         settings.target = self
         menu.addItem(settings)
+        let health = NSMenuItem(title: "App Health…", action: #selector(showHealth), keyEquivalent: "")
+        health.target = self
+        menu.addItem(health)
 
         menu.addItem(.separator())
         let quit = NSMenuItem(title: "Quit Context Lens", action: #selector(quit), keyEquivalent: "q")
@@ -178,6 +203,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         NSApp.setActivationPolicy(.regular)
         NSApp.activate(ignoringOtherApps: true)
         settingsWindow?.makeKeyAndOrderFront(nil)
+    }
+
+    @objc func showHealth() {
+        showSettings()
+        NotificationCenter.default.post(name: .showSettingsSection, object: SettingsSection.health)
     }
 
     func windowWillClose(_ notification: Notification) {

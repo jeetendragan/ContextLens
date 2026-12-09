@@ -7,11 +7,36 @@ enum StreamEvent {
     /// A page the web search returned (used as sources when the answer cites nothing).
     case searchResult(url: String, title: String)
     case stopped(reason: String)
+    /// Token counts so far (sent after message_start and again with the final message_delta).
+    case usage(Usage)
 }
 
 struct ClaudeError: LocalizedError {
     let message: String
+    /// HTTP status, when the API answered with an error.
+    var status: Int? = nil
+    /// The API's error type ("rate_limit_error", "overloaded_error", …), when it gave one.
+    var type: String? = nil
     var errorDescription: String? { message }
+
+    /// A short bucket for the health dashboard: auth, rate_limit, overloaded, server, bad_request, stream, network, other.
+    static func kind(of error: Error) -> String {
+        if let e = error as? ClaudeError {
+            switch (e.status, e.type) {
+            case (401, _), (403, _), (_, "authentication_error"), (_, "permission_error"): return "auth"
+            case (429, _), (_, "rate_limit_error"): return "rate_limit"
+            case (529, _), (_, "overloaded_error"): return "overloaded"
+            case (let s?, _) where s >= 500: return "server"
+            case (let s?, _) where s >= 400: return "bad_request"
+            case (nil, _): return "stream"
+            default: return "other"
+            }
+        }
+        if let u = error as? URLError {
+            return u.code == .timedOut ? "timeout" : "network"
+        }
+        return "other"
+    }
 }
 
 /// Minimal streaming client for the Claude Messages API, with the server-side web search tool.
@@ -54,9 +79,12 @@ struct ClaudeClient {
                 data.append(b)
                 if data.count > 20_000 { break }
             }
-            throw ClaudeError(message: Self.describe(status: http.statusCode, body: data))
+            let type = ((try? JSONSerialization.jsonObject(with: data)) as? [String: Any])
+                .flatMap { $0["error"] as? [String: Any] }?["type"] as? String
+            throw ClaudeError(message: Self.describe(status: http.statusCode, body: data), status: http.statusCode, type: type)
         }
 
+        var usage = Usage()
         for try await line in bytes.lines {
             try Task.checkCancellation()
             guard line.hasPrefix("data:") else { continue }
@@ -66,6 +94,11 @@ struct ClaudeClient {
                   let type = obj["type"] as? String else { continue }
 
             switch type {
+            case "message_start":
+                if let u = (obj["message"] as? [String: Any])?["usage"] as? [String: Any] {
+                    Self.merge(u, into: &usage)
+                    await onEvent(.usage(usage))
+                }
             case "content_block_start":
                 let block = obj["content_block"] as? [String: Any]
                 if block?["type"] as? String == "server_tool_use" {
@@ -92,15 +125,32 @@ struct ClaudeClient {
                     break
                 }
             case "message_delta":
+                if let u = obj["usage"] as? [String: Any] {
+                    Self.merge(u, into: &usage)
+                    await onEvent(.usage(usage))
+                }
                 if let d = obj["delta"] as? [String: Any], let reason = d["stop_reason"] as? String {
                     await onEvent(.stopped(reason: reason))
                 }
             case "error":
                 let e = obj["error"] as? [String: Any]
-                throw ClaudeError(message: (e?["message"] as? String) ?? "The response stream failed.")
+                throw ClaudeError(message: (e?["message"] as? String) ?? "The response stream failed.",
+                                  type: e?["type"] as? String)
             default:
                 break
             }
+        }
+    }
+
+    /// Usage counts in message_delta are cumulative, so keep the larger value of each.
+    private static func merge(_ u: [String: Any], into usage: inout Usage) {
+        func n(_ k: String) -> Int { (u[k] as? NSNumber)?.intValue ?? 0 }
+        usage.input = max(usage.input, n("input_tokens"))
+        usage.output = max(usage.output, n("output_tokens"))
+        usage.cacheRead = max(usage.cacheRead, n("cache_read_input_tokens"))
+        usage.cacheWrite = max(usage.cacheWrite, n("cache_creation_input_tokens"))
+        if let s = (u["server_tool_use"] as? [String: Any])?["web_search_requests"] as? NSNumber {
+            usage.webSearches = max(usage.webSearches, s.intValue)
         }
     }
 
