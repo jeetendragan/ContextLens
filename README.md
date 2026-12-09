@@ -1,58 +1,53 @@
+<img src="images/icon.png" width="84" alt="">
+
 # Context Lens
 
-Point at any text on your Mac, press **⌘`**, and a card pops up next to the cursor telling you what it is: who a person is and how prominent they are, what a company does, what a term means. It uses the surrounding page to pick the right meaning.
+Point at any name, company or term on your Mac, press **⌥\`**, and a card tells you what it is. It reads the page around your pointer to get the right one, searches the web, and lists its sources.
+
+![Pointing at a name in an article opens a card about that person](images/lookup.jpg)
+
+## What it does
+
+- **Tap ⌥\`** to look up the word under your pointer, or whatever you've selected. It works in most apps, PDFs included. On a link, it opens the page in a preview.
+- **Hold ⌥\`** to underline the people, companies, acronyms and jargon in the front window. Hover over one for its card.
+- **Ask a follow-up** in the card, typed or spoken. Speech is turned into text on your Mac.
+- **Preview sources** beside the card by hovering over them.
+- **Stack cards** by looking up a word inside a card. Esc closes the top one, and dragging a card keeps it open.
+
+## Install
+
+You need macOS 14 or later, Apple's Command Line Tools 26 or later (`xcode-select --install`), and a [Claude API key](https://platform.claude.com/settings/keys). You pay Anthropic for what you use.
+
+```bash
+git clone https://github.com/jeetendragan/ContextLens.git
+cd ContextLens
+./build.sh && open "/Applications/Context Lens.app"
+```
+
+Then:
+
+1. Paste your API key into the window that opens.
+2. Allow **Accessibility** when macOS asks. Context Lens needs it to read the text under your pointer.
+3. Optionally allow **Screen Recording**, which helps with PDFs, images and Chrome, and **Microphone**, for spoken follow-ups.
+
+To remove it, quit the app, then delete `/Applications/Context Lens.app` and `~/Library/Application Support/Context Lens`.
+
+### Keeping permissions across rebuilds
+
+Without a signing certificate, macOS treats every build as a new app and asks for permissions again. To avoid that, create a self-signed code-signing certificate named `Context Lens Dev` in Keychain Access (Certificate Assistant › Create a Certificate). `build.sh` uses it automatically.
+
+## Privacy
+
+Context Lens reads the screen only when you press the shortcut. It has no server and no account.
+
+| | |
+|---|---|
+| **Sent to Anthropic** | The text around your pointer, the app and window name, the page address, and a small screenshot around the pointer (you can turn this off). Holding the key sends the front window's visible text. |
+| **Kept on your Mac** | Your API key, in a file only your account can read, and the usage stats shown in App Health. |
+| **Never read** | The contents of password fields. |
 
 ## How it works
 
-1. **Hotkey**: a global Carbon hotkey (⌘`). It needs no permissions.
-2. **Read the screen**: through the macOS Accessibility API it reads:
-   - your selected text, if any (this takes priority),
-   - the exact word and sentence under the cursor,
-   - the window title, the URL (Safari and Chrome), and nearby text from the page.
-   It turns on `AXManualAccessibility` for Chrome and Electron apps so their web content is readable. It skips password fields.
-3. **Screenshot** (optional): a 640×320 crop around the cursor with a red ring marking the pointer. This covers PDFs, images and apps that don't expose text.
-4. **Claude**: everything goes to the Messages API (Haiku 5.5 by default), with the server-side web search tool for current facts. The card streams in, sources appear as chips, and you can ask follow-ups in the box at the bottom.
+A global hotkey triggers a read of the screen through the macOS Accessibility API, with on-screen text recognition as a fallback for underlines. That context goes to Claude (Haiku 5.5 unless you pick another model) with web search, and the answer streams into a floating SwiftUI panel. It's a plain Swift package with no dependencies.
 
-## Build and run
-
-Requirements: macOS 14 or later, and Xcode or the Command Line Tools (`xcode-select --install`).
-
-```bash
-cd ContextLens
-chmod +x build.sh
-./build.sh
-open "build/Context Lens.app"
-```
-
-On first launch:
-1. Paste your Claude API key in Settings (get one at https://platform.claude.com). It's stored in your Keychain.
-2. Grant **Accessibility** (System Settings → Privacy & Security → Accessibility → enable Context Lens).
-3. Optionally grant **Screen Recording** for the screenshot context.
-4. Quit and reopen the app once after granting permissions.
-
-A magnifier icon appears in the menu bar. Point at a name on any page and press ⌘`. Esc or a click elsewhere closes the card.
-
-### Permissions across rebuilds
-`build.sh` signs ad hoc by default, so macOS treats each rebuild as a new app and you'll need to re-enable Accessibility. To avoid that, create a self-signed code-signing certificate in Keychain Access (Certificate Assistant → Create a Certificate → Code Signing) and build with:
-```bash
-SIGN_ID="Your Cert Name" ./build.sh
-```
-
-## Project layout
-
-| File | What it does |
-|---|---|
-| `App.swift` | Entry point, menu bar item, hotkey registration |
-| `HotKey.swift` | Global hotkey (Carbon) |
-| `ContextCapture.swift` | Accessibility: selection, word under cursor, URL, nearby text |
-| `ScreenSnapshot.swift` | ScreenCaptureKit crop around the cursor |
-| `ClaudeClient.swift` | Streaming Messages API client with web search |
-| `Prompt.swift` | System prompt and card format |
-| `Lens.swift` | Floating panel, view model, Markdown rendering |
-| `Settings.swift` | API key (Keychain), model, toggles, permission status |
-
-## Ideas for next steps
-- Cache cards per entity so repeat lookups are instant
-- Entity-specific cards (people: photo and links; companies: live ticker)
-- A configurable hotkey
-- Local entity linking (Wikidata) for a sub-second first paint before Claude responds
+[CLAUDE.md](CLAUDE.md) has the architecture notes and the test hooks.
