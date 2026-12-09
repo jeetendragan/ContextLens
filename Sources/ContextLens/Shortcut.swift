@@ -6,13 +6,14 @@ struct Shortcut: Codable, Equatable {
     var keyCode: UInt32
     var modifiers: UInt32
 
-    static let `default` = Shortcut(keyCode: UInt32(kVK_ANSI_Grave), modifiers: UInt32(cmdKey))
+    /// ⌥`: unlike ⌘`, macOS doesn't already use it (⌘` switches between windows of the same app).
+    static let `default` = Shortcut(keyCode: UInt32(kVK_ANSI_Grave), modifiers: UInt32(optionKey))
 
     /// Ready-made choices offered in Settings.
     static let suggestions: [Shortcut] = [
         .default,
-        Shortcut(keyCode: UInt32(kVK_ANSI_Grave), modifiers: UInt32(optionKey)),
         Shortcut(keyCode: UInt32(kVK_ANSI_Grave), modifiers: UInt32(controlKey)),
+        Shortcut(keyCode: UInt32(kVK_ANSI_Grave), modifiers: UInt32(cmdKey)),
         Shortcut(keyCode: UInt32(kVK_ANSI_L), modifiers: UInt32(optionKey | cmdKey)),
     ]
 
