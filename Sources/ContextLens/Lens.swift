@@ -485,7 +485,7 @@ final class LensController {
         if let lens = card as? LensCard {
             for web in cards.compactMap({ $0 as? WebCard }) where web.owner === lens && !web.pinned { closeIfPresent(web) }
         }
-        if let top = cards.last(where: { $0.panel.isVisible }) {
+        if let top = topmostVisible() {
             top.panel.makeKeyAndOrderFront(nil)   // so the next Esc closes it
         } else if !cards.isEmpty {
             // Only hidden cards from other apps remain; keep the Esc monitor for when they return.
@@ -543,13 +543,52 @@ final class LensController {
                 guard event.keyCode == 53 else { return event } // Esc
                 Task { @MainActor in
                     guard let self else { return }
-                    // Close the card you're in (the key one), else the topmost.
-                    let target = self.cards.last { $0.panel.isKeyWindow } ?? self.cards.last { $0.panel.isVisible }
-                    if let target { self.close(target) }
+                    // One layer per Esc: close whatever is on top on screen (a page preview opened from a card
+                    // sits above it but never takes key, so the key window isn't the top layer).
+                    self.closeTop()
                 }
                 return nil
             }
         }
+    }
+
+    /// Esc: closes the top layer only.
+    func closeTop() {
+        if let target = topmostVisible() { close(target) }
+    }
+
+    /// For the debug harness: what's open, front to back.
+    func stackSummary() -> [String] {
+        let rank = Self.screenOrder()
+        return cards.filter { $0.panel.isVisible }
+            .sorted { (rank[$0.panel.windowNumber] ?? Int.max) < (rank[$1.panel.windowNumber] ?? Int.max) }
+            .map { $0 is WebCard ? "preview" : "card" }
+    }
+
+    /// For the debug harness: opens a page preview from the topmost card, as a citation click does.
+    func debugPreviewFromTopCard(_ url: URL) {
+        guard let card = cards.last(where: { $0 is LensCard }) as? LensCard else { return }
+        preview(url, title: url.host ?? "", from: card)
+    }
+
+    /// The visible card or preview highest in the window order.
+    private func topmostVisible() -> StackCard? {
+        let visible = cards.filter { $0.panel.isVisible }
+        let rank = Self.screenOrder()
+        return visible.min { a, b in
+            (rank[a.panel.windowNumber] ?? Int.max) < (rank[b.panel.windowNumber] ?? Int.max)
+        } ?? visible.last
+    }
+
+    /// Window number → position on screen, front first. (NSApp.orderedWindows puts the key panel first
+    /// even when a non-key preview sits above it, so ask the window server.)
+    private static func screenOrder() -> [Int: Int] {
+        let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as? [[String: Any]] ?? []
+        var rank: [Int: Int] = [:]
+        for (i, w) in list.enumerated() {
+            if let n = w[kCGWindowNumber as String] as? Int, rank[n] == nil { rank[n] = i }
+        }
+        return rank
     }
 
     private func removeMonitors() {

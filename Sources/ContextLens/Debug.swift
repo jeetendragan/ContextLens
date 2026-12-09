@@ -88,6 +88,14 @@ enum DebugHarness {
                                                  "AXEnhancedUserInterface" as CFString,
                                                  (parts[2] == "1" ? kCFBooleanTrue : kCFBooleanFalse)!)
             write(["result": r.rawValue])
+        case "cardpreview":
+            // cardpreview <url>: open a page beside the top card, like clicking a citation.
+            if parts.count > 1, let u = URL(string: parts.dropFirst().joined(separator: " ")) { lens?.debugPreviewFromTopCard(u) }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { write(["stack": lens?.stackSummary() ?? []]) }
+        case "esc":
+            // esc: what the Esc key does (close the top layer), then the stack that's left.
+            lens?.closeTop()
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { write(["stack": lens?.stackSummary() ?? []]) }
         case "closeall":
             lens?.closeAll()
             write(["ok": true])
