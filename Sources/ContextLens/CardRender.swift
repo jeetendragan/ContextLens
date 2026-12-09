@@ -32,6 +32,9 @@ enum CardRender {
                       Source(url: "https://en.wikipedia.org/wiki/Jensen_Huang", title: "Jensen Huang - Wikipedia"),
                       Source(url: "https://www.reuters.com/technology/", title: "Reuters")]
 
+        if extra.contains("listening") {
+            vm.voice.debugShow(transcript: "Who succeeded him as CEO and when", level: 0.6)
+        }
         if extra.contains("loading") {
             vm.turns = [Turn()]
             vm.sources = []

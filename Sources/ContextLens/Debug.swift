@@ -19,6 +19,7 @@ import ApplicationServices
 ///   hltext <bundle-id>             only read the window's visible text (no Claude call)
 ///   hlopen <term>                  open the card for an underlined term (as if hovered)
 ///   hloff                          clear the underlines
+///   voicefile <path> [ask|hints:A,B] transcribe an audio file as a spoken follow-up (with "ask": send it on the top card)
 ///   presskey <ms>                  press the shortcut for <ms> milliseconds (synthetic key events)
 /// Every command writes ~/Library/Application Support/Context Lens/debug/result.json when it is done.
 /// `Scripts/lens-debug.swift` wraps this.
@@ -247,6 +248,25 @@ enum DebugHarness {
                     let url = dir.appendingPathComponent("shot.png")
                     try NSBitmapImageRep(cgImage: img).representation(using: .png, properties: [:])?.write(to: url)
                     write(["ok": url.path])
+                } catch { write(["error": error.localizedDescription]) }
+            }
+        case "voicefile":
+            // voicefile <audio file> [ask]: transcribe the file with the voice follow-up engine
+            // (hints from the top card); with "ask", send the text as that card's follow-up.
+            guard parts.count >= 2 else { return write(["error": "usage: voicefile <path> [ask]"]) }
+            let path = parts[1], ask = parts.count == 3 && parts[2] == "ask"
+            let card = lens?.debugTopCard()
+            var hints = card?.vm.voice.hints() ?? []
+            if parts.count == 3, parts[2].hasPrefix("hints:") {
+                hints = parts[2].dropFirst(6).split(separator: ",").map { String($0) }
+            }
+            Task {
+                do {
+                    let r = try await VoiceFollowUp.transcribe(file: URL(fileURLWithPath: path), hints: hints)
+                    if ask, let card { card.vm.voice.onQuestion?(r.text) }
+                    write(["text": r.text, "engine": r.engine, "prepareMs": r.prepareMs, "finishMs": r.finishMs,
+                           "hints": hints, "asked": ask && card != nil,
+                           "locale": AppSettings.shared.voiceLocale ?? "system"])
                 } catch { write(["error": error.localizedDescription]) }
             }
         case "hloff":

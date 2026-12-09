@@ -36,6 +36,13 @@ final class LensViewModel: ObservableObject {
     private var firstSearchMs = -1, firstTextMs = -1, searches = 0
     /// Called once the answer ends (finished or failed). Used by the debug harness.
     var onDone: ((LensViewModel) -> Void)?
+    /// Asking a follow-up by voice.
+    let voice = VoiceFollowUp()
+
+    init() {
+        voice.onQuestion = { [weak self] q in self?.ask(q) }
+        voice.hints = { [weak self] in VoiceHints.from(markdown: self?.turns.first?.markdown ?? "") }
+    }
 
     func showReading() {
         cancel()
@@ -82,6 +89,7 @@ final class LensViewModel: ObservableObject {
         task?.cancel()
         task = nil
         isWorking = false
+        voice.cancel()
     }
 
     private func run() {
@@ -543,6 +551,11 @@ final class LensController {
                 guard event.keyCode == 53 else { return event } // Esc
                 Task { @MainActor in
                     guard let self else { return }
+                    // Listening for a spoken follow-up? Esc stops that and keeps the card.
+                    if let listening = self.cards.compactMap({ $0 as? LensCard }).first(where: { $0.vm.voice.isBusy }) {
+                        listening.vm.voice.cancel()
+                        return
+                    }
                     // One layer per Esc: close whatever is on top on screen (a page preview opened from a card
                     // sits above it but never takes key, so the key window isn't the top layer).
                     self.closeTop()
@@ -564,6 +577,9 @@ final class LensController {
             .sorted { (rank[$0.panel.windowNumber] ?? Int.max) < (rank[$1.panel.windowNumber] ?? Int.max) }
             .map { $0 is WebCard ? "preview" : "card" }
     }
+
+    /// For the debug harness: the topmost lookup card.
+    func debugTopCard() -> LensCard? { cards.last(where: { $0 is LensCard }) as? LensCard }
 
     /// For the debug harness: opens a page preview from the topmost card, as a citation click does.
     func debugPreviewFromTopCard(_ url: URL) {

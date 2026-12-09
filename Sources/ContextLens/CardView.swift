@@ -103,7 +103,6 @@ struct LensView: View {
     var onClose: () -> Void
     var onDrag: () -> Void = {}
     var onPreview: (URL, String) -> Void = { _, _ in }
-    @State private var followUp = ""
     @State private var appeared = false
     @State private var copied = false
     @Environment(\.colorScheme) private var scheme
@@ -296,30 +295,114 @@ struct LensView: View {
     // MARK: Follow-up
 
     private var followUpField: some View {
+        FollowUpBar(vm: vm, voice: vm.voice, accent: accent.color)
+    }
+}
+
+/// Type a follow-up, or click the mic and say it: the question is asked when you stop talking
+/// (or click the mic again). Esc cancels listening.
+private struct FollowUpBar: View {
+    @ObservedObject var vm: LensViewModel
+    @ObservedObject var voice: VoiceFollowUp
+    let accent: Color
+    @State private var followUp = ""
+    @Environment(\.colorScheme) private var scheme
+
+    private var listening: Bool { voice.phase == .listening }
+
+    var body: some View {
         HStack(spacing: 8) {
-            Image(systemName: "sparkle")
+            Image(systemName: listening ? "waveform" : "sparkle")
                 .font(.system(size: 11, weight: .semibold))
-                .foregroundStyle(accent.color)
-            TextField("Ask a follow-up…", text: $followUp)
-                .textFieldStyle(.plain)
-                .font(.system(size: 12.5))
-                .disabled(vm.isWorking)
-                .onSubmit {
-                    vm.ask(followUp)
-                    followUp = ""
-                }
-            Image(systemName: "return")
-                .font(.system(size: 10, weight: .semibold))
-                .foregroundStyle(.tertiary)
-                .opacity(followUp.isEmpty ? 0 : 1)
+                .foregroundStyle(accent)
+                .symbolEffect(.variableColor.iterative, isActive: listening)
+            content
+            if !voice.isBusy {
+                Image(systemName: "return")
+                    .font(.system(size: 10, weight: .semibold))
+                    .foregroundStyle(.tertiary)
+                    .opacity(followUp.isEmpty ? 0 : 1)
+            }
+            micButton
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 8)
-        .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Color.primary.opacity(scheme == .dark ? 0.08 : 0.045)))
-        .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(Color.primary.opacity(0.08), lineWidth: 0.5))
+        .padding(.leading, 12)
+        .padding(.trailing, 6)
+        .padding(.vertical, 5)
+        .background(RoundedRectangle(cornerRadius: 10, style: .continuous)
+            .fill(listening ? accent.opacity(scheme == .dark ? 0.16 : 0.09)
+                            : Color.primary.opacity(scheme == .dark ? 0.08 : 0.045)))
+        .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous)
+            .strokeBorder(listening ? accent.opacity(0.45) : Color.primary.opacity(0.08), lineWidth: listening ? 1 : 0.5))
+        .animation(.easeOut(duration: 0.2), value: voice.phase)
         .padding(.horizontal, 12)
         .padding(.top, 6)
         .padding(.bottom, 12)
+    }
+
+    @ViewBuilder private var content: some View {
+        switch voice.phase {
+        case .idle:
+            if let note = voice.note {
+                Text(note)
+                    .font(.system(size: 12))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            } else {
+                TextField("Ask a follow-up…", text: $followUp)
+                    .textFieldStyle(.plain)
+                    .font(.system(size: 12.5))
+                    .disabled(vm.isWorking)
+                    .onSubmit {
+                        vm.ask(followUp)
+                        followUp = ""
+                    }
+            }
+        case .preparing(let status):
+            Text(status)
+                .font(.system(size: 12.5))
+                .foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        case .listening, .finishing:
+            Text(voice.transcript.isEmpty ? "Listening… ask away" : voice.transcript)
+                .font(.system(size: 12.5))
+                .foregroundStyle(voice.transcript.isEmpty ? .secondary : .primary)
+                .lineLimit(3)
+                .truncationMode(.head)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .animation(nil, value: voice.transcript)
+        }
+    }
+
+    private var micButton: some View {
+        Button { voice.toggle() } label: {
+            ZStack {
+                Circle()
+                    .fill(listening ? accent : Color.primary.opacity(0.06))
+                    .frame(width: 24, height: 24)
+                if listening {
+                    Circle()
+                        .stroke(accent.opacity(0.5), lineWidth: 2)
+                        .frame(width: 24, height: 24)
+                        .scaleEffect(1 + CGFloat(voice.level) * 0.45)
+                        .animation(.easeOut(duration: 0.1), value: voice.level)
+                }
+                if case .preparing = voice.phase {
+                    ProgressView().controlSize(.mini)
+                } else if voice.phase == .finishing {
+                    ProgressView().controlSize(.mini)
+                } else {
+                    Image(systemName: listening ? "stop.fill" : "mic.fill")
+                        .font(.system(size: listening ? 9 : 11, weight: .semibold))
+                        .foregroundStyle(listening ? Color.white : Color.secondary)
+                }
+            }
+            .frame(width: 26, height: 26)
+            .contentShape(Circle())
+        }
+        .buttonStyle(.plain)
+        .disabled(vm.isWorking && !voice.isBusy)
+        .help(listening ? "Stop and ask (Esc cancels)" : "Ask a follow-up by voice")
     }
 }
 

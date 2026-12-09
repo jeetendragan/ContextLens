@@ -2,6 +2,7 @@ import AppKit
 import Combine
 import Security
 import ServiceManagement
+import Speech
 import SwiftUI
 
 final class AppSettings {
@@ -46,6 +47,12 @@ final class AppSettings {
     var holdToHighlight: Bool {
         get { defaults.object(forKey: "holdToHighlight") as? Bool ?? true }
         set { defaults.set(newValue, forKey: "holdToHighlight") }
+    }
+
+    /// Language for voice follow-ups (a locale identifier such as en-IN); nil follows the system.
+    var voiceLocale: String? {
+        get { defaults.string(forKey: "voiceLocale").flatMap { $0.isEmpty ? nil : $0 } }
+        set { defaults.set(newValue ?? "", forKey: "voiceLocale") }
     }
 
     var includeScreenshot: Bool {
@@ -287,6 +294,7 @@ struct CardsPane: View {
                 }
                 .disabled(!hoverPreviews)
             }
+            VoiceSettingsSection()
             Section("Closing cards") {
                 Text("Esc closes the card you're in. A new lookup outside the cards replaces any you haven't dragged. Cards hide while you're in other apps and come back when you return.")
                     .font(.callout).foregroundStyle(.secondary)
@@ -295,9 +303,45 @@ struct CardsPane: View {
     }
 }
 
+/// Voice follow-ups: the language the recognizer listens for (accents are picked up better
+/// when it matches, e.g. English (India)).
+struct VoiceSettingsSection: View {
+    @State private var locale = AppSettings.shared.voiceLocale ?? ""
+    @State private var locales: [Locale] = []
+    @State private var installed: Set<String> = []
+
+    var body: some View {
+        Section("Voice follow-ups") {
+            Picker("Language", selection: $locale) {
+                Text("Same as macOS (\(Locale.current.localizedString(forIdentifier: Locale.current.identifier) ?? Locale.current.identifier))").tag("")
+                ForEach(locales, id: \.identifier) { l in
+                    let name = Locale.current.localizedString(forIdentifier: l.identifier) ?? l.identifier
+                    Text(installed.contains(l.identifier) ? name : "\(name) · downloads on first use").tag(l.identifier)
+                }
+            }
+            .onChange(of: locale) { _, v in AppSettings.shared.voiceLocale = v.isEmpty ? nil : v }
+            Text("Click the mic in a card's follow-up bar and ask. It sends when you pause; Esc cancels. Speech is turned into text on this Mac and is free. Pick your variety of English (for example India or UK) for better results with your accent.")
+                .font(.caption).foregroundStyle(.secondary)
+        }
+        .task {
+            if #available(macOS 26.0, *) {
+                let all = await SpeechTranscriber.supportedLocales
+                installed = Set(await SpeechTranscriber.installedLocales.map(\.identifier))
+                locales = all.sorted {
+                    (Locale.current.localizedString(forIdentifier: $0.identifier) ?? "") <
+                    (Locale.current.localizedString(forIdentifier: $1.identifier) ?? "")
+                }
+            } else {
+                locales = SFSpeechRecognizer.supportedLocales().sorted { $0.identifier < $1.identifier }
+            }
+        }
+    }
+}
+
 struct PermissionsPane: View {
     @State private var axTrusted = AXIsProcessTrusted()
     @State private var screenOK = CGPreflightScreenCaptureAccess()
+    @State private var micOK = MicCapture.status == .authorized
     private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     var body: some View {
@@ -306,6 +350,13 @@ struct PermissionsPane: View {
                 row("Accessibility", "Reads the text under your pointer. Required.", ok: axTrusted) {
                     _ = AXIsProcessTrustedWithOptions([kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary)
                     openPane("Privacy_Accessibility")
+                }
+                row("Microphone", "For asking follow-ups by voice. Optional.", ok: micOK) {
+                    if MicCapture.status == .notDetermined {
+                        Task { _ = await VoicePermissions.request() }
+                    } else {
+                        openPane("Privacy_Microphone")
+                    }
                 }
                 row("Screen Recording", "A small screenshot around the pointer for apps that hide their text. Optional.", ok: screenOK) {
                     if !ScreenSnapshot.requestPermission() { openPane("Privacy_ScreenCapture") }
@@ -319,6 +370,7 @@ struct PermissionsPane: View {
         .onReceive(timer) { _ in
             axTrusted = AXIsProcessTrusted()
             screenOK = CGPreflightScreenCaptureAccess()
+            micOK = MicCapture.status == .authorized
         }
     }
 
