@@ -51,3 +51,7 @@ Context Lens reads the screen only when you press the shortcut. It has no server
 A global hotkey triggers a read of the screen through the macOS Accessibility API, with on-screen text recognition as a fallback for underlines. That context goes to Claude (Haiku 5.5 unless you pick another model) with web search, and the answer streams into a floating SwiftUI panel. It's a plain Swift package with no dependencies.
 
 [CLAUDE.md](CLAUDE.md) has the architecture notes and the test hooks.
+
+## License
+
+[MIT](LICENSE)
