@@ -35,8 +35,11 @@ final class Metrics: @unchecked Sendable {
     }
 
     /// Appends one event. Safe from any thread; writes happen off the caller's thread.
+    /// Set while the debug harness stages demos, so they don't count as real use.
+    nonisolated(unsafe) static var paused = false
+
     func record(_ type: String, _ fields: [String: Any] = [:]) {
-        guard enabled else { return }
+        guard enabled, !Self.paused else { return }
         var obj = fields
         obj["type"] = type
         obj["t"] = Date().timeIntervalSince1970

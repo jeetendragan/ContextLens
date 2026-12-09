@@ -21,6 +21,12 @@ import ApplicationServices
 ///   hlopen <term>                  open the card for an underlined term (as if hovered)
 ///   hloff                          clear the underlines
 ///   voicefile <path> [ask|hints:A,B] transcribe an audio file as a spoken follow-up (with "ask": send it on the top card)
+///   closewin                       close the settings window
+///   demo <0|1>                     1: don't count what follows in the health metrics
+///   appshot <x> <y> <w> <h> <bundle>  PNG of that app's windows and our cards only, to debug/shot.png
+///   rec <x> <y> <w> <h> <bundle>   record the same thing to debug/rec.mp4 until "recstop"
+///   ask <question>                 ask a follow-up on the top card
+///   topcard                        the top card's frame (top-left coordinates)
 ///   presskey <ms>                  press the shortcut for <ms> milliseconds (synthetic key events)
 /// Every command writes ~/Library/Application Support/Context Lens/debug/result.json when it is done.
 /// `Scripts/lens-debug.swift` wraps this.
@@ -230,6 +236,40 @@ enum DebugHarness {
                 }
                 let out = rows, ms = Int(Date().timeIntervalSince(t0) * 1000)
                 await MainActor.run { write(["rows": out, "ms": ms]) }
+            }
+        case "closewin":
+            NSApp.windows.first { $0.isVisible && $0.styleMask.contains(.miniaturizable) }?.performClose(nil)
+            write(["ok": true])
+        case "demo":
+            Metrics.paused = parts.count > 1 && parts[1] == "1"
+            write(["demo": Metrics.paused])
+        case "ask":
+            lens?.debugTopCard()?.vm.ask(parts.dropFirst().joined(separator: " "))
+            write(["ok": true])
+        case "topcard":
+            guard let card = lens?.debugTopCard() else { return write(["error": "no card"]) }
+            let f = card.panel.frame, h = NSScreen.screens[0].frame.maxY
+            write(["frame": [f.minX, h - f.maxY, f.width, f.height], "working": card.vm.isWorking, "markdown": card.vm.copyText, "error": card.vm.error ?? NSNull()])
+        case "appshot", "rec":
+            let a = parts.dropFirst().joined(separator: " ").split(separator: " ").map(String.init)
+            let n = a.prefix(4).compactMap(Double.init)
+            guard a.count == 5, n.count == 4 else { return write(["error": "usage: \(cmd) <x> <y> <w> <h> <bundle-id>"]) }
+            let rect = CGRect(x: n[0], y: n[1], width: n[2], height: n[3])
+            Task {
+                do {
+                    let url = dir.appendingPathComponent(cmd == "rec" ? "rec.mp4" : "shot.png")
+                    if cmd == "appshot" {
+                        try await DebugRecorder.shared.shot(rect, bundle: a[4], to: url)
+                    } else if #available(macOS 15.0, *) {
+                        try await DebugRecorder.shared.start(rect, bundle: a[4], to: url)
+                    }
+                    write(["ok": url.path])
+                } catch { write(["error": error.localizedDescription]) }
+            }
+        case "recstop":
+            Task {
+                do { try await DebugRecorder.shared.stop(); write(["ok": true]) }
+                catch { write(["error": error.localizedDescription]) }
             }
         case "shot":
             // shot <x> <y> <w> <h>: PNG of that screen area, our own windows included, to debug/shot.png.
