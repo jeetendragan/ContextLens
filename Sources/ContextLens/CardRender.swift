@@ -5,8 +5,59 @@ import SwiftUI
 /// For design reviews without the hotkey, an API call or an unlocked screen.
 @MainActor
 enum CardRender {
+    /// `ContextLens --local-test <model> <term> <page text>`: what an open source model answers, without the screen.
+    private static func localTest(_ a: [String]) {
+        Task { @MainActor in
+            do {
+                var ctx = CapturedContext()
+                ctx.appName = "Safari"; ctx.hoveredWord = a[1]; ctx.pageText = a[2]
+                ctx.hoveredSentence = a[2].components(separatedBy: ". ").first { $0.contains(a[1]) }
+                let t0 = Date()
+                var card = "", urls: [String] = [], first = 0.0
+                try await OllamaClient(model: a[0], webSearch: true).stream(system: Prompt.system, messages: [["role": "user", "content": Prompt.userContent(for: ctx)]]) { e in
+                    switch e {
+                    case .text(let s): if card.isEmpty { first = Date().timeIntervalSince(t0) }; card += s
+                    case .searching: card = ""
+                    case .searchResult(let u, _): urls.append(u)
+                    default: break
+                    }
+                }
+                print(card, "\nsources:", urls, "\nfirst text \(first)s, total \(Date().timeIntervalSince(t0))s\n")
+                let t1 = Date(), args0 = CommandLine.arguments
+                let parser = TermFinder.LineParser(text: a[2]) { print("-", $0.text, "|", $0.kind, "|", $0.gloss) }
+                try await OllamaClient(model: a[0], webSearch: false).stream(system: TermFinder.system(limit: 12), messages: [["role": "user", "content": "App: Safari\n\nVisible text:\n\(a[2])"]], overrides: ["max_tokens": 1800]) { e in
+                    if case .text(let s) = e { parser.feed(s); if args0.contains("raw") { print(s, terminator: "") } }
+                }
+                parser.flush()
+                print("terms \(Date().timeIntervalSince(t1))s")
+            } catch { print("error:", error.localizedDescription) }
+            exit(0)
+        }
+        NSApplication.shared.run()
+    }
+
     static func runIfAsked() {
         let args = CommandLine.arguments
+        if let i = args.firstIndex(of: "--eval"), args.count > i + 3 {
+            Task { @MainActor in
+                do { try await ModelEval.run(cases: args[i + 1], out: args[i + 2], model: args[i + 3], runs: args.count > i + 4 ? Int(args[i + 4]) ?? 1 : 1) }
+                catch { print("error:", error.localizedDescription) }
+                SearXNG.stop()
+                exit(0)
+            }
+            NSApplication.shared.run()
+        }
+        // --search-test <provider> <query>: what Settings' Test button does. Add -customSearchURL "…" and so on for the custom one.
+        if let i = args.firstIndex(of: "--search-test"), args.count > i + 2, let p = SearchProvider(rawValue: args[i + 1]) {
+            Task { @MainActor in
+                do { for h in try await p.search(args[i + 2]) { print(h.title, "|", h.url, "|", h.text.prefix(80)) } }
+                catch { print("error:", error.localizedDescription) }
+                SearXNG.stop()
+                exit(0)
+            }
+            NSApplication.shared.run()
+        }
+        if let i = args.firstIndex(of: "--local-test"), args.count > i + 3 { localTest(Array(args[(i + 1)...])) }
         guard let i = args.firstIndex(of: "--render-card"), i + 1 < args.count else { return }
         let out = URL(fileURLWithPath: args[i + 1])
         let extra = Set(args.dropFirst(i + 2))

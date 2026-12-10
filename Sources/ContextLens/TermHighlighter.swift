@@ -45,14 +45,13 @@ enum TermFinder {
     }
 
     @discardableResult
-    static func find(_ st: ScreenText, apiKey: String, onTerm: @escaping @MainActor (FoundTerm) -> Void) async throws -> Usage {
+    static func find(_ st: ScreenText, client: any LLMClient, onTerm: @escaping @MainActor (FoundTerm) -> Void) async throws -> Usage {
         let text = String(st.joined.prefix(ScreenTextReader.maxChars))
         var user = "App: \(st.appName)\n"
         if let w = st.windowTitle, !w.isEmpty { user += "Window title: \(w)\n" }
         if let u = st.url { user += "URL: \(u)\n" }
         user += "\nVisible text:\n\"\"\"\n\(text)\n\"\"\""
 
-        let client = ClaudeClient(apiKey: apiKey, model: model, webSearch: false)
         let parser = await LineParser(text: text, onTerm: onTerm)
         try await client.stream(
             system: system(limit: limit(for: text.count)),
@@ -99,12 +98,17 @@ enum TermFinder {
         }
 
         private func emit(_ line: String) {
+            // Open source models write the tab in all sorts of ways.
+            let line = line.replacingOccurrences(of: #"^\s*\d+[.)]\s+"#, with: "", options: .regularExpression)   // numbered lists
+                .replacingOccurrences(of: "\\t", with: "\t")
+                .replacingOccurrences(of: #"(?i) *<TAB> *| {2,}| +\| +| - "#, with: "\t", options: .regularExpression)
+                .replacingOccurrences(of: #" *<([A-Za-z]+)> *"#, with: "\t$1\t", options: .regularExpression)
             var parts = line.split(separator: "\t", maxSplits: 2).map { String($0).trimmed }
             if parts.count == 1 { parts = line.components(separatedBy: " | ").map(\.trimmed) }   // tolerate "term | kind"
             var term = parts.first ?? ""
             let kind = parts.count > 1 ? parts[1].lowercased() : ""
             let gloss = parts.count > 2 ? String(parts[2].prefix(80)) : ""
-            term = term.trimmingCharacters(in: CharacterSet(charactersIn: "\"“”*-• "))
+            term = term.trimmingCharacters(in: CharacterSet(charactersIn: "\"“”*-•_` "))
             guard term.count >= 2, term.count <= 80, seen.insert(term.lowercased()).inserted,
                   text.localizedCaseInsensitiveContains(term) else { return }
             onTerm(FoundTerm(text: term, kind: kind, gloss: gloss))
@@ -325,7 +329,7 @@ final class TermHighlighter {
 
     func start(pid override: pid_t? = nil, openSettings: @escaping () -> Void) {
         stop()
-        guard let apiKey = AppSettings.shared.apiKey, !apiKey.isEmpty else { openSettings(); return }
+        guard let client = AppSettings.shared.makeTermClient() else { openSettings(); return }
         let mouse = NSEvent.mouseLocation
         guard AXIsProcessTrusted() else {
             hud.show("Context Lens needs Accessibility access to read the window", near: mouse, hideAfter: 2.5)
@@ -371,7 +375,7 @@ final class TermHighlighter {
                 var placing: [Task<Void, Never>] = []
                 do {
                     // Terms stream in one per line; each is underlined as soon as it lands.
-                    self.report.usage = try await TermFinder.find(st, apiKey: apiKey) { term in
+                    self.report.usage = try await TermFinder.find(st, client: client) { term in
                         found.append(term)
                         placing.append(Task { await self.place(term, s) })
                     }

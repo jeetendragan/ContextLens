@@ -28,7 +28,7 @@ final class LensViewModel: ObservableObject {
     @Published var contextSummary = ""
 
     private var task: Task<Void, Never>?
-    private var client: ClaudeClient?
+    private var client: (any LLMClient)?
     private var history: [[String: Any]] = []
     private var stopReason: String?
     private var searchResults: [Source] = []
@@ -73,7 +73,7 @@ final class LensViewModel: ObservableObject {
         onDone?(self)
     }
 
-    func start(context: CapturedContext, client: ClaudeClient) {
+    func start(context: CapturedContext, client: any LLMClient) {
         cancel()
         self.client = client
         turns = [Turn()]
@@ -452,7 +452,7 @@ final class LensController {
     func trigger(at override: CGPoint? = nil, captureOnly: Bool = false, openSettings: @escaping () -> Void) {
         let debug = override != nil
         let settings = AppSettings.shared
-        guard let apiKey = settings.apiKey, !apiKey.isEmpty else {
+        guard let client = settings.makeClient() else {
             openSettings()
             return
         }
@@ -465,7 +465,6 @@ final class LensController {
         let frontPID = front?.processIdentifier
         let frontName = front?.localizedName ?? "Unknown app"
         let includeShot = settings.includeScreenshot
-        let client = ClaudeClient(apiKey: apiKey, model: settings.model, webSearch: settings.webSearch)
 
         // Pointing at one of our own cards? Then look up the text selected inside it.
         let under = cards.last { $0.panel.isVisible && $0.panel.frame.contains(mouse) }
@@ -600,8 +599,7 @@ final class LensController {
     /// Opens a card for a context that's already been read (an underlined term). `mouse` is in Cocoa coordinates.
     func lookup(_ ctx: CapturedContext, at mouse: NSPoint, origin: pid_t?, onDone: ((LensViewModel) -> Void)? = nil) {
         let settings = AppSettings.shared
-        guard let apiKey = settings.apiKey, !apiKey.isEmpty else { return }
-        let client = ClaudeClient(apiKey: apiKey, model: settings.model, webSearch: settings.webSearch)
+        guard let client = settings.makeClient() else { return }
         let older = cards
         let card = LensCard(size: panelSize,
                             onClose: { [weak self] in self?.close($0) },

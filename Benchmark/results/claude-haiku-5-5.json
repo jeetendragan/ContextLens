@@ -1,0 +1,2515 @@
+{
+  "model" : "claude-haiku-5-5",
+  "results" : [
+    {
+      "case" : "07aed3ba",
+      "date" : "2026-12-09",
+      "first" : 8.912492036819458,
+      "id" : "partial-name",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://finance.yahoo.com/news/tsmc-founder-morris-chang-makes-104605961.html",
+        "https://en.wikipedia.org/wiki/Morris_Chang",
+        "https://www.benzinga.com/markets/tech/26/01/50286104/tsmc-founder-morris-chang-makes-first-public-appearance-in-a-year-meets-nvidia-ceo-jensen-huang-for-",
+        "https://taiwan.md/en/economy/tsmc/",
+        "https://finance.biggo.com/news/98798a27-b172-4578-8a35-62c199b8d363",
+        "https://geekiki.com/blog/morris-chang-descarta-tsmc-como-escudo-de-silicio-e-revela-que-fabrica-no-arizona-custa-o-dobro-de-taiwan?lang=en",
+        "https://www.world-today-news.com/tsmc-founder-morris-chang-rejects-silicon-shield-label-says-core-business-remains-in-taiwan/",
+        "https://en.coinotag.com/tsmc-morris-chang-arizona-costs-double-taiwan",
+        "https://chipdispatch.com/articles/tsmc-founder-arizona-chips-cost-twice-as-much-as-taiwan-made-ones",
+        "https://world-today-news.com/tel-aviv-to-widen-herbert-samuel-street-sidewalks-for-seafront-expansion",
+        "https://en.wikipedia.org/wiki/Morris_Chang",
+        "https://finance.biggo.com/news/98798a27-b172-4578-8a35-62c199b8d363",
+        "https://www.benzinga.com/markets/tech/26/01/50286104/tsmc-founder-morris-chang-makes-first-public-appearance-in-a-year-meets-nvidia-ceo-jensen-huang-for-",
+        "https://chipdispatch.com/articles/tsmc-founder-arizona-chips-cost-twice-as-much-as-taiwan-made-ones"
+      ],
+      "text" : "# Morris Chang\n_Person · Founder of Taiwan Semiconductor Manufacturing Co. (TSMC)_\nChang created the contract-chipmaking model your sentence describes: TSMC makes chips for other companies rather than designing its own. He is now in his mid-90s and rarely in public.\n\n- **Career:** He led TSMC as chief executive until 2005 and then served as chairman until 2018. He is the founder of Taiwan Semiconductor Manufacturing Company (TSMC) and was the company's chief executive officer (CEO) from 1987 to 2005, and its chairman until 2018.\n- **Business model:** He gave a rare systematic review of the decision-making process more than four decades ago that established the pure-play foundry model.\n- **Recent appearance:** In January 2026 he resurfaced at a private Taipei dinner with Nvidia CEO Jensen Huang. He made his first public appearance in more than a year with a private dinner alongside Nvidia Corp CEO Jensen Huang.\n- **Latest views:** In a Harvard Business Review podcast he said unit manufacturing costs at TSMC's Arizona fab are about twice those in Taiwan.\n\n**In this context:** The sentence credits him with founding TSMC in 1987, the company that made this foundry model work.",
+      "total" : 10.902289032936096,
+      "usage" : {
+        "input" : 19658,
+        "output" : 1547,
+        "searches" : 1
+      }
+    },
+    {
+      "case" : "3398d935",
+      "date" : "2026-12-09",
+      "first" : 7.0925769805908203,
+      "id" : "company",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://stockanalysis.com/stocks/asml/",
+        "https://www.cnbc.com/quotes/ASML",
+        "https://finance.yahoo.com/quote/ASML/",
+        "https://en.wikipedia.org/wiki/ASML_Holding",
+        "https://www.tipranks.com/stocks/ch:asmf/stock-news",
+        "https://www.tipranks.com/stocks/asml",
+        "https://www.ad-hoc-news.de/boerse/news/corporate-news/asml-holding-aktie-minister-reist-wegen-exportstreit-nach-washington/70654964",
+        "https://www.ad-hoc-news.de/boerse/news/corporate-news/asml-holding-stock-new-street-sets-eur-1-899-target/70657967",
+        "https://ad-hoc-news.de/boerse/news/unternehmensnachrichten/asml-s-china-servicing-business-emerges-as-flashpoint-while-dutch-restructuring-shrinks/70657543",
+        "https://technosight.substack.com/p/asml-holdings-nv-asml-euv-monopoly",
+        "https://www.sec.gov/Archives/edgar/data/0000937966/000162828026065813/a2026_10x14xpresentation.htm",
+        "https://www.cnbc.com/2026/01/29/-ai-boom-nvidia-asml-dutch-chip-equipment-maker-lithography-.html",
+        "https://jimmysjournal.substack.com/p/asml-asml-deep-dive",
+        "https://techmarketbriefs.com/companies/asml/",
+        "https://datadeep.tech/semiconductor-lithography-landscape-2026/",
+        "https://butterflymarketinsider.com/en/stocks/asml-asml/",
+        "https://swotpal.com/blog/asml-swot-analysis-2026",
+        "https://theinnovationattorney.com/asml-euv-lithography/",
+        "https://jimmysjournal.substack.com/p/asml-asml-deep-dive",
+        "https://techmarketbriefs.com/companies/asml/",
+        "https://en.wikipedia.org/wiki/ASML_Holding",
+        "https://ad-hoc-news.de/boerse/news/unternehmensnachrichten/asml-s-china-servicing-business-emerges-as-flashpoint-while-dutch-restructuring-shrinks/70657543",
+        "https://www.ad-hoc-news.de/boerse/news/corporate-news/asml-holding-stock-new-street-sets-eur-1-899-target/70657967"
+      ],
+      "text" : "# ASML\n\n_Company · Dutch maker of chip lithography machines, the sole supplier of EUV systems_\n\nASML is the only company that makes the EUV machines TSMC needs for its most advanced chips. It is also in the news this week over proposed US restrictions on its China business.\n\n- **Monopoly:** Its share of the global lithography market is about 90%, including 100% of EUV.\n- **Scale:** In full-year 2025 it reported €32.7 billion in revenue and €9.6 billion in net income, with 48 EUV systems shipped.\n- **Listing:** It trades on Euronext Amsterdam and Nasdaq as ASML.\n- **Policy risk:** China accounts for roughly 20% of its revenue, and a proposed US bill could hit maintenance of machines already installed there.\n- **Analyst view:** New Street Research upgraded it from Neutral to Buy on December 8 with a EUR 1,899 target.",
+      "total" : 8.5751138925552368,
+      "usage" : {
+        "input" : 27598,
+        "output" : 1322,
+        "searches" : 2
+      }
+    },
+    {
+      "case" : "18436b92",
+      "date" : "2026-12-09",
+      "first" : 4.5564221143722534,
+      "id" : "jargon",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://semiwiki.com/wikis/industry-wikis/cowos-chip-on-wafer-on-substrate-wiki/",
+        "https://gr8ham.substack.com/p/cowos-chip-on-wafer-on-substrate",
+        "https://www.nextpcb.com/blog/cowos-packaging-h100-b200",
+        "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12272670",
+        "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12322615",
+        "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12068300",
+        "https://michaelbommarito.com/wiki/ai-hardware/tsmc-advanced-packaging/",
+        "https://semihub.io/en/blog/cowos-guide-1.html",
+        "https://www.aminext.blog/en/post/complete-guide-to-cowos-process-the-key-advanced-packaging-technology-for-the-ai-era",
+        "https://referently.com/cowos-explained-tsmcs-advanced-packaging-and-why-it-bottlenecks-ai-chips/",
+        "https://gr8ham.substack.com/p/cowos-chip-on-wafer-on-substrate",
+        "https://referently.com/cowos-explained-tsmcs-advanced-packaging-and-why-it-bottlenecks-ai-chips/",
+        "https://michaelbommarito.com/wiki/ai-hardware/tsmc-advanced-packaging/"
+      ],
+      "text" : "# CoWoS\n_Technology · TSMC's 2.5D chip packaging method_\n\nCoWoS is the packaging step that joins processor dies and HBM memory stacks onto one shared base before they go into a finished chip. Your sentence refers to exactly that step.\n\n- **Full name:** Chip-on-Wafer-on-Substrate, named for its build order: chips bonded to a wafer, then that wafer attached to a substrate.\n- **What it does:** Places a processor and HBM stacks side by side on a silicon interposer, which provides dense wiring between them.\n- **Why it matters:** Analysts call it the biggest bottleneck in AI chip supply, with TSMC's capacity fully booked through 2027.\n- **Who uses it:** Nvidia's Blackwell and Rubin GPUs, AMD's Instinct chips, and Google's TPUs, per Almost every leading AI accelerator is built this way.\n- **Variants:** CoWoS-S uses a silicon interposer, while CoWoS-R uses an organic redistribution layer.\n\n**In this context:** The HBM stacks in your text are the memory that CoWoS bonds next to the processor die.",
+      "total" : 6.4035100936889648,
+      "usage" : {
+        "input" : 19760,
+        "output" : 931,
+        "searches" : 1
+      }
+    },
+    {
+      "case" : "a6387a5e",
+      "date" : "2026-12-09",
+      "first" : 4.6118350028991699,
+      "id" : "nickname",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://www.cnbc.com/2026/12/08/stock-market-today-live-updates.html",
+        "https://www.kiplinger.com/investing/live/december-fed-meeting-2026-updates-and-commentary",
+        "https://www.readtheprofile.com/p/who-is-kevin-warsh",
+        "https://www.cnbc.com/2026/12/09/fed-rate-decision-warshs-press-conference-takeaways.html",
+        "https://maseconomics.com/fed-interest-rate-decision-december-2026/",
+        "https://fedratecalc.com/fomc-meeting-schedule/december-2026/",
+        "https://finance.yahoo.com/news/fed-policymakers-discussed-pausing-rate-195515723.html",
+        "https://finance.yahoo.com/news/fed-cuts-rates-dissents-loom-193713515.html",
+        "https://www.federalreserve.gov/monetarypolicy/files/monetary20260128a1.pdf",
+        "https://www.readtheprofile.com/p/who-is-kevin-warsh",
+        "https://fedratecalc.com/fomc-meeting-schedule/december-2026/",
+        "https://www.cnbc.com/2026/12/08/stock-market-today-live-updates.html",
+        "https://www.cnbc.com/2026/12/09/fed-rate-decision-warshs-press-conference-takeaways.html"
+      ],
+      "text" : "# Federal Reserve\n\n_Central bank · The US central bank, which sets the federal funds rate_\n\nThe headline is about the Fed's rate decision, so the key point is the latest move: a quarter-point hike, not the cut the headline's market moves might suggest. Bond yields in the article respond to that policy path.\n\n- **Chair:** Kevin Warsh, who has led the Fed since May, according to Kevin Warsh, its chair since May.\n- **Latest decision:** The Fed raised its target range to 4.00% – 4.25% on December 9, 2026.\n- **Outlook:** Policymakers' projections point to at least two more rate increases in 2027.\n- **Pressure:** Trump's pressure to cut rates has not changed the outcome, according to Warsh.\n\n**In this context:** The \"signal\" in the sentence is the forward guidance pointing to further hikes, which is why yields fell.",
+      "total" : 6.308845043182373,
+      "usage" : {
+        "input" : 18725,
+        "output" : 689,
+        "searches" : 1
+      }
+    },
+    {
+      "case" : "d03ee466",
+      "date" : "2026-12-09",
+      "first" : 3.8238970041275024,
+      "id" : "mercury-bank",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://en.wikipedia.org/wiki/Mercury_Technologies",
+        "https://startupsavant.com/service-reviews/mercury-bank",
+        "https://www.cnbc.com/2026/05/20/fintech-mercury-valuation-fundraise-bank-charter.html",
+        "https://wag3s.io/blog/mercury-web3-startup-banking",
+        "https://www.financexmagazine.com/post/how-mercury-hit-a-5-2b-valuation-as-ai-reshapes-startup-banking",
+        "https://stackcapybara.com/en/us/money/banking/mercury-business/",
+        "https://aiindigo.com/blog/mercury-review-2026-the-gold-standard-for-startup-banking",
+        "https://www.moneyatlas.com/review/mercury",
+        "https://walletgrower.com/blog/mercury-bank-review-2026",
+        "https://startupsavant.com/service-reviews/mercury-bank",
+        "https://startupsavant.com/service-reviews/mercury-bank",
+        "https://www.moneyatlas.com/review/mercury",
+        "https://startupsavant.com/service-reviews/mercury-bank",
+        "https://www.cnbc.com/2026/05/20/fintech-mercury-valuation-fundraise-bank-charter.html",
+        "https://stackcapybara.com/en/us/money/banking/mercury-business/"
+      ],
+      "text" : "# Mercury\n_Company · San Francisco fintech offering business banking to startups_\n\nMercury is a fintech, not a bank, so your startup's deposits sit at partner banks. Its $0 monthly core fee and free domestic wires fit the \"wires are free\" reason in your note.\n\n- **Structure:** Accounts run through partner banks, Choice Financial Group and Column N.A., Members FDIC.\n- **Fees:** Core banking has no monthly fee, and transfers for domestic wires, international wires (USD), and ACH carry no fee.\n- **Charter:** It received conditional approval from the OCC in April 2026, with the bank projected to open in 2027.\n- **Valuation:** It raised $200 million at a $5.2 billion valuation.\n- **Caveat:** Yield on idle cash comes through Treasury, which is not FDIC insured.\n\n**In this context:** Moving from a failed bank to a fintech on partner banks means your deposits are insured through those partners, not Mercury itself.",
+      "total" : 5.7006700038909912,
+      "usage" : {
+        "input" : 18776,
+        "output" : 707,
+        "searches" : 1
+      }
+    },
+    {
+      "case" : "4d204977",
+      "date" : "2026-12-09",
+      "first" : 4.3608220815658569,
+      "id" : "mercury-planet",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://en.wikipedia.org/wiki/BepiColombo",
+        "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury",
+        "https://www.esa.int/media/about-us/directorates/science/bepicolombo-entering-orbit-around-mercury",
+        "https://www.universetoday.com/articles/bepicolombo-captures-mercury-orbit-after-8-year-trip",
+        "https://phys.org/news/2026-12-years-flybys-bepicolombo-orbiting-mercury.html",
+        "https://news.engin.umich.edu/2026/11/bepicolombo-spacecraft-enters-mercurys-orbit-becoming-second-ever/",
+        "https://www.livescience.com/space/bepicolombo-spacecraft-becomes-2nd-ever-mission-to-orbit-mercury-ending-8-year-interplanetary-journey",
+        "https://en.wikipedia.org/wiki/2026_in_spaceflight",
+        "https://www.technology.org/2026/11/23/bepicolombo-mercury-orbit-insertion-esa-jaxa-mio-mpo/",
+        "https://www.technology.org/2026/11/23/bepicolombo-mercury-orbit-insertion-esa-jaxa-mio-mpo/",
+        "https://www.esa.int/media/about-us/directorates/science/bepicolombo-entering-orbit-around-mercury",
+        "https://www.esa.int/media/about-us/directorates/science/bepicolombo-entering-orbit-around-mercury",
+        "https://www.esa.int/media/about-us/directorates/science/bepicolombo-entering-orbit-around-mercury",
+        "https://phys.org/news/2026-12-years-flybys-bepicolombo-orbiting-mercury.html"
+      ],
+      "text" : "# Mercury\n_Planet · the innermost planet of the Solar System_\n\nHere, Mercury is the target of BepiColombo, the ESA–JAXA mission that now circles the planet. The spacecraft's arrival is the main news hook.\n\n- **Arrival:** The ESA–JAXA craft reached orbit on 21 November 2026, captured into a polar orbit around Mercury.\n- **Orbit:** It began in an elliptical 590 x 11 640 km orbit, and MPO will perform many more burns in the coming months to reach its final science orbit by March 2027.\n- **Science:** Science operations for both spacecraft are set to begin in April 2027.\n- **Previous visitors:** Only NASA's MESSENGER has orbited it before, so BepiColombo is the third spacecraft to visit Mercury, after the aforementioned Messenger orbiter and the Mariner 10 mission.\n\n**In this context:** The sentence describes the mission as it is now, since the orbit insertion has already happened.",
+      "total" : 6.0121490955352783,
+      "usage" : {
+        "input" : 19125,
+        "output" : 819,
+        "searches" : 1
+      }
+    },
+    {
+      "case" : "11a7b54b",
+      "date" : "2026-12-09",
+      "first" : 6.3686980009078979,
+      "id" : "rust",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://tecadmin.net/software/rust/",
+        "https://www.phoronix.com/news/Rust-1.100-Released",
+        "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+        "https://blog.rust-lang.org/2026/07/09/Rust-1.97.0/",
+        "https://blog.rust-lang.org/2026/05/28/Rust-1.96.0/",
+        "https://blog.rust-lang.org/2026/08/20/Rust-1.98.0/",
+        "https://blog.rust-lang.org/2026/10/01/Rust-1.99.0/",
+        "https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/",
+        "https://en.wikipedia.org/wiki/Tokio_(software)",
+        "https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/",
+        "https://arxiv.org/pdf/2605.04000",
+        "https://alexanderobregon.substack.com/p/how-rust-handles-memory-safety-without",
+        "https://arxiv.org/pdf/2005.09723",
+        "https://b2bnetwork.ai/en/knowledge/rust-in-critical-systems",
+        "https://dev.to/ajtech0001/understanding-rust-ownership-a-complete-guide-to-memory-safety-258o",
+        "https://technorely.com/insights/memory-safety-without-gc-how-the-borrow-checker-works-and-why-its-brilliant",
+        "https://dasroot.net/posts/2026/04/rust-memory-management-ownership-borrowing-lifetimes/",
+        "https://www.zanvexis.com/blog/rust-memory-safety-without-gc",
+        "https://dasroot.net/posts/2026/02/memory-safety-rust-ownership-model/",
+        "https://oneuptime.com/blog/post/2026-01-27-rust-memory-safety/view"
+      ],
+      "text" : "# Rust\n\n_Programming language · general-purpose, memory-safe systems language_\n\nRust is the language the gateway was rewritten in, so this is the one to look up for a rewrite decision. It is built for performance and safety without a garbage collector, which is the likely reason memory use fell.\n\n- **Latest version:** Rust 1.100.1, a point release from November 27, 2026, following the 1.100 feature release on November 12. ([Wikipedia](https://en.wikipedia.org/wiki/Rust_(programming_language)))\n- **Focus:** It prioritizes speed, type checking, concurrency, and memory safety. ([Wikipedia](https://en.wikipedia.org/wiki/Rust_(programming_language)))\n- **Memory model:** The compiler checks ownership and borrowing before the program runs, so it needs no background collector. ([B2Bnetwork](https://b2bnetwork.ai/en/knowledge/rust-in-critical-systems))\n- **Tokio:** A Rust library for asynchronous, network-heavy code, which is typical for gateways. ([Wikipedia](https://en.wikipedia.org/wiki/Tokio_(software)))\n\n**In this context:** Tokio is what handles the gateway's concurrent connections, and Rust's lack of garbage-collection pauses fits a low-latency proxy.",
+      "total" : 8.2219040393829346,
+      "usage" : {
+        "input" : 27352,
+        "output" : 1157,
+        "searches" : 2
+      }
+    },
+    {
+      "case" : "94e17d7f",
+      "date" : "2026-12-09",
+      "first" : 4.9577800035476685,
+      "id" : "python-snake",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://www.yahoo.com/news/science/articles/8-000-pounds-invasive-burmese-181500080.html",
+        "https://www.popsci.com/environment/record-python-removal-florida/",
+        "https://www.news4jax.com/news/florida/2025/10/21/desantis-highlights-success-of-program-to-remove-invasive-burmese-pythons-from-florida-everglades/",
+        "https://www.flgov.com/eog/news/press/2025/governor-ron-desantis-highlights-success-everglades-python-removal-program",
+        "https://www.usgs.gov/centers/fort-collins-science-center/science/invasive-burmese-python-research-greater-everglades",
+        "https://www.marconews.com/story/news/local/2025/06/15/pythons-in-the-glades-team-works-to-remove-invasive-species/84222833007/",
+        "https://www.nature.org/en-us/about-us/where-we-work/united-states/florida/stories-in-florida/stopping-a-burmese-python-invasion/",
+        "https://www.animalsaroundtheglobe.com/florida-triumphs-over-invasive-pythons-but-battle-continues-7-344814/",
+        "https://foxnews.com/us/florida-burmese-pythons-removed-everglades.print",
+        "https://www.foxnews.com/us/florida-burmese-pythons-removed-everglades.amp",
+        "https://www.popsci.com/environment/record-python-removal-florida/",
+        "https://foxnews.com/us/florida-burmese-pythons-removed-everglades.print",
+        "https://www.popsci.com/environment/record-python-removal-florida/",
+        "https://www.yahoo.com/news/science/articles/8-000-pounds-invasive-burmese-181500080.html",
+        "https://foxnews.com/us/florida-burmese-pythons-removed-everglades.print"
+      ],
+      "text" : "# Burmese python\n\n_Species · Invasive constrictor snake (*Python bivittatus*) in Florida's Everglades_\n\nThe python in your text is an invasive Burmese python, an apex predator that has spread across the Everglades and is hunting local mammals. Researchers consider eradication unlikely, so removal focuses on controlling the population.\n\n- **Origin:** Burmese pythons first arrived in Florida sometime during the 1970s, likely the result of exotic pet owners illegally releasing them into the Everglades.\n- **Impact:** The apex predator has caused a severe decline in mammal populations in the Everglades, including endangered species.\n- **Size:** The season's largest female python weighed 153 pounds and measured 17 feet long.\n- **Removal:** Researchers removed 177 Burmese pythons weighing a total of 8,080 pounds from a 200-square-mile area in Collier County, Florida.\n- **Population:** Wildlife officials estimate the Burmese python population may exceed 100,000.\n\n**In this context:** The sixteen-foot snake is a large female of this species, consistent with the size of females that have been caught in recent removal seasons.",
+      "total" : 6.571113109588623,
+      "usage" : {
+        "input" : 19287,
+        "output" : 960,
+        "searches" : 1
+      }
+    },
+    {
+      "case" : "57ac28fb",
+      "date" : "2026-12-09",
+      "first" : 6.4455150365829468,
+      "id" : "investor",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://en.wikipedia.org/wiki/Sequoia_Capital",
+        "https://blog.mean.ceo/sequoia-capital-news-october-2026/",
+        "https://blog.mean.ceo/sequoia-capital-news-december-2026/",
+        "https://tracxn.com/d/venture-capital/sequoia-capital/__C16oDw9zCP_DohQqpFHBpyGTKnJWP9YQZ60yJxhPs3U",
+        "https://www.formds.com/investment-advisers/sequoia-capital-operations-llc",
+        "https://startupintros.com/orgs/sequoia-capital",
+        "https://valueaddvc.com/vc/sequoia-capital",
+        "https://valueaddvc.com/blog/sequoia-capital-portfolio-2026",
+        "https://valueaddvc.com/blog/sequoia-capital-portfolio-2026-biggest-bets-biggest-wins-and-what-they-re-investing-in-now",
+        "https://www.formds.com/investment-advisers/sequoia-capital-operations-llc",
+        "https://blog.mean.ceo/sequoia-capital-news-december-2026/",
+        "https://tracxn.com/d/venture-capital/sequoia-capital/__C16oDw9zCP_DohQqpFHBpyGTKnJWP9YQZ60yJxhPs3U",
+        "https://valueaddvc.com/blog/sequoia-capital-portfolio-2026"
+      ],
+      "text" : "# Sequoia Capital\n_Venture capital firm · Menlo Park, CA, founded 1972_\nSequoia is the lead investor in this $40M Series B, so it is the main institutional backer of the round. Its scale and recent fund activity indicate how much weight its backing carries.\n\n- **Scale:** Its latest SEC filing reports about $82.2B in regulatory assets under management, as of November 2026. Sequoia Capital is a large venture capital firm based in Menlo Park, CA.\n- **Recent fund:** In April 2026, Sequoia raised about $7 billion for its expansion fund, its late-stage arm for the US and Europe.\n- **Portfolio:** Past backers include Nubank, Klarna and Grab, and it has invested in 1710 companies.\n- **Current focus:** Sequoia is concentrating new capital on applied AI, including agentic software, AI infrastructure, defense tech, and vertical AI applications.\n- **Large stakes:** Reported major positions include OpenAI and Stripe.\n\n**In this context:** Sequoia leads this round, so it is the firm to watch for the startup's next steps.",
+      "total" : 8.1248810291290283,
+      "usage" : {
+        "input" : 19520,
+        "output" : 1330,
+        "searches" : 1
+      }
+    },
+    {
+      "case" : "bcb2fd08",
+      "date" : "2026-12-09",
+      "first" : 3.9610990285873413,
+      "id" : "engineering",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 0,
+      "searched" : false,
+      "sources" : [
+
+      ],
+      "text" : "# p99\n_Term · 99th-percentile latency metric_\np99 is the response time that 99% of requests beat, so the slowest 1% sit above it. Here, the slow tail got worse while the typical request stayed the same.\n- **Meaning:** The latency value at or below which 99% of requests complete.\n- **Example:** If p99 is 300 ms, about 1 in 100 requests takes 300 ms or longer.\n- **Versus median:** The median (p50) reflects the typical request, so a healthy median with a bad p99 means only a subset of requests slowed.\n- **Why it matters:** Tail latency often comes from retries, timeouts, queueing, or rare code paths, which averages hide.\n- **Next step:** Break p99 down by method or route, before and after the gRPC change, to find the affected calls.",
+      "total" : 4.9688780307769775,
+      "usage" : {
+        "input" : 5288,
+        "output" : 867,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "3e219d57",
+      "date" : "2026-12-09",
+      "first" : 4.9975370168685913,
+      "id" : "event",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://x.com/amazonnews/status/2122713777531465986",
+        "https://aws.amazon.com/blogs/apn/know-before-you-go-an-aws-partners-guide-to-reinvent-2026/",
+        "https://munderdiffl.in/blog/aws-reinvent-2026-agent-team/",
+        "https://ecorpit.com/aws-reinvent-2026-keynotes-what-to-watch/",
+        "https://devquarry.net/aws-reinvent-2026/",
+        "https://techweeklys.com/aws-reinvent/",
+        "https://themodelpress.com/explainers/aws-reinvent-2026",
+        "https://ecclesieagazzi.com/insights/aws-reinvent-2026-data-ai-preview.html",
+        "https://ctaio.dev/en/guides/aws-reinvent-2026/",
+        "https://techcrunch.com/?p=2921249",
+        "https://aws.amazon.com/events/reinvent/",
+        "https://www.nacionale.com/en/articles/when-is-aws-reinvent-2026-keynote-how-to-watch-livestream-matt-garman",
+        "https://x.com/awscloud/status/2125982546986955016",
+        "https://applescoop.org/story/aws-reinvent-2026-how-to-watch-matt-garman-sam-altman-keynote",
+        "https://superpowerdaily.com/posts/aws-brings-re-invent-online-for-free-november-30-december-4-with-five-keynotes",
+        "https://dev.classmethod.jp/en/articles/20261128-aws-reinvent-2026-from-japan/",
+        "https://tribechat.com/blog/aws-reinvent-2026-founders-guide",
+        "https://devquarry.net/aws-reinvent-2026/",
+        "https://techweeklys.com/aws-reinvent/",
+        "https://themodelpress.com/explainers/aws-reinvent-2026",
+        "https://x.com/amazonnews/status/2122713777531465986",
+        "https://ecorpit.com/aws-reinvent-2026-keynotes-what-to-watch/",
+        "https://applescoop.org/story/aws-reinvent-2026-how-to-watch-matt-garman-sam-altman-keynote",
+        "https://www.nacionale.com/en/articles/when-is-aws-reinvent-2026-keynote-how-to-watch-livestream-matt-garman",
+        "https://themodelpress.com/explainers/aws-reinvent-2026",
+        "https://x.com/amazonnews/status/2122713777531465986"
+      ],
+      "text" : "# re:Invent\n\n_Conference · AWS's annual cloud and AI conference in Las Vegas_\n\nBased on today's date (Dec 9, 2026), re:Invent has already ended. The sessions ran Nov 30 to Dec 4, so you can only watch on-demand replays.\n\n- **Dates:** The 15th annual event takes place November 30 through December 4, 2026.\n- **Venues:** Across The Venetian, Caesars Forum, Caesars Palace, MGM Grand, and Wynn and Encore.\n- **Online access:** Every keynote streams free, with no sign-up.\n- **Replays:** Keynotes and breakout sessions will be available on demand on the re:Invent website after they are presented.\n- **In-person pass:** The in-person pass is separate and costs $2,499.\n- **Keynotes:** CEO keynote (Tuesday, December 1, 8:30 a.m.): Matt Garman, with guests from Allianz and DoorDash.\n\n**In this context:** The question assumed the event was still ahead, but it has finished, so the choice is now between watching the recordings and skipping them.",
+      "total" : 6.9026589393615723,
+      "usage" : {
+        "input" : 30532,
+        "output" : 1038,
+        "searches" : 2
+      }
+    },
+    {
+      "case" : "1d51a66c",
+      "date" : "2026-12-09",
+      "first" : 4.1056580543518066,
+      "id" : "restaurant",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://finance.yahoo.com/news/indian-bistro-farzi-cafe-debut-110104120.html",
+        "https://www.opentable.com/r/farzi-nyc-new-york",
+        "https://www.verdictfoodservice.com/news/farzi-cafe-new-york/",
+        "https://curlytales.com/zorawar-kalras-farzi-cafe-opens-in-tribeca-nyc-to-redefine-indian-dining-in-new-york/",
+        "https://honestcooking.com/farzi-indian-restaurant-nyc/",
+        "https://www.yelp.com/biz/farzi-new-york",
+        "https://en.wikipedia.org/wiki/Faro_(restaurant)",
+        "https://www.postcard.inc/places/farzi-nyc-new-york-ukcUnIbmELn",
+        "https://www.robbreportindia.com/food-and-drink/gastronomy/farzi-caf-lands-in-nycs-tribeca-as-zorawar-kalra-joins-indian-cuisines-global-renaissance"
+      ],
+      "text" : "# Farzi Café (Farzi NYC)\n_Restaurant · Modern Indian bistro in Tribeca, Manhattan_\nFarzi is a plausible backup for Friday, since it's open late that night and takes bookings. Its reviews are mixed, so check recent feedback before you commit.\n- **Cuisine & price:** Modern Indian with a playful, theatrical take; listed at $30 and under per person.\n- **Address:** 78 Leonard St, TriBeCa (Lower Manhattan).\n- **Friday hours:** Open 5:00–11:00 PM.\n- **Booking:** Reservations are available through OpenTable or by phone at (646) 499-9040.\n- **Ratings:** Yelp shows 3.6 from 44 reviews; OpenTable shows 4.7 from only 2 reviews.\n\n**In this context:** Since Dhamaka is booked out, Farzi is a Friday option, and its late kitchen gives you more slack than most.",
+      "total" : 5.6636179685592651,
+      "usage" : {
+        "input" : 19447,
+        "output" : 742,
+        "searches" : 1
+      }
+    },
+    {
+      "case" : "a6db92a2",
+      "date" : "2026-12-09",
+      "first" : 4.5509560108184814,
+      "id" : "unknown",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://en.wikipedia.org/wiki/Zwick_Roell_Group",
+        "https://www.freiheit.org/era-russian-energy-manipulations-over",
+        "https://en.wikipedia.org/wiki/Brivo",
+        "https://en.wikipedia.org/wiki/RRH_Brizlee_Wood",
+        "https://en.wikipedia.org/wiki/BRK_(disambiguation)",
+        "https://en.wikipedia.org/wiki/Brenell_Engineering",
+        "https://en.wikipedia.org/wiki/BRE",
+        "https://brilligsys.com/",
+        "https://en.wikipedia.org/wiki/Brecknell_Willis",
+        "https://en.wikipedia.org/wiki/Zwick_Roell_Group",
+        "https://en.wikipedia.org/wiki/Brivo",
+        "https://en.wikipedia.org/wiki/Orga_Systems",
+        "https://en.wikipedia.org/wiki/Brico",
+        "https://en.wikipedia.org/wiki/Vendormate",
+        "https://www.dnb.com/business-directory/company-information.computer_systems_design_and_related_services.us.pennsylvania.breinigsville.html",
+        "https://www.cbinsights.com/compare/brescome-barton-vs-software-systems-solutions",
+        "https://www.dnb.com/business-directory/company-information.computer_systems_design_and_related_services.us.ohio.brecksville.html",
+        "https://www.slideshare.net/BryleySystems"
+      ],
+      "text" : "# Brellwick Systems\n_Company (vendor bidder) · Not verifiable from public search_\n\nI couldn't find any public record of a company called Brellwick Systems, so I can't confirm what it does, where it is based, or its size. Check the proposal documents or ask your procurement team for the vendor's website and registration details.\n\n- **Status:** No matching company, product, or news turned up in search.\n- **Next step:** Confirm the exact spelling against the RFP or bid submissions.\n- **Due diligence:** Ask for company registration, references, and recent financials before shortlisting.\n\n**In this context:** It's one of two remaining bidders, so verifying its legitimacy matters before the decision.",
+      "total" : 5.6774590015411377,
+      "usage" : {
+        "input" : 25677,
+        "output" : 619,
+        "searches" : 2
+      }
+    },
+    {
+      "case" : "c58fb9da",
+      "date" : "2026-12-09",
+      "first" : 3.9476420879364014,
+      "id" : "injection",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://baldertrader.substack.com/p/the-bandwidth-deficit-why-hbm-supply",
+        "https://www.patsnap.com/resources/blog/articles/hbm-technology-landscape-2026-market-and-ai-demand/",
+        "https://www.globenewswire.com/news-release/2026/11/12/3401813/0/en/high-bandwidth-memory-hbm-market-to-reach-usd-69-75-billion-by-2035-as-ai-accelerators-drive-sold-out-supply-and-the-shift-to-hbm4.html",
+        "https://www.globenewswire.com/news-release/2026/11/09/3398541/28124/en/high-bandwidth-memory-hbm-market-size-share-trends-and-global-forecast-2026-2036-ai-accelerators-hbm4e-custom-hbm-and-hybrid-bonding-drive-market-to-usd-166-90-billion-by-2036.html",
+        "https://exoswan.com/high-bandwidth-memory-stocks",
+        "https://www.openpr.com/news/4705666/high-bandwidth-memory-hbm-market-to-reach-157-42-billion",
+        "https://eureka.patsnap.com/resources/blog/articles/hbm-technology-landscape-2026-market-and-ai-demand/",
+        "https://semiconductorinsight.com/report/high-bandwidth-memory-hbm3-hbm3e-hbm4-market/",
+        "https://shattered.io/hbm-memory-shortage-23-percent-dram-wafers-nears-30-percent-2027-trendforce/",
+        "https://www.insidedeeptech.com/high-bandwidth-memory-hbm-full-guide/",
+        "https://baldertrader.substack.com/p/the-bandwidth-deficit-why-hbm-supply",
+        "https://www.globenewswire.com/news-release/2026/11/09/3398541/28124/en/high-bandwidth-memory-hbm-market-size-share-trends-and-global-forecast-2026-2036-ai-accelerators-hbm4e-custom-hbm-and-hybrid-bonding-drive-market-to-usd-166-90-billion-by-2036.html",
+        "https://www.globenewswire.com/news-release/2026/11/12/3401813/0/en/high-bandwidth-memory-hbm-market-to-reach-usd-69-75-billion-by-2035-as-ai-accelerators-drive-sold-out-supply-and-the-shift-to-hbm4.html",
+        "https://shattered.io/hbm-memory-shortage-23-percent-dram-wafers-nears-30-percent-2027-trendforce/",
+        "https://www.globenewswire.com/news-release/2026/11/12/3401813/0/en/high-bandwidth-memory-hbm-market-to-reach-usd-69-75-billion-by-2035-as-ai-accelerators-drive-sold-out-supply-and-the-shift-to-hbm4.html",
+        "https://www.insidedeeptech.com/high-bandwidth-memory-hbm-full-guide/"
+      ],
+      "text" : "# High Bandwidth Memory (HBM)\n_Technology · 3D-stacked DRAM placed next to AI chips_\n\nHBM is the memory behind the sentence's claim that demand is climbing. Demand is running ahead of supply, and the shortage is expected to persist.\n\n- **What it is:** TrendForce pegs 2026 HBM demand growth at ~70%, and leading AI training and inference processors from NVIDIA, AMD, Google, AWS, Microsoft, and Meta depend on HBM.\n- **Supply:** SK hynix says its HBM and related DRAM products are sold out through 2029, and Micron has said its 2026 HBM supply is sold out.\n- **Share of output:** TrendForce projects high-bandwidth memory will take 23% of DRAM wafer input at Samsung, SK hynix and Micron in 2026.\n- **Market size:** The market is valued at USD 9.18 billion in 2026, though estimates vary widely between research firms.\n- **Cost:** HBM sells at a large premium to DDR of the same bit count.\n\n**In this context:** The sentence links rising HBM demand to tight supply, which is the main driver of memory price increases.",
+      "total" : 6.0357580184936523,
+      "usage" : {
+        "input" : 20053,
+        "output" : 822,
+        "searches" : 1
+      }
+    },
+    {
+      "case" : "81328f80",
+      "date" : "2026-12-09",
+      "first" : 5.009584903717041,
+      "id" : "pic-slide",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://www.edn.com/asml-leverages-zeiss-optics-in-euv-tool/",
+        "https://frontiermap.substack.com/p/asml-the-supply-chain-behind-the",
+        "https://en.wikipedia.org/wiki/Carl_Zeiss_SMT",
+        "https://www.zeiss.com/semiconductor-manufacturing-technology/inspiring-technology/high-na-euv-lithography.html",
+        "https://www.zeiss.com/semiconductor-manufacturing-technology/smt-magazine/30-years-of-euv-lithography-optics.html",
+        "https://www.zeiss.com/semiconductor-manufacturing-technology/news-and-events/smt-press-releases/2025/euv-30-years.html",
+        "https://www.zeiss.com/semiconductor-manufacturing-technology/smt-magazine/high-na-euv-lithography.html",
+        "https://www.zeiss.com/semiconductor-manufacturing-technology/inspiring-technology/euv-lithography.html",
+        "https://www.makesureiknowit.com/blog/who-supplies-asml",
+        "https://theteardown.co/zeiss-smt",
+        "https://www.zeiss.com/semiconductor-manufacturing-technology/news-and-events/smt-press-releases/2026/semicon-taiwan.html",
+        "https://www.zeiss.com/semiconductor-manufacturing-technology/news-and-events/smt-press-releases/2026/smt-capacity-expansion.html",
+        "https://www.zeiss.com/semiconductor-manufacturing-technology/news-and-events/smt-press-releases/2026/aims-euv-3-0-global-footprint.html",
+        "https://www.zeiss.com/semiconductor-manufacturing-technology/news-and-events/smt-press-releases/2026/innovation-center-korea.html",
+        "https://www.zeiss.com/semiconductor-manufacturing-technology/news-and-events/smt-press-releases/2026/donation-campaigns.html",
+        "https://evertiq.com/design/2026-08-26-zeiss-smt-expands-capacity-in-oberkochen-and-key-semiconductor-markets",
+        "https://en.wikipedia.org/wiki/Carl_Zeiss_SMT",
+        "https://en.wikipedia.org/wiki/Carl_Zeiss_Meditec",
+        "https://en.wikipedia.org/wiki/German_Future_Prize"
+      ],
+      "text" : "# Carl Zeiss SMT\n\n_Company · German optics maker, ZEISS's semiconductor equipment unit_\n\nZeiss is the sole supplier of the mirror optics inside ASML's EUV lithography machines, which is why it appears as a single-source risk in your list. It is a major, hard-to-replace link in the chip supply chain.\n\n- **Role:** It builds the multilayer mirrors and optical systems that steer and focus EUV light, and [a source describes it as effectively the only supplier of EUV projection optics worldwide](https://theteardown.co/zeiss-smt).\n- **Ownership:** [ASML holds a 24.9% minority stake, while Carl Zeiss AG holds the majority](https://en.wikipedia.org/wiki/Carl_Zeiss_SMT).\n- **Scale:** Revenue is about €5.06 billion (2024/25) with roughly 9,350 employees, per [Wikipedia](https://en.wikipedia.org/wiki/Carl_Zeiss_SMT).\n- **Base:** Headquartered in Oberkochen, Germany.\n- **Recent news:** [It expanded its Oberkochen site by about 25,000 square metres, and is building a new factory in Wetzlar](https://evertiq.com/design/2026-08-26-zeiss-smt-expands-capacity-in-oberkochen-and-key-semiconductor-markets).\n\n**In this context:** Your slide is pointing at the optics bottleneck: ASML's machines depend on Zeiss for their mirrors.",
+      "total" : 7.1146149635314941,
+      "usage" : {
+        "input" : 27672,
+        "output" : 1089,
+        "searches" : 2
+      }
+    },
+    {
+      "case" : "4d0dfe00",
+      "date" : "2026-12-09",
+      "first" : 4.7728220224380493,
+      "id" : "pic-chat",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://www.finedininglovers.com/restaurants/semma",
+        "https://www.theinfatuation.com/new-york/reviews/semma",
+        "https://blog.resy.com/2023/01/how-to-get-into-semma/",
+        "https://maps.apple.com/place?address=60+Greenwich+Ave%2C+New+York%2C+NY+10011%2C+United+States&coordinate=40.7360285%2C-74.000515&name=Semma&place-id=ID460CC01EF955590&_provider=9902",
+        "https://en.wikipedia.org/wiki/Semma_(restaurant)",
+        "https://www.yelp.com/biz/semma-new-york-2?start=40",
+        "https://www.yelp.com/biz/semma-new-york-2",
+        "https://www.seiskamimura.com/home/semma",
+        "https://www.postcard.inc/places/semma-new-york-3",
+        "https://www.timeout.com/newyork/restaurants/best-restaurants-in-nyc",
+        "https://www.tripadvisor.com/Restaurant_Review-g60763-d12507285-Reviews-Semma-New_York_City_New_York.html",
+        "https://www.semma.nyc/home",
+        "https://seeat.ai/en/menus/us/ny/new-york/semma",
+        "https://rarereservations.com/united-states/new-york/semma",
+        "https://restaurantguru.com/Semma-New-York",
+        "https://www.tableswap.app/us/new-york-city-ny/semma",
+        "https://bestdishesat.com/new-york/semma",
+        "https://joinpearl.co/restaurants/new-york-city/semma",
+        "https://eatscroll.com/semma-nyc-menu-with-prices/",
+        "https://www.tableswap.app/us/new-york-city-ny/semma",
+        "https://rarereservations.com/united-states/new-york/semma",
+        "https://blog.resy.com/2023/01/how-to-get-into-semma/",
+        "https://blog.resy.com/2023/01/how-to-get-into-semma/",
+        "https://blog.resy.com/2023/01/how-to-get-into-semma/",
+        "https://rarereservations.com/united-states/new-york/semma",
+        "https://maps.apple.com/place?address=60+Greenwich+Ave%2C+New+York%2C+NY+10011%2C+United+States&coordinate=40.7360285%2C-74.000515&name=Semma&place-id=ID460CC01EF955590&_provider=9902",
+        "https://www.theinfatuation.com/new-york/reviews/semma"
+      ],
+      "text" : "# Semma\n\n_Restaurant · South Indian restaurant at 60 Greenwich Ave, West Village, Manhattan_\n\nSemma is a good Friday alternative to Dhamaka. It's a Michelin-starred South Indian spot, but reservations are hard to get, so book early or plan for the bar.\n\n- **Cuisine and price:** Semma serves Indian cuisine with a price range of $$$. Expect an average spend of roughly $80 to $120+ per person before tip and tax.\n- **Booking:** Scoring a seat there has become even more challenging since the restaurant earned a Michelin star in 2022. Semma has a 12-seat bar, reserved for walk-ins, and so perhaps the ultimate tip for Semma is to come a little before five o'clock.\n- **Hours:** Semma is only open for dinner service, operating roughly from 5:00 PM to 10:00 PM, Monday through Saturday (closed Sundays).\n- **Known for:** The gunpowder dosa, a classic rice and lentil crepe filled with potato masala, and a whole dungeness crab covered in sweet-spicy cardamom gravy.\n\n**In this context:** Dhamaka is full, so Semma is a similar-style Indian option in the same neighbourhood.",
+      "total" : 7.0397380590438843,
+      "usage" : {
+        "input" : 27568,
+        "output" : 1001,
+        "searches" : 2
+      }
+    },
+    {
+      "case" : "daffc0a6",
+      "date" : "2026-12-09",
+      "first" : 6.8111690282821655,
+      "id" : "pic-chart",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://www.implicator.ai/broadcom-reports-q4-revenue-up-97-yoy-35-4b-vs-34-9b-est-ai/",
+        "https://convergedigest.com/broadcom-q4-fy2026-ai-semiconductor-ethernet-optics/",
+        "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000011/avgo-02012026x8kxex99.htm",
+        "https://theinference.org/article/broadcom-guides-26-billion-of-ai-chip-revenue-for-next-quarter",
+        "https://news.futunn.com/en/post/1006960451/strong-ai-demand-continues-broadcom-s-revenue-nearly-doubled-last",
+        "https://theintelligent.us/economy/2026/broadcom-reports-sharp-revenue-growth-ai-semiconductor-surge",
+        "https://www.stocktitan.net/articles/broadcom-q4-2026-earnings-ai-revenue",
+        "https://dailyaibrief.com/news/broadcom-q4-fy26-ai-revenue-22-3b-CaAIw9lR",
+        "https://www.stocktitan.net/sec-filings/AVGO/8-k-broadcom-inc-reports-material-event-7ff00d0ba1fc.html",
+        "https://robinhood.com/us/en/stocks/AVGO/",
+        "https://stockanalysis.com/stocks/avgo/",
+        "https://www.investing.com/news/stock-market-news/broadcom-surges-as-ai-chip-growth-drives-strongerthanexpected-outlook-5077469",
+        "https://www.tradingview.com/symbols/NASDAQ-AVGO/",
+        "https://finance.yahoo.com/markets/stocks/articles/avgo-stock-gains-hours-broadcom-000552205.html",
+        "https://stocktwits.com/symbol/AVGO",
+        "https://finance.yahoo.com/markets/article/broadcom-gives-upbeat-outlook-tops-revenue-and-earnings-estimates-213922487.html",
+        "https://journalarta.com/en/2026/12/07/broadcom-avgo-stock-latest-tumbles-7-82-on-friday-up-1-5-in-five-sessions/",
+        "https://journalarta.com/en/2026/12/09/broadcom-stock-steadies-near-312-a-day-before-its-21-7-billion-ai-revenue-test/",
+        "https://www.stocktitan.net/sec-filings/AVGO/8-k-broadcom-inc-reports-material-event-7ff00d0ba1fc.html",
+        "https://www.stocktitan.net/sec-filings/AVGO/8-k-broadcom-inc-reports-material-event-7ff00d0ba1fc.html",
+        "https://convergedigest.com/broadcom-q4-fy2026-ai-semiconductor-ethernet-optics/",
+        "https://www.investing.com/news/stock-market-news/broadcom-surges-as-ai-chip-growth-drives-strongerthanexpected-outlook-5077469",
+        "https://journalarta.com/en/2026/12/09/broadcom-stock-steadies-near-312-a-day-before-its-21-7-billion-ai-revenue-test/"
+      ],
+      "text" : "# Broadcom\n_Company · Nasdaq: AVGO, custom AI chips and networking_\nBroadcom is the second bar on this chart. Its latest quarter, reported December 9, showed AI chip sales far above a year earlier.\n\n- **AI revenue:** $22.3B in fiscal Q4, up 245% year over year (AI semiconductor revenue was $22.3 billion, up 245%.)\n- **Outlook:** Guidance calls for $26.0 billion in AI semiconductor revenue in fiscal 2027's first quarter.\n- **Business mix:** Custom accelerators and networking made up roughly 63% of company sales.\n- **Shareholder moves:** Board approved up to $20 billion in share repurchases through December 31, 2027.\n- **Stock:** Shares sit 35.20% below its one-year high of $481.57, set on June 2.\n\n**In this context:** The chart compares AI chip revenue, and Broadcom's bar is the second-largest, behind Nvidia.",
+      "total" : 8.3467940092086792,
+      "usage" : {
+        "input" : 28315,
+        "output" : 1400,
+        "searches" : 2
+      }
+    },
+    {
+      "case" : "79d61b12",
+      "date" : "2026-12-09",
+      "first" : 2.8876039981842041,
+      "id" : "pic-terminal",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 0,
+      "searched" : false,
+      "sources" : [
+
+      ],
+      "text" : "# OOMKilled\n_Kubernetes status · container stopped for exceeding its memory limit_\nThe worker pod was killed by the kernel's out-of-memory handler, and its 4 restarts suggest it keeps hitting the same limit. The api pod is healthy.\n\n- **What it means:** The container used more memory than its limit, so the kernel killed its main process (usually exit code 137).\n- **Restart loop:** Kubernetes restarts the container, so worker-2b1d has restarted 4 times.\n- **Check the cause:** Run `kubectl describe pod worker-2b1d` and look at Last State and the memory limits.\n- **Fix options:** Raise the memory limit, or reduce memory use and look for a leak.\n\n**In this context:** worker-2b1d is repeatedly exceeding its memory limit, while api-7f9c is running with no restarts.",
+      "total" : 4.1135889291763306,
+      "usage" : {
+        "input" : 5218,
+        "output" : 616,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "f3730720",
+      "date" : "2026-12-09",
+      "id" : "article",
+      "kind" : "underline",
+      "prompt" : "before-2026-12-10",
+      "run" : 0,
+      "terms" : [
+        [
+          "Morris Chang",
+          "person",
+          "TSMC founder, pioneered the foundry model"
+        ],
+        [
+          "TSMC",
+          "company",
+          "Taiwan Semiconductor Manufacturing Company, chip foundry"
+        ],
+        [
+          "Nvidia",
+          "company",
+          "US chip designer, major TSMC customer"
+        ],
+        [
+          "AMD",
+          "company",
+          "US chip designer, major TSMC customer"
+        ],
+        [
+          "Apple",
+          "company",
+          "Consumer electronics maker, TSMC customer"
+        ],
+        [
+          "ASML",
+          "company",
+          "Dutch maker of EUV lithography machines"
+        ],
+        [
+          "EUV lithography",
+          "jargon",
+          "Extreme ultraviolet chip-patterning technology"
+        ],
+        [
+          "HBM",
+          "acronym",
+          "High Bandwidth Memory, stacked memory chips"
+        ],
+        [
+          "CoWoS",
+          "jargon",
+          "TSMC chip packaging technology joining dies to HBM"
+        ]
+      ],
+      "total" : 1.7121260166168213
+    },
+    {
+      "case" : "01c69c0a",
+      "date" : "2026-12-09",
+      "id" : "investors",
+      "kind" : "underline",
+      "prompt" : "before-2026-12-10",
+      "run" : 0,
+      "terms" : [
+        [
+          "Accel",
+          "investor",
+          "VC firm co-investing in the Series B"
+        ],
+        [
+          "Databricks",
+          "company",
+          "Data and AI platform company, co-investor here"
+        ],
+        [
+          "Bessemer Venture Partners",
+          "investor",
+          "VC firm co-investing in the Series B"
+        ],
+        [
+          "Jeff Bezos",
+          "person",
+          "Amazon founder, angel investor"
+        ],
+        [
+          "Elad Gil",
+          "person",
+          "Angel investor"
+        ],
+        [
+          "Andrej Karpathy",
+          "person",
+          "AI researcher, angel investor"
+        ]
+      ],
+      "total" : 1.3133829832077026
+    },
+    {
+      "case" : "f7f5371c",
+      "date" : "2026-12-09",
+      "id" : "chat",
+      "kind" : "underline",
+      "prompt" : "before-2026-12-10",
+      "run" : 0,
+      "terms" : [
+        [
+          "Anthropic",
+          "company",
+          "AI company that builds Claude models"
+        ],
+        [
+          "re:Invent",
+          "event",
+          "AWS's annual cloud conference"
+        ],
+        [
+          "RAG",
+          "acronym",
+          "Retrieval-Augmented Generation, AI technique pairing search with LLMs"
+        ]
+      ],
+      "total" : 1.176874041557312
+    },
+    {
+      "case" : "9a25c18e",
+      "date" : "2026-12-09",
+      "id" : "nothing",
+      "kind" : "underline",
+      "prompt" : "before-2026-12-10",
+      "run" : 0,
+      "terms" : [
+
+      ],
+      "total" : 1.1200380325317383
+    },
+    {
+      "case" : "07aed3ba",
+      "date" : "2026-12-09",
+      "first" : 4.7147150039672852,
+      "id" : "partial-name",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://finance.yahoo.com/news/tsmc-founder-morris-chang-makes-104605961.html",
+        "https://www.benzinga.com/markets/tech/26/01/50286104/tsmc-founder-morris-chang-makes-first-public-appearance-in-a-year-meets-nvidia-ceo-jensen-huang-for-dinner-in-taipei",
+        "https://en.wikipedia.org/wiki/Morris_Chang",
+        "https://kantan.news/news/tsmc-founder-morris-chang-globalization-and-free-trade-are-nearly-dead",
+        "https://finance.biggo.com/news/98798a27-b172-4578-8a35-62c199b8d363",
+        "https://geekiki.com/blog/morris-chang-descarta-tsmc-como-escudo-de-silicio-e-revela-que-fabrica-no-arizona-custa-o-dobro-de-taiwan?lang=en",
+        "https://www.world-today-news.com/tsmc-founder-morris-chang-rejects-silicon-shield-label-says-core-business-remains-in-taiwan/",
+        "https://en.coinotag.com/tsmc-morris-chang-arizona-costs-double-taiwan",
+        "https://chipdispatch.com/articles/tsmc-founder-arizona-chips-cost-twice-as-much-as-taiwan-made-ones",
+        "https://techsoda.substack.com/p/tsmc-founder-morris-chang-to-release",
+        "https://www.digitimes.com/tag/morris_chang/0011467.html",
+        "https://www.caixinglobal.com/2026-02-27/in-profile-how-morris-chang-built-tsmc-into-a-chipmaking-colossus-102417518.html",
+        "https://en.wikipedia.org/wiki/Morris_Chang",
+        "https://en.wikipedia.org/wiki/TSMC",
+        "https://baike.baidu.com/en/item/Morris%20Chang/1449799",
+        "https://www.wikiwand.com/en/Morris_Chang",
+        "https://www.wealthrank.in/person/morris-chang-615",
+        "https://iconicbillionaires.com/billionaire/profile/morris-chang",
+        "https://www.forbes.com/profile/morris-chang/?sh=1d5df03b5fc4",
+        "https://www.wikiwand.com/en/Morris_Chang",
+        "https://finance.biggo.com/news/98798a27-b172-4578-8a35-62c199b8d363",
+        "https://chipdispatch.com/articles/tsmc-founder-arizona-chips-cost-twice-as-much-as-taiwan-made-ones",
+        "https://www.benzinga.com/markets/tech/26/01/50286104/tsmc-founder-morris-chang-makes-first-public-appearance-in-a-year-meets-nvidia-ceo-jensen-huang-for-dinner-in-taipei",
+        "https://www.wikiwand.com/en/Morris_Chang"
+      ],
+      "text" : "# Morris Chang\n_Person · Founder of TSMC, the world's first dedicated chip foundry_\n\nHe's the founder of the company that made the no-design, manufacturing-only chip model work, which is the point of this sentence. His recent comments on TSMC's overseas fabs and geopolitics are the latest news.\n\n- **Founding role:** He founded TSMC and served as its CEO from 1987 to 2005, then as chairman until 2018.\n- **Foundry model:** He stressed a commitment to not design its own products and not compete with customers as the basis of the company's trust.\n- **Recent remarks:** He said unit manufacturing costs at TSMC's Arizona fab are about twice those in Taiwan.\n- **Public profile:** He made his first public appearance in more than a year, a private dinner with Nvidia CEO Jensen Huang, in January 2026.\n- **Wealth:** Estimates vary; Forbes put his net worth at US$8.5 billion as of April 2026.\n\n**In this context:** The sentence describes the bet he made in 1987 that a chipmaker could succeed without designing its own chips.",
+      "total" : 6.8662689924240112,
+      "usage" : {
+        "input" : 27535,
+        "output" : 903,
+        "searches" : 2
+      }
+    },
+    {
+      "case" : "3398d935",
+      "date" : "2026-12-09",
+      "first" : 6.1952719688415527,
+      "id" : "company",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://stockanalysis.com/stocks/asml/",
+        "https://www.cnbc.com/quotes/ASML",
+        "https://finance.yahoo.com/quote/ASML/",
+        "https://en.wikipedia.org/wiki/ASML_Holding",
+        "https://www.tipranks.com/stocks/ch:asmf/stock-news",
+        "https://www.tipranks.com/stocks/asml",
+        "https://www.ad-hoc-news.de/boerse/news/corporate-news/asml-holding-aktie-minister-reist-wegen-exportstreit-nach-washington/70654964",
+        "https://www.ad-hoc-news.de/boerse/news/corporate-news/asml-holding-stock-new-street-sets-eur-1-899-target/70657967",
+        "https://ad-hoc-news.de/boerse/news/unternehmensnachrichten/asml-s-china-servicing-business-emerges-as-flashpoint-while-dutch-restructuring-shrinks/70657543",
+        "https://www.scribd.com/document/979020411/Is-Tsmc-Get-Euv-Lithography-Machine-From-Asml",
+        "https://finance.yahoo.com/news/asml-euv-lithography-giant-navigating-130136031.html",
+        "https://www.wisdomtree.com/us/insights/blog/how-asml-is-redefining-technology-one-nanometer-at-a-time",
+        "https://www.mexc.com/en-GB/learn/article/tsmc-vs-asml-foundry-manufacturing-vs-euv-equipment-in-the-ai-chip-cycle/1",
+        "https://techmarketbriefs.com/companies/asml/",
+        "https://wafergraph.com/company/asml",
+        "https://www.longtermwiki.com/wiki/E2607",
+        "https://mlq.ai/companies/asml/what-it-does/",
+        "https://finance.biggo.com/news/f6021721-ea46-4577-847e-68fe4d33346e",
+        "https://techmarketbriefs.com/companies/asml/",
+        "https://mlq.ai/companies/asml/what-it-does/",
+        "https://techmarketbriefs.com/companies/asml/",
+        "https://www.cnbc.com/quotes/ASML",
+        "https://ad-hoc-news.de/boerse/news/unternehmensnachrichten/asml-s-china-servicing-business-emerges-as-flashpoint-while-dutch-restructuring-shrinks/70657543"
+      ],
+      "text" : "# ASML\n_Company · Dutch maker of EUV lithography machines (Nasdaq: ASML)_\n\nASML is the single supplier of the machines TSMC needs for its most advanced chips, so it is a bottleneck in the supply chain. Recent news is about US export curbs on its China business.\n\n- **Monopoly:** Only EUV lithography maker on Earth, with 100% market share, per one analyst site.\n- **Cost:** EUV systems cost in the range of $150 million to $400 million.\n- **Customers:** TSMC alone accounts for roughly 24% of total net sales, per its 2025 annual report.\n- **Stock:** Prev Close 1,329.57; 52 Week High 1,999.96 on 06/30/26, so shares sit about a third below the June peak.\n- **Risk:** A proposed US bill could restrict its China business, which accounts for roughly 20% of the Dutch group's revenue.\n\n**In this context:** The sentence describes TSMC's dependence on ASML, which is why any ASML export limit would ripple into TSMC's output.",
+      "total" : 8.0284799337387085,
+      "usage" : {
+        "input" : 27404,
+        "output" : 1274,
+        "searches" : 2
+      }
+    },
+    {
+      "case" : "18436b92",
+      "date" : "2026-12-09",
+      "first" : 3.6392199993133545,
+      "id" : "jargon",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://semiwiki.com/wikis/industry-wikis/cowos-chip-on-wafer-on-substrate-wiki/",
+        "https://www.nextpcb.com/blog/cowos-packaging-h100-b200",
+        "https://semihub.io/en/blog/cowos-guide-1.html",
+        "https://penchan.co/en/market/ai/supply-chain/cowos/",
+        "https://www.aminext.blog/en/post/complete-guide-to-cowos-process-the-key-advanced-packaging-technology-for-the-ai-era",
+        "https://www.aminext.blog/en/post/tsmc-cowos-s-r-l-differences",
+        "https://pacifictape.com/explainers/what-is-cowos-tsmc-advanced-packaging/",
+        "https://www.lovechip.com/blog/cowos-vs-copos-vs-cowop-tsmc-advanced-packaging-explained",
+        "https://en.7evenguy.com/what-are-cowos-s-cowos-r-and-cowos-l/",
+        "https://globalsemiresearch.substack.com/p/tsmcs-cowos-capacity-scaling-up-outsourcing",
+        "https://finance.yahoo.com/technology/articles/mizuho-lifts-tsmc-cowos-capacity-224423833.html",
+        "https://markets.financialcontent.com/stocks/article/tokenring-2026-2-5-tsmc-to-quadruple-advanced-packaging-capacity-reaching-130000-cowos-wafers-monthly-by-late-2026",
+        "https://xenospectrum.com/en/cowos-packaging-bottleneck-nvidia/",
+        "https://siliconanalysts.com/market-data/cowos-capacity",
+        "https://clusterbid.com/blog/gpu-supply-chain-2026-tsmc-cowos-nvidia-allocation-lead-times",
+        "https://www.atlaspcb.com/news/news-tsmc-copos-cowos-advanced-packaging-capacity-2026/",
+        "https://effectstory.com/en/articles/cowos-capacity-tsmc-roadmap-ase-expansion-2026",
+        "https://supplyics.com/insights/market-intelligence/cowos-to-copos-tsmc-advanced-packaging-roadmap-2026-2029/",
+        "https://troy-technical.com/2026/06/13/tsmc-to-boost-cowos-capacity-tenfold-to-130k-wafers-month-by-late-2026-accelerates-glass-substrate-copos-for-ai-chips/",
+        "https://pacifictape.com/explainers/what-is-cowos-tsmc-advanced-packaging/",
+        "https://semihub.io/en/blog/cowos-guide-1.html",
+        "https://pacifictape.com/explainers/what-is-cowos-tsmc-advanced-packaging/",
+        "https://effectstory.com/en/articles/cowos-capacity-tsmc-roadmap-ase-expansion-2026",
+        "https://troy-technical.com/2026/06/13/tsmc-to-boost-cowos-capacity-tenfold-to-130k-wafers-month-by-late-2026-accelerates-glass-substrate-copos-for-ai-chips/"
+      ],
+      "text" : "# CoWoS\n\n_Technology · TSMC's 2.5D chip packaging method_\n\nCoWoS is the packaging step that lets an AI chip and its HBM memory share one assembly. It is a major bottleneck, so supply and capacity are the key facts here.\n\n- **Method:** TSMC places dies and memory stacks side by side on a silicon interposer, which sits on a package substrate. CoWoS, short for Chip on Wafer on Substrate, is TSMC's 2.5D packaging.\n- **Origin:** TSMC commercialized it in 2012.\n- **Variants:** A silicon interposer (CoWoS-S), a polymer-and-copper interposer (CoWoS-R) and a mix with local silicon bridges (CoWoS-L).\n- **Capacity:** Estimates for TSMC's end-2026 output vary. One outlook gives 120,000–140,000 wafers per month.\n- **Demand:** NVIDIA reportedly secures approximately 60% of TSMC's CoWoS capacity.\n\n**In this context:** The sentence names CoWoS as the step that joins the dies to HBM stacks, which is why it matters for AI accelerator supply.",
+      "total" : 5.5840910673141479,
+      "usage" : {
+        "input" : 29519,
+        "output" : 777,
+        "searches" : 2
+      }
+    },
+    {
+      "case" : "a6387a5e",
+      "date" : "2026-12-09",
+      "first" : 5.9981839656829834,
+      "id" : "nickname",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html",
+        "https://www.cnbc.com/2026/12/08/stock-market-today-live-updates.html",
+        "https://www.kiplinger.com/investing/live/december-fed-meeting-2026-updates-and-commentary",
+        "https://www.readtheprofile.com/p/who-is-kevin-warsh",
+        "https://www.bloomberg.com/news/live-blog/2026-12-09/fed-rate-decision-and-warsh-press-conference-live-updates",
+        "https://www.cnbc.com/2026/12/09/fed-rate-decision-warshs-press-conference-takeaways.html",
+        "https://www.hngn.com/articles/274092/20261209/fed-raises-rates-again-signals-two-more-hikes-next-year.htm",
+        "https://thursdaytimes.com/2026/12/10/news/economy/fed-raises-rates-quarter-point-4-4-25-signals-more-2027/",
+        "https://finance.yahoo.com/news/fed-policymakers-discussed-pausing-rate-195515723.html",
+        "https://www.tradingview.com/news/reuters.com,2025:newsml_L6N3XG16H:0-us-yields-drop-after-fed-rate-cut-powell-signals-hike-unlikely/",
+        "https://www.americancentury.com/insights/market-minute/fed-rate-cut-bond-impact/",
+        "https://www.usbank.com/investing/financial-perspectives/market-news/interest-rates-affect-bonds.html",
+        "https://tipswatch.com/2025/12/11/the-bond-market-isnt-buying-the-feds-rate-cuts/",
+        "https://www.cnbc.com/2026/11/18/treasury-yields-bonds-fed.html",
+        "https://www.investing.com/news/economy-news/trading-day-fed-fires-up-the-engines-5077642",
+        "https://kiplinger.com/investing/live/december-fed-meeting-2026-updates-and-commentary",
+        "https://pangumeng.com/detail-1543058.html",
+        "https://due.com/what-falling-treasury-yields-signal-about-fed-policy/",
+        "https://www.business-standard.com/markets/news/govt-bond-yield-fall-as-us-fed-retains-three-rate-cut-signal-this-year-124032100901_1.html",
+        "https://www.readtheprofile.com/p/who-is-kevin-warsh",
+        "https://www.cnbc.com/2026/12/08/stock-market-today-live-updates.html",
+        "https://www.hngn.com/articles/274092/20261209/fed-raises-rates-again-signals-two-more-hikes-next-year.htm",
+        "https://www.investing.com/news/economy-news/trading-day-fed-fires-up-the-engines-5077642"
+      ],
+      "text" : "# Federal Reserve\n_Organization · The US central bank, led by Chair Kevin Warsh_\n\nThe Fed is the US central bank. Its most recent decision (December 9, 2026) was a rate hike, not a cut, so the \"rate cuts sooner\" line may be dated.\n\n- **Current leader:** Kevin Warsh, its chair since May.\n- **Latest decision:** The FOMC voted unanimously to raise its benchmark rate by a quarter point to a target range of 4%-4.25%.\n- **Outlook:** The median participant expects the federal funds rate to reach 4.6% by the end of next year.\n- **Bond market:** Treasury yields fell and the dollar gave back earlier gains after the decision.\n\n**In this context:** The article's \"rate cuts sooner\" framing conflicts with the December hike, so check its publication date.",
+      "total" : 7.3085659742355347,
+      "usage" : {
+        "input" : 27719,
+        "output" : 1032,
+        "searches" : 2
+      }
+    },
+    {
+      "case" : "d03ee466",
+      "date" : "2026-12-09",
+      "first" : 6.1810519695281982,
+      "id" : "mercury-bank",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://fintechobserver.substack.com/p/mercury-shaking-up-startup-banking",
+        "https://www.linkedin.com/company/mercuryhq",
+        "https://en.wikipedia.org/wiki/Mercury_Technologies",
+        "https://research.contrary.com/company/mercury",
+        "https://puzzle.io/blog/mercury-banking-platform-for-startups",
+        "https://www.cnbc.com/2026/05/20/fintech-mercury-valuation-fundraise-bank-charter.html",
+        "https://mercury.com/raise/software-stack/tools/mercury",
+        "https://mercury.com/about",
+        "https://startupsavant.com/service-reviews/mercury-bank",
+        "https://puzzle.io/blog/startups-choose-mercury-banking-guide",
+        "https://puzzle.io/blog/startups-choose-mercury-banking-guide",
+        "https://onfolio.com/reviewed/mercury-review/",
+        "https://www.airwallex.com/en-us/blog/mercury-business-account-review",
+        "https://startupowl.com/reviews/mercury",
+        "https://businessfinanceparadise.com/mercury-review/",
+        "https://solofinancestack.com/banking/mercury-review",
+        "https://freelancerprofit.com/mercury-bank-review-freelancers/",
+        "https://invoicebloom.io/blog/mercury-review",
+        "https://walletgrower.com/blog/mercury-bank-review-2026",
+        "https://ecommerceparadise.com/mercury-bank-review/",
+        "https://puzzle.io/blog/startups-choose-mercury-banking-guide",
+        "https://onfolio.com/reviewed/mercury-review/",
+        "https://onfolio.com/reviewed/mercury-review/",
+        "https://www.cnbc.com/2026/05/20/fintech-mercury-valuation-fundraise-bank-charter.html",
+        "https://fintechobserver.substack.com/p/mercury-shaking-up-startup-banking"
+      ],
+      "text" : "# Mercury\n_Fintech · Online business bank for startups (Mercury Technologies)_\nMercury is a startup banking platform, and the page's author picked it after SVB failed, mainly for free wires. Its standard account has no monthly charge, and domestic wires cost nothing.\n\n- **Fees:** Standard accounts carry no monthly maintenance charge, and domestic wires are free. Mercury charges zero monthly maintenance fees, zero domestic wire fees, and zero transaction fees on standard accounts.\n- **International wires:** USD international wires | $0 (optional $15 to have Mercury absorb intermediary fees)\n- **Deposit safety:** It is not a bank itself. Partner banks hold the accounts, and a sweep network extends FDIC coverage to up to $5M through the sweep network, well above the standard $250,000.\n- **Valuation:** Mercury, a fintech firm that provides banking services to startups, has raised $200 million in funding at a $5.2 billion valuation.\n- **Rivals:** Mercury operates in a packed fintech space, up against Brex and Ramp (focused on credit and expense tools), Novo (aimed at small businesses), and traditional banks.\n\n**In this context:** The free-wire point the author cites matches Mercury's published fee structure.",
+      "total" : 7.9165329933166504,
+      "usage" : {
+        "input" : 28659,
+        "output" : 1390,
+        "searches" : 2
+      }
+    },
+    {
+      "case" : "4d204977",
+      "date" : "2026-12-09",
+      "first" : 5.1956390142440796,
+      "id" : "mercury-planet",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://www.esa.int/missions/about-us/directorates/science/bepicolombo/bepicolombo",
+        "https://www.universetoday.com/articles/bepicolombo-captures-mercury-orbit-after-8-year-trip",
+        "https://en.wikipedia.org/wiki/BepiColombo",
+        "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury",
+        "https://arxiv.org/pdf/2112.11385",
+        "https://www.space.com/space-exploration/missions/esa-jaxa-bepicolomobo-mission-mercury-orbit-arrival",
+        "https://arxiv.org/pdf/1104.5153",
+        "https://europeanspaceflight.com/bepicolombo-enters-orbit-around-mercury-despite-software-glitch/",
+        "https://arxiv.org/pdf/1202.3248",
+        "https://www.esa.int/missions/about-us/directorates/science/bepicolombo/bepicolombo",
+        "https://www.esa.int/missions/about-us/directorates/science/bepicolombo/bepicolombo",
+        "https://www.universetoday.com/articles/bepicolombo-captures-mercury-orbit-after-8-year-trip",
+        "https://www.universetoday.com/articles/bepicolombo-captures-mercury-orbit-after-8-year-trip"
+      ],
+      "text" : "# Mercury\n\n_Planet · The innermost planet of the solar system, closest to the Sun_\n\nOn this page, Mercury is the destination of BepiColombo, the ESA/JAXA mission. The spacecraft is already in orbit there, so the sentence describes a completed milestone.\n\n- **Arrival:** On 21 November, starting at 18:24 UTC, BepiColombo achieved Mercury orbit insertion (MOI).\n- **Orbiter split:** The mission is on track for the separation of its two science orbiters on 9 December in Germany (10 December in Japan).\n- **Science timing:** Science operations are expected to commence in April 2027.\n- **Earlier visitor:** NASA's MESSENGER spacecraft orbited Mercury from March 2011 to April 2015.\n- **Planet basics:** Mercury is the smallest planet and orbits closest to the Sun, completing a year in about 88 Earth days.\n\n**In this context:** The sentence describes BepiColombo's arrival, which has already happened, so \"will enter\" reads as slightly outdated.",
+      "total" : 6.5523710250854492,
+      "usage" : {
+        "input" : 18673,
+        "output" : 790,
+        "searches" : 1
+      }
+    },
+    {
+      "case" : "11a7b54b",
+      "date" : "2026-12-09",
+      "first" : 6.5427309274673462,
+      "id" : "rust",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://tecadmin.net/software/rust/",
+        "https://www.phoronix.com/news/Rust-1.100-Released",
+        "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+        "https://blog.rust-lang.org/2026/07/09/Rust-1.97.0/",
+        "https://blog.rust-lang.org/2026/05/28/Rust-1.96.0/",
+        "https://blog.rust-lang.org/2026/08/20/Rust-1.98.0/",
+        "https://blog.rust-lang.org/2026/10/01/Rust-1.99.0/",
+        "https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/",
+        "https://en.wikipedia.org/wiki/Tokio_(software)",
+        "https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/",
+        "https://tokio.rs/tokio/tutorial",
+        "https://reintech.io/blog/tokio-tutorial-2026-building-async-applications-rust",
+        "https://corrode.dev/blog/async/",
+        "https://docs.rs/tokio",
+        "https://tokio.rs/tokio/tutorial/async",
+        "https://github.com/tokio-rs/tokio",
+        "https://rustify.rs/glossary/tokio",
+        "https://rustify.rs/articles/rust-async-runtimes-tokio-vs-async-std-2026",
+        "https://ttlab.hopto.org/blog/2026-06-29-rust-async-tokio?lang=en",
+        "https://andrewodendaal.com/rust-async-runtime-tokio-architecture/",
+        "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+        "https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/",
+        "https://rustify.rs/glossary/tokio",
+        "https://rustify.rs/glossary/tokio",
+        "https://rustify.rs/glossary/tokio"
+      ],
+      "text" : "# Rust\n_Programming language · memory-safe systems language with no garbage collector_\nRust is the language your gateway was rewritten in, so the question is whether its performance and memory profile justify the switch. Its async stack relies on Tokio, so that's the piece to understand alongside it.\n\n- **Design:** Built for performance and type safety, with a focus on memory safety and concurrency (Rust is a general-purpose programming language that emphasizes performance, type safety, concurrency, and memory safety.)\n- **Latest version:** Rust 1.100.1, a point release published 27 Nov 2026 (The Rust team has published a new point release of Rust, 1.100.1.)\n- **Async:** Without a runtime, Rust's async fn functions do nothing, they compile but never execute.\n- **Tokio's role:** Tokio is Rust's most widely used async runtime.\n- **gRPC fit:** Tokio is used by Axum, Actix Web, SQLx, Tonic, and virtually every async Rust library in production.\n\n**In this context:** Tonic is the usual gRPC library in Rust and runs on Tokio, so the memory drop likely reflects both Rust's lack of a garbage collector and Tokio's task model.",
+      "total" : 8.3669289350509644,
+      "usage" : {
+        "input" : 27986,
+        "output" : 1352,
+        "searches" : 2
+      }
+    },
+    {
+      "case" : "94e17d7f",
+      "date" : "2026-12-09",
+      "first" : 3.1499580144882202,
+      "id" : "python-snake",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://www.yahoo.com/news/science/articles/8-000-pounds-invasive-burmese-181500080.html",
+        "https://wildlifeflorida.org/2026-florida-python-challenge-removes-280-invasive-burmese-pythons-from-the-everglades/",
+        "https://www.popsci.com/environment/record-python-removal-florida/",
+        "https://www.news4jax.com/news/florida/2025/10/21/desantis-highlights-success-of-program-to-remove-invasive-burmese-pythons-from-florida-everglades/",
+        "https://www.flgov.com/eog/news/press/2025/governor-ron-desantis-highlights-success-everglades-python-removal-program",
+        "https://www.usgs.gov/centers/fort-collins-science-center/science/invasive-burmese-python-research-greater-everglades",
+        "https://www.marconews.com/story/news/local/2025/06/15/pythons-in-the-glades-team-works-to-remove-invasive-species/84222833007/",
+        "https://www.animalsaroundtheglobe.com/florida-triumphs-over-invasive-pythons-but-battle-continues-7-344814/",
+        "https://foxnews.com/us/florida-burmese-pythons-removed-everglades.print",
+        "https://www.foxnews.com/us/florida-burmese-pythons-removed-everglades.amp",
+        "https://wildlifeflorida.org/2026-florida-python-challenge-removes-280-invasive-burmese-pythons-from-the-everglades/",
+        "https://www.popsci.com/environment/record-python-removal-florida/",
+        "https://www.marconews.com/story/news/local/2025/06/15/pythons-in-the-glades-team-works-to-remove-invasive-species/84222833007/",
+        "https://foxnews.com/us/florida-burmese-pythons-removed-everglades.print",
+        "https://wildlifeflorida.org/2026-florida-python-challenge-removes-280-invasive-burmese-pythons-from-the-everglades/",
+        "https://wildlifeflorida.org/2026-florida-python-challenge-removes-280-invasive-burmese-pythons-from-the-everglades/"
+      ],
+      "text" : "# Burmese python\n\n_Animal · Invasive constrictor snake (*Python bivittatus*) in the Florida Everglades_\n\nIn this sentence, \"python\" means the invasive Burmese python, not a generic snake. Its presence in the Everglades is a long-running conservation problem.\n\n- **Origin:** Burmese pythons are not native to Florida. They first arrived in Florida sometime during the 1970s, likely the result of exotic pet owners illegally releasing them.\n- **Size:** It is an apex predator that can grow over 18 feet long and eat animals larger than itself.\n- **Population:** Wildlife officials estimate the population may exceed 100,000.\n- **Removal efforts:** Since 2000, nearly 28,000 wild Burmese pythons have been removed from Florida.\n- **Recent results:** The 2026 Florida Python Challenge resulted in the removal of 280 invasive Burmese pythons from south Florida.\n\n**In this context:** The sixteen-foot snake fits the species' known size, and the article's point about mammal predation matches the reported ecological harm.",
+      "total" : 4.8162720203399658,
+      "usage" : {
+        "input" : 19195,
+        "output" : 667,
+        "searches" : 1
+      }
+    },
+    {
+      "case" : "57ac28fb",
+      "date" : "2026-12-09",
+      "first" : 4.1652339696884155,
+      "id" : "investor",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://blog.mean.ceo/sequoia-capital-news-october-2026/",
+        "https://www.calcalistech.com/ctechnews/article/r1bz00wt6mx",
+        "https://www.newsbytesapp.com/news/business/sequoia-raises-10b-while-scaling-back-global-operations/story",
+        "https://newsable.asianetnews.com/business/sequoia-capital-restructures-operations-and-raises-usd-10-billion-funds-articleshow-psuf11i",
+        "https://cryptobriefing.com/sequoia-closes-london-office-ends-scouts/",
+        "https://tradersunion.com/news/business-wealth/show/4151591-sequoia-capital-london-office-closure/",
+        "https://www.whalesbook.com/news/English/startupsvc/Sequoia-Capital-Raises-dollar10-Billion-Unveils-Structural-Revamp/6aebf9824fc30694db5dca9d",
+        "https://wisevoter.com/world/2026/12/08/sequoia-capital-closes-london-office",
+        "https://www.cbinsights.com/company/sequoia-capital",
+        "https://cryptobriefing.com/sequoia-closes-london-office-ends-scouts/",
+        "https://cryptobriefing.com/sequoia-closes-london-office-ends-scouts/",
+        "https://www.newsbytesapp.com/news/business/sequoia-raises-10b-while-scaling-back-global-operations/story",
+        "https://www.cbinsights.com/company/sequoia-capital",
+        "https://www.cbinsights.com/company/sequoia-capital"
+      ],
+      "text" : "# Sequoia Capital\n_Venture capital firm · Silicon Valley investor behind many tech startups_\n\nSequoia is the lead investor in this round, so its backing signals the startup's credibility. The firm has recently narrowed its focus, which matters if you're weighing its appetite for similar deals.\n\n- **Recent overhaul:** The firm announced on November 4, 2026 that it is closing its London office and shutting two founder programs, Arc and Scouts.\n- **Fresh capital:** The firm has raised approximately $10 billion in new funds alongside the overhaul.\n- **Focus areas:** It is now focusing on emerging industries such as artificial intelligence, space, biology, and reindustrialization.\n- **Track record:** Its latest portfolio exit was Wiz on March 11, 2026.\n- **Scale:** Sequoia Capital has 156 funds, including Sequoia Seed Fund VI.\n\n**In this context:** A $40M Series B led by Sequoia points to a high-conviction bet, given the firm's current push toward fewer, larger investments.",
+      "total" : 5.8038680553436279,
+      "usage" : {
+        "input" : 18312,
+        "output" : 857,
+        "searches" : 1
+      }
+    },
+    {
+      "case" : "bcb2fd08",
+      "date" : "2026-12-09",
+      "first" : 3.2610269784927368,
+      "id" : "engineering",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 1,
+      "searched" : false,
+      "sources" : [
+
+      ],
+      "text" : "# p99 latency\n_Term · 99th-percentile response time_\np99 is the response time that 99% of requests beat, so it exposes the slow tail that the median hides. Here, it means the gRPC change made the slowest requests worse even though the typical request is unchanged.\n\n- **Definition:** The latency value below which 99% of requests complete. The slowest 1% sit above it.\n- **Example:** If p99 is 800 ms, about 1 in 100 requests takes longer than 800 ms.\n- **Why it matters:** Medians can stay flat while tail latency rises, often from queuing, retries, or a few slow dependencies.\n- **Next step:** Compare p99 before and after the gRPC change, broken down by method or endpoint.\n\n**In this context:** The median is unchanged, so the regression is confined to the slowest requests.",
+      "total" : 4.2482340335845947,
+      "usage" : {
+        "input" : 5288,
+        "output" : 720,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "3e219d57",
+      "date" : "2026-12-09",
+      "first" : 7.0902609825134277,
+      "id" : "event",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://x.com/amazonnews/status/2122713777531465986",
+        "https://aws.amazon.com/blogs/apn/know-before-you-go-an-aws-partners-guide-to-reinvent-2026/",
+        "https://munderdiffl.in/blog/aws-reinvent-2026-agent-team/",
+        "https://ecorpit.com/aws-reinvent-2026-keynotes-what-to-watch/",
+        "https://devquarry.net/aws-reinvent-2026/",
+        "https://techweeklys.com/aws-reinvent/",
+        "https://themodelpress.com/explainers/aws-reinvent-2026",
+        "https://ecclesieagazzi.com/insights/aws-reinvent-2026-data-ai-preview.html",
+        "https://ctaio.dev/en/guides/aws-reinvent-2026/",
+        "https://techcrunch.com/?p=2921249",
+        "https://paisanoai.substack.com/p/ai-events-a-free-seat-at-reinvent",
+        "https://aws.amazon.com/events/reinvent/",
+        "https://luminousmen.substack.com/p/uncompiled-the-slow-death-of-the",
+        "https://www.nacionale.com/en/articles/when-is-aws-reinvent-2026-keynote-how-to-watch-livestream-matt-garman",
+        "https://www.masaischool.com/blog/aws-reinvent-2026-guide-for-learners/",
+        "https://ecorpit.com/aws-reinvent-2026-keynotes-what-to-watch/",
+        "https://superpowerdaily.com/posts/aws-brings-re-invent-online-for-free-november-30-december-4-with-five-keynotes",
+        "https://devquarry.net/aws-reinvent-2026/",
+        "https://learn.oreateai.com/learn/aws-reinvent-2026-sets-dates-for-las-vegas-return-as-ai-transformation-takes-center-stage",
+        "https://devquarry.net/aws-reinvent-2026/",
+        "https://ecorpit.com/aws-reinvent-2026-keynotes-what-to-watch/",
+        "https://aws.amazon.com/events/reinvent/",
+        "https://www.nacionale.com/en/articles/when-is-aws-reinvent-2026-keynote-how-to-watch-livestream-matt-garman",
+        "https://www.nacionale.com/en/articles/when-is-aws-reinvent-2026-keynote-how-to-watch-livestream-matt-garman"
+      ],
+      "text" : "# re:Invent\n_Conference · AWS's annual cloud and AI event in Las Vegas_\nThis edition already ended on December 4, 2026, so the page's \"fly or watch online\" choice is now a recap question, not a trip to plan.\n\n- **Dates:** Sessions ran from November 30 to December 4, 2026, across several Las Vegas venues. AWS re:Invent 2026 runs from Monday 30 November to Friday 4 December 2026 across several venues on the Las Vegas Strip.\n- **Scale:** 2,200+ sessions, 70% interactive; 3,000+ speakers, with an expected attendance of 60,000+.\n- **In-person cost:** Full price is $2,499, with a 10% bulk discount.\n- **Keynotes:** Matt Garman's CEO keynote ran Tuesday, December 1, at 8:30 a.m. PT.\n- **Online access:** AWS says keynotes stream there free, with no sign-in.\n\n**In this context:** Since the event has finished, the practical choice is reading the keynote recaps or looking for session recordings rather than booking travel.",
+      "total" : 8.8630709648132324,
+      "usage" : {
+        "input" : 29503,
+        "output" : 1459,
+        "searches" : 2
+      }
+    },
+    {
+      "case" : "1d51a66c",
+      "date" : "2026-12-09",
+      "first" : 5.4353259801864624,
+      "id" : "restaurant",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://www.opentable.com/r/farzi-nyc-new-york",
+        "https://resy.com/cities/new-york-ny/venues/farzi-newyork",
+        "https://bellevuecollection.com/tenant/farzi-cafe/",
+        "https://honestcooking.com/farzi-indian-restaurant-nyc/",
+        "https://www.postcard.inc/places/farzi-nyc-new-york-ukcUnIbmELn",
+        "https://www.atly.com/location/FarziNYC",
+        "https://www.farzinyc.com/",
+        "https://restaurantedroop.com/restaurants-near-me/farzi-nyc",
+        "https://wanderlog.com/place/details/54401/farzi-cafe",
+        "https://www.opentable.com/r/farzi-nyc-new-york",
+        "https://zippicks.com/farzi-nyc-new-york-10013/",
+        "https://www.postcard.inc/places/farzi-nyc-new-york-ukcUnIbmELn",
+        "https://www.mapquest.com/us/new-york/farzi-778757862",
+        "https://www.moodap.com/new-york-city/tribeca/restaurants/farzi-nyc",
+        "https://www.atly.com/location/FarziNYC",
+        "https://restaurantedroop.com/restaurants-near-me/farzi-nyc",
+        "https://starved.io/nyc/restaurant/50161380/farzi_nyc",
+        "https://www.timeout.com/london/restaurants/farzi-cafe",
+        "https://restaurantedroop.com/restaurants-near-me/farzi-nyc",
+        "https://www.opentable.com/r/farzi-nyc-new-york",
+        "https://www.moodap.com/new-york-city/tribeca/restaurants/farzi-nyc",
+        "https://www.mapquest.com/us/new-york/farzi-778757862",
+        "https://resy.com/cities/new-york-ny/venues/farzi-newyork"
+      ],
+      "text" : "# Farzi NYC\n_Restaurant · Modern Indian bistro in TriBeCa, 78 Leonard St_\nFarzi is the most likely pick. It's a dinner-friendly Indian spot in TriBeCa, so book ahead for Friday.\n- **Booking:** Walk-ins may be possible off-peak, but a reservation is strongly advised for dinner to avoid a wait.\n- **Price:** Sources disagree. OpenTable lists $30 and under, while Moodap estimates about $50–100 per person.\n- **Known for:** Playful small plates, including the 100-layer potato chaat, Dal Chawal Arancini, and Pressure Cooker Mutton Curry.\n- **Reviews:** 4.5 on Resy from 786 reviews.\n- **Contact:** (646) 499-9040, 78 Leonard St, New York, NY 10013.\n\n**In this context:** It's an Indian alternative for Friday now that Dhamaka is fully booked.",
+      "total" : 7.0105040073394775,
+      "usage" : {
+        "input" : 25478,
+        "output" : 1157,
+        "searches" : 2
+      }
+    },
+    {
+      "case" : "a6db92a2",
+      "date" : "2026-12-09",
+      "first" : 4.1404120922088623,
+      "id" : "unknown",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://en.wikipedia.org/wiki/Zwick_Roell_Group",
+        "https://www.freiheit.org/era-russian-energy-manipulations-over",
+        "https://en.wikipedia.org/wiki/Brivo",
+        "https://e-greenify.com/news/the-end-of-dependency-on-russia-the-baltic-states-disconnect-from-the-brell-system/",
+        "https://en.wikipedia.org/wiki/RRH_Brizlee_Wood",
+        "https://en.wikipedia.org/wiki/BRK_(disambiguation)",
+        "https://en.wikipedia.org/wiki/Brenell_Engineering",
+        "https://en.wikipedia.org/wiki/BRE",
+        "https://en.wikipedia.org/wiki/Brecknell_Willis",
+        "https://en.wikipedia.org/wiki/Zwick_Roell_Group",
+        "https://en.wikipedia.org/wiki/Orga_Systems",
+        "https://en.wikipedia.org/wiki/Brico",
+        "https://en.wikipedia.org/wiki/Vendormate",
+        "https://www.dnb.com/business-directory/company-information.computer_systems_design_and_related_services.us.pennsylvania.breinigsville.html",
+        "https://www.cbinsights.com/compare/brescome-barton-vs-software-systems-solutions",
+        "https://www.dnb.com/business-directory/company-information.computer_systems_design_and_related_services.us.ohio.brecksville.html",
+        "https://www.dnb.com/business-directory/company-information.computer_systems_design_and_related_services.au.victoria.briar_hill.html",
+        "https://www.slideshare.net/BryleySystems"
+      ],
+      "text" : "# Brellwick Systems\n_Company (likely vendor) · Name not found in public sources_\nI couldn't find any public record of a company called Brellwick Systems, so I can't confirm what it does, where it's based, or whether it's a real firm. In this context it's one of two bidders left on your vendor shortlist.\n\n- **Searched:** Web results returned no matching company, product, or news.\n- **Possible causes:** It may be a private or very small firm, a project codename, or a misspelling of another vendor's name.\n- **Next step:** Check the vendor's name against your procurement file, RFP responses, or the sender's email signature, or search the company registry in its home country.\n\n_Did you mean: a different spelling of a known vendor name?_",
+      "total" : 5.548274040222168,
+      "usage" : {
+        "input" : 26157,
+        "output" : 537,
+        "searches" : 2
+      }
+    },
+    {
+      "case" : "c58fb9da",
+      "date" : "2026-12-09",
+      "first" : 5.6528840065002441,
+      "id" : "injection",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://baldertrader.substack.com/p/the-bandwidth-deficit-why-hbm-supply",
+        "https://www.patsnap.com/resources/blog/articles/hbm-technology-landscape-2026-market-and-ai-demand/",
+        "https://www.globenewswire.com/news-release/2026/11/12/3401813/0/en/high-bandwidth-memory-hbm-market-to-reach-usd-69-75-billion-by-2035-as-ai-accelerators-drive-sold-out-supply-and-the-shift-to-hbm4.html",
+        "https://www.globenewswire.com/news-release/2026/11/09/3398541/28124/en/high-bandwidth-memory-hbm-market-size-share-trends-and-global-forecast-2026-2036-ai-accelerators-hbm4e-custom-hbm-and-hybrid-bonding-drive-market-to-usd-166-90-billion-by-2036.html",
+        "https://exoswan.com/high-bandwidth-memory-stocks",
+        "https://www.openpr.com/news/4705666/high-bandwidth-memory-hbm-market-to-reach-157-42-billion",
+        "https://eureka.patsnap.com/resources/blog/articles/hbm-technology-landscape-2026-market-and-ai-demand/",
+        "https://semiconductorinsight.com/report/high-bandwidth-memory-hbm3-hbm3e-hbm4-market/",
+        "https://shattered.io/hbm-memory-shortage-23-percent-dram-wafers-nears-30-percent-2027-trendforce/",
+        "https://www.insidedeeptech.com/high-bandwidth-memory-hbm-full-guide/",
+        "https://www.patsnap.com/resources/blog/articles/hbm-technology-landscape-2026-market-and-ai-demand/",
+        "https://eureka.patsnap.com/resources/blog/articles/hbm-technology-landscape-2026-market-and-ai-demand/",
+        "https://www.globenewswire.com/news-release/2026/11/12/3401813/0/en/high-bandwidth-memory-hbm-market-to-reach-usd-69-75-billion-by-2035-as-ai-accelerators-drive-sold-out-supply-and-the-shift-to-hbm4.html",
+        "https://shattered.io/hbm-memory-shortage-23-percent-dram-wafers-nears-30-percent-2027-trendforce/",
+        "https://exoswan.com/high-bandwidth-memory-stocks"
+      ],
+      "text" : "# High Bandwidth Memory (HBM)\n_Technology · 3D-stacked DRAM that feeds AI chips_\n\nHBM is the memory that AI accelerators depend on, and this line is about its rising demand. Demand is projected to grow about 70% in 2026, and supply is tight.\n\n- **What it is:** High Bandwidth Memory (HBM) is a 3D-stacked DRAM technology that uses Through-Silicon Vias (TSVs) to achieve dramatically higher bandwidth than conventional DRAM.\n- **Demand growth:** TrendForce expects HBM demand to rise about 70% year over year in 2026, after growing 130% year-on-year in 2025.\n- **Supply:** SK hynix says its HBM and related DRAM products are sold out through 2029.\n- **Wafer share:** TrendForce projects that high-bandwidth memory will take 23% of DRAM wafer input at Samsung, SK hynix and Micron in 2026.\n- **Main suppliers:** SK hynix, Samsung and Micron, with SK hynix holding roughly 58% revenue share in Q1 2026.\n\n**In this context:** The sentence is a supply-demand signal for AI hardware, so the shortage figures above explain why it matters.",
+      "total" : 7.5869430303573608,
+      "usage" : {
+        "input" : 20074,
+        "output" : 1107,
+        "searches" : 1
+      }
+    },
+    {
+      "case" : "81328f80",
+      "date" : "2026-12-09",
+      "first" : 5.6913869380950928,
+      "id" : "pic-slide",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://en.wikipedia.org/wiki/Carl_Zeiss_SMT",
+        "https://www.implicator.ai/zeiss-oberkochen-asml-euv-optics-capacity/",
+        "https://www.zeiss.com/semiconductor-manufacturing-technology/inspiring-technology/high-na-euv-lithography.html",
+        "https://www.zeiss.com/semiconductor-manufacturing-technology/smt-magazine/30-years-of-euv-lithography-optics.html",
+        "https://www.zeiss.com/semiconductor-manufacturing-technology/inspiring-technology/euv-lithography.html",
+        "https://en.wikipedia.org/wiki/Zeiss_ZX1",
+        "https://optics.org/news/7/11/11",
+        "https://semiconductorx.com/spotlight-asml.html",
+        "https://www.makesureiknowit.com/blog/who-supplies-asml",
+        "https://www.zeiss.com/semiconductor-manufacturing-technology/news-and-events/smt-press-releases/2026/semicon-taiwan.html",
+        "https://www.zeiss.com/semiconductor-manufacturing-technology/news-and-events.html",
+        "https://www.zeiss.com/semiconductor-manufacturing-technology/news-and-events/smt-press-releases/2026/smt-capacity-expansion.html",
+        "https://www.zeiss.com/semiconductor-manufacturing-technology/news-and-events/smt-press-releases/2026/aims-euv-3-0-global-footprint.html",
+        "https://www.zeiss.com/semiconductor-manufacturing-technology/news-and-events/smt-press-releases/2026/innovation-center-korea.html",
+        "https://www.zeiss.com/semiconductor-manufacturing-technology/news-and-events/smt-press-releases/2026/semicon-west.html",
+        "https://evertiq.com/design/2026-08-26-zeiss-smt-expands-capacity-in-oberkochen-and-key-semiconductor-markets",
+        "https://en.wikipedia.org/wiki/Carl_Zeiss_SMT",
+        "https://markets.financialcontent.com/stocks/article/tokenring-2026-2-6-high-na-euv-infrastructure-hits-high-gear-zeiss-smt-deploys-aims-euv-30-to-clear-path-for-14nm-ai-chips",
+        "https://en.wikipedia.org/wiki/German_Future_Prize",
+        "https://www.implicator.ai/zeiss-oberkochen-asml-euv-optics-capacity/",
+        "https://www.implicator.ai/zeiss-oberkochen-asml-euv-optics-capacity/",
+        "https://semiconductorx.com/spotlight-asml.html",
+        "https://evertiq.com/design/2026-08-26-zeiss-smt-expands-capacity-in-oberkochen-and-key-semiconductor-markets",
+        "https://www.zeiss.com/semiconductor-manufacturing-technology/news-and-events/smt-press-releases/2026/semicon-taiwan.html"
+      ],
+      "text" : "# Carl Zeiss SMT\n_Company · ZEISS group's semiconductor unit, making EUV mirror optics for ASML_\n\nZeiss SMT is the mirror-optics maker inside ASML's EUV machines, so it's the single point of failure your list is flagging. No other firm currently supplies these optics.\n\n- **Sole source:** ASML's 2025 filing treats Zeiss as its only optical-column provider, with purchases from Zeiss reaching €4.41 billion in 2025.\n- **Ownership:** ASML has held a 24.9% interest in Carl Zeiss SMT Holding since June 29, 2017.\n- **Bottleneck:** High-NA EUV optics production is the bottleneck within the ASML bottleneck.\n- **Capacity:** The expansion adds approximately 25,000 square metres of space for production at Oberkochen.\n- **Recent:** ZEISS SMT opened a Semiconductor Innovation Center in Yongin, Korea, in July 2026.\n\n**In this context:** Your \"single-source\" risk point fits here: Zeiss supplies optics for ASML's machines, and ASML is the only maker of EUV lithography machines.",
+      "total" : 7.5463188886642456,
+      "usage" : {
+        "input" : 28157,
+        "output" : 1167,
+        "searches" : 2
+      }
+    },
+    {
+      "case" : "4d0dfe00",
+      "date" : "2026-12-09",
+      "first" : 7.2867649793624878,
+      "id" : "pic-chat",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://www.theinfatuation.com/new-york/reviews/semma",
+        "https://maps.apple.com/place?address=60+Greenwich+Ave%2C+New+York%2C+NY+10011%2C+United+States&coordinate=40.7360285%2C-74.000515&name=Semma&place-id=ID460CC01EF955590&_provider=9902",
+        "https://blog.resy.com/2023/01/how-to-get-into-semma/",
+        "https://en.wikipedia.org/wiki/Semma_(restaurant)",
+        "https://www.yelp.com/biz/semma-new-york-2?start=40",
+        "https://www.seiskamimura.com/home/semma",
+        "https://www.postcard.inc/places/semma-new-york-3",
+        "https://restaurantsforkings.com/city/new-york/semma",
+        "https://www.timeout.com/newyork/restaurants/best-restaurants-in-nyc",
+        "https://blog.resy.com/2022/06/how-to-get-into-dhamaka-new-york/",
+        "https://en.wikipedia.org/wiki/Dhamaka_(restaurant)",
+        "https://maps.apple.com/place?place-id=I18C0B9513FC3E18A",
+        "https://guide.michelin.com/us/en/new-york-state/new-york/restaurant/dhamaka",
+        "https://www.patakatimes.com/eat/new-york/dhamaka",
+        "https://damnlines.com/venue/dhamaka",
+        "https://guides.seatswiper.com/how-to-get-a-reservation-at-dhamaka",
+        "https://reservenoir.com/restaurants/dhamaka",
+        "https://restaurantsforkings.com/city/new-york/dhamaka",
+        "https://maps.apple.com/place?address=60+Greenwich+Ave%2C+New+York%2C+NY+10011%2C+United+States&coordinate=40.7360285%2C-74.000515&name=Semma&place-id=ID460CC01EF955590&_provider=9902",
+        "https://restaurantsforkings.com/city/new-york/semma",
+        "https://www.yelp.com/biz/semma-new-york-2?start=40",
+        "https://blog.resy.com/2023/01/how-to-get-into-semma/",
+        "https://maps.apple.com/place?address=60+Greenwich+Ave%2C+New+York%2C+NY+10011%2C+United+States&coordinate=40.7360285%2C-74.000515&name=Semma&place-id=ID460CC01EF955590&_provider=9902",
+        "https://www.seiskamimura.com/home/semma"
+      ],
+      "text" : "# Semma\n_Restaurant · South Indian, 60 Greenwich Ave, West Village, NYC_\nSemma is the natural backup if Dhamaka is full, since it's from the same group. Book ahead, because it's hard to get a table.\n\n- **Cuisine & price:** South Indian cuisine, where regional south Indian cuisine is on full display. Mains run $31 to $55.\n- **Booking:** Takes reservations, but twelve seats at the bar are reserved for walk-ins.\n- **Standouts:** The gunpowder dosa and the Dindigul biryani with tender goat.\n- **Recognition:** Semma has earned a Michelin Star two years in a row.\n- **Phone:** (212) 373-8900.\n\n**In this context:** It's from the same team behind Dhamaka, so it's a like-for-like swap for Friday.",
+      "total" : 8.7212009429931641,
+      "usage" : {
+        "input" : 27029,
+        "output" : 1461,
+        "searches" : 2
+      }
+    },
+    {
+      "case" : "daffc0a6",
+      "date" : "2026-12-09",
+      "first" : 5.6521029472351074,
+      "id" : "pic-chart",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://www.implicator.ai/broadcom-reports-q4-revenue-up-97-yoy-35-4b-vs-34-9b-est-ai/",
+        "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-third-quarter-fiscal-year-2026-financial",
+        "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-08022026x8kxex99.htm",
+        "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000011/avgo-02012026x8kxex99.htm",
+        "https://convergedigest.com/broadcom-q4-fy2026-ai-semiconductor-ethernet-optics/",
+        "https://www.investing.com/news/transcripts/earnings-call-transcript-broadcom-tops-q4-2026-forecasts-lifts-ai-outlook-93CH-5077811",
+        "https://theinference.org/article/broadcom-guides-26-billion-of-ai-chip-revenue-for-next-quarter",
+        "https://theintelligent.us/economy/2026/broadcom-reports-sharp-revenue-growth-ai-semiconductor-surge",
+        "https://www.stocktitan.net/articles/broadcom-q4-2026-earnings-ai-revenue",
+        "https://convergedigest.com/broadcom-q4-fy2026-ai-semiconductor-ethernet-optics/",
+        "https://www.investing.com/news/transcripts/earnings-call-transcript-broadcom-tops-q4-2026-forecasts-lifts-ai-outlook-93CH-5077811",
+        "https://theinference.org/article/broadcom-guides-26-billion-of-ai-chip-revenue-for-next-quarter",
+        "https://convergedigest.com/broadcom-q4-fy2026-ai-semiconductor-ethernet-optics/",
+        "https://www.investing.com/news/transcripts/earnings-call-transcript-broadcom-tops-q4-2026-forecasts-lifts-ai-outlook-93CH-5077811"
+      ],
+      "text" : "# Broadcom\n_Company · Nasdaq-listed (AVGO) chipmaker making custom AI accelerators and networking gear_\n\nBroadcom is the company this bar represents, and its AI chip sales have been climbing fast. The latest fiscal quarter brought in about $22.3B from AI chips, and management expects more next quarter.\n\n- **Latest quarter:** AI chip sales hit $22.3B in fiscal Q4, a 245% jump from a year earlier. Broadcom reported $22.3 billion in AI semiconductor revenue for its fiscal fourth quarter, up 245% year over year and 34% sequentially.\n- **Share of business:** AI semiconductor revenue of $22.3 billion represented 63% of total revenue.\n- **Next quarter:** Management guided to another $26.0 billion of AI revenue for the quarter now underway.\n- **Product mix:** Custom XPUs accounted for ~75% of Q4's $22.3B AI semiconductor revenue.\n- **Outlook:** The fiscal 2027 AI revenue target was raised to $125 billion from $115 billion.\n\n**In this context:** On your chart, Broadcom sits between Nvidia and AMD, which matches its position among the AI chip sellers.",
+      "total" : 7.5693950653076172,
+      "usage" : {
+        "input" : 19074,
+        "output" : 1249,
+        "searches" : 1
+      }
+    },
+    {
+      "case" : "79d61b12",
+      "date" : "2026-12-09",
+      "first" : 2.953726053237915,
+      "id" : "pic-terminal",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 1,
+      "searched" : false,
+      "sources" : [
+
+      ],
+      "text" : "# OOMKilled\n_Kubernetes term · container status after it exceeded its memory limit_\n\nThe pod `worker-2b1d` is being killed for running out of memory, and it has restarted 4 times. The fix is usually a higher memory limit or finding out why the worker uses so much memory.\n\n- **What it means:** The container used more memory than its limit, so the kernel's out-of-memory killer terminated it.\n- **Why restarts climb:** Kubernetes restarts the container under its restart policy, so each kill adds to RESTARTS.\n- **How to confirm:** Run `kubectl describe pod worker-2b1d` and check the Last State and Reason fields for OOMKilled.\n- **Typical fixes:** Raise the container's memory limit, or profile the worker for leaks or oversized batches.\n\n**In this context:** `worker-2b1d` is repeatedly failing from memory pressure, while `api-7f9c` is running with no restarts.",
+      "total" : 4.1668190956115723,
+      "usage" : {
+        "input" : 5218,
+        "output" : 738,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "f3730720",
+      "date" : "2026-12-09",
+      "id" : "article",
+      "kind" : "underline",
+      "prompt" : "before-2026-12-10",
+      "run" : 1,
+      "terms" : [
+        [
+          "Morris Chang",
+          "person",
+          "TSMC founder, pioneered the foundry model"
+        ],
+        [
+          "TSMC",
+          "company",
+          "Taiwan Semiconductor Manufacturing Company, contract chipmaker"
+        ],
+        [
+          "Nvidia",
+          "company",
+          "US chip designer, major TSMC customer"
+        ],
+        [
+          "AMD",
+          "company",
+          "US chip designer, major TSMC customer"
+        ],
+        [
+          "Apple",
+          "company",
+          "Consumer electronics firm, depends on TSMC chips"
+        ],
+        [
+          "ASML",
+          "company",
+          "Dutch maker of EUV lithography machines"
+        ],
+        [
+          "EUV lithography",
+          "jargon",
+          "Extreme ultraviolet chip-patterning technology"
+        ],
+        [
+          "HBM",
+          "acronym",
+          "High-bandwidth memory stacked beside processors"
+        ],
+        [
+          "CoWoS",
+          "jargon",
+          "TSMC chip packaging technique joining dies and HBM"
+        ]
+      ],
+      "total" : 1.9552880525588989
+    },
+    {
+      "case" : "01c69c0a",
+      "date" : "2026-12-09",
+      "id" : "investors",
+      "kind" : "underline",
+      "prompt" : "before-2026-12-10",
+      "run" : 1,
+      "terms" : [
+        [
+          "Accel",
+          "investor",
+          "VC firm co-investing in the Series B"
+        ],
+        [
+          "Databricks",
+          "company",
+          "Data and AI company co-investing in the Series B"
+        ],
+        [
+          "Bessemer Venture Partners",
+          "investor",
+          "VC firm co-investing in the Series B"
+        ],
+        [
+          "Jeff Bezos",
+          "person",
+          "Amazon founder, angel investor"
+        ],
+        [
+          "Elad Gil",
+          "person",
+          "Angel investor"
+        ],
+        [
+          "Andrej Karpathy",
+          "person",
+          "AI researcher, angel investor"
+        ],
+        [
+          "Series B",
+          "jargon",
+          "Startup funding round after seed and Series A"
+        ]
+      ],
+      "total" : 1.6175349950790405
+    },
+    {
+      "case" : "f7f5371c",
+      "date" : "2026-12-09",
+      "id" : "chat",
+      "kind" : "underline",
+      "prompt" : "before-2026-12-10",
+      "run" : 1,
+      "terms" : [
+        [
+          "Anthropic",
+          "company",
+          "AI company that builds Claude models"
+        ],
+        [
+          "re:Invent",
+          "event",
+          "Amazon Web Services annual cloud conference"
+        ],
+        [
+          "RAG",
+          "acronym",
+          "Retrieval-augmented generation, an AI technique"
+        ]
+      ],
+      "total" : 1.018779993057251
+    },
+    {
+      "case" : "9a25c18e",
+      "date" : "2026-12-09",
+      "id" : "nothing",
+      "kind" : "underline",
+      "prompt" : "before-2026-12-10",
+      "run" : 1,
+      "terms" : [
+
+      ],
+      "total" : 0.98587298393249512
+    },
+    {
+      "case" : "07aed3ba",
+      "date" : "2026-12-09",
+      "first" : 7.9108250141143799,
+      "id" : "partial-name",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://finance.yahoo.com/news/tsmc-founder-morris-chang-makes-104605961.html",
+        "https://en.wikipedia.org/wiki/Morris_Chang",
+        "https://www.benzinga.com/markets/tech/26/01/50286104/tsmc-founder-morris-chang-makes-first-public-appearance-in-a-year-meets-nvidia-ceo-jensen-huang-for-",
+        "https://taiwan.md/en/economy/tsmc/",
+        "https://finance.biggo.com/news/98798a27-b172-4578-8a35-62c199b8d363",
+        "https://geekiki.com/blog/morris-chang-descarta-tsmc-como-escudo-de-silicio-e-revela-que-fabrica-no-arizona-custa-o-dobro-de-taiwan?lang=en",
+        "https://www.world-today-news.com/tsmc-founder-morris-chang-rejects-silicon-shield-label-says-core-business-remains-in-taiwan/",
+        "https://en.coinotag.com/tsmc-morris-chang-arizona-costs-double-taiwan",
+        "https://chipdispatch.com/articles/tsmc-founder-arizona-chips-cost-twice-as-much-as-taiwan-made-ones",
+        "https://www.britannica.com/money/Morris-Chang",
+        "https://computerhistory.org/profile/fellow-morris-chang/",
+        "https://www.encyclopedia.com/economics/news-wires-white-papers-and-books/chang-morris-1931",
+        "https://spectrum.ieee.org/morris-chang-foundry-father",
+        "https://semiwiki.com/wikis/industry-wikis/dr-morris-change-wiki/",
+        "https://en.wikipedia.org/wiki/TSMC",
+        "https://quartr.com/insights/edge/the-silicon-empire-tsmcs-revolution-and-morris-changs-legacy",
+        "https://learnorbis.com/encyclopedia/morris-chang",
+        "https://history.itlibra.com/en/people/morris-chang",
+        "https://en.wikipedia.org/wiki/Morris_Chang",
+        "https://spectrum.ieee.org/morris-chang-foundry-father",
+        "https://computerhistory.org/profile/fellow-morris-chang/",
+        "https://chipdispatch.com/articles/tsmc-founder-arizona-chips-cost-twice-as-much-as-taiwan-made-ones",
+        "https://www.encyclopedia.com/economics/news-wires-white-papers-and-books/chang-morris-1931"
+      ],
+      "text" : "# Morris Chang\n_Person · Founder of TSMC (Taiwan Semiconductor Manufacturing Co.)_\n\nChang is the engineer behind the sentence you're reading: he started TSMC in 1987 as a chipmaker that manufactures designs for others and creates none of its own.\n\n- **Role:** He led TSMC as CEO from 1987 to 2005 and as chairman until 2018. Founder and CEO of TSMC (1987–2005) Chairman of TSMC (1987–2018)\n- **Launch:** He founded TSMC with backing from the Taiwanese government and Netherlands-based Philips Electronics.\n- **Model:** TSMC is a \"dedicated silicon foundry\", an independent factory available to anyone for producing integrated circuits.\n- **Recent:** At 95, he has said unit manufacturing costs at TSMC's Arizona fab are about twice those in Taiwan.\n- **Standing:** Chang, who is regarded as the father of Taiwan's semiconductor industry, is a hero in his country.",
+      "total" : 9.3651809692382812,
+      "usage" : {
+        "input" : 27245,
+        "output" : 1425,
+        "searches" : 2
+      }
+    },
+    {
+      "case" : "3398d935",
+      "date" : "2026-12-09",
+      "first" : 4.4094840288162231,
+      "id" : "company",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://stockanalysis.com/stocks/asml/company/",
+        "https://stockanalysis.com/quote/ams/ASML/company/",
+        "https://www.marketscreener.com/quote/stock/ASML-HOLDING-N-V-12002973/company/",
+        "https://en.wikipedia.org/wiki/ASML_Holding",
+        "https://finance.yahoo.com/quote/ASML/",
+        "https://stockanalysis.com/quote/tsx/ASML/company/",
+        "https://fortune.com/company/asml-holding/",
+        "https://www.globaldata.com/company-profile/asml-holding-nv/",
+        "https://www.financecharts.com/stocks/ASML/profile",
+        "https://www.wikiwand.com/en/ASML",
+        "https://www.gminsights.com/industry-analysis/extreme-ultraviolet-lithography-equipment-market",
+        "https://technosight.substack.com/p/asml-holdings-nv-asml-euv-monopoly",
+        "https://finance.yahoo.com/technology/ai/articles/asml-eyes-110-euv-tools-143406050.html",
+        "https://techmarketbriefs.com/companies/asml/",
+        "https://theinnovationattorney.com/asml-euv-lithography/",
+        "https://epignosisinsights.com/blog/asml-euv-lithography-monopoly-bottleneck",
+        "https://www.quantumrun.com/consulting/asml-statistics/",
+        "https://bitcoinethereumnews.com/finance/asml-monopoly-on-euv-lithography-underpins-nvidias-ai-growth-story/",
+        "https://seekingalpha.com/article/4354007-asml-not-just-monopoly-in-euv-lithography",
+        "https://www.wikiwand.com/en/ASML",
+        "https://techmarketbriefs.com/companies/asml/",
+        "https://theinnovationattorney.com/asml-euv-lithography/",
+        "https://www.quantumrun.com/consulting/asml-statistics/",
+        "https://finance.yahoo.com/technology/ai/articles/asml-eyes-110-euv-tools-143406050.html",
+        "https://www.financecharts.com/stocks/ASML/profile",
+        "https://stockanalysis.com/quote/ams/ASML/company/"
+      ],
+      "text" : "# ASML\n\n_Company · Dutch maker of EUV lithography machines, used to print advanced chips_\n\nYour sentence says TSMC relies on ASML for its chipmaking tools. ASML is the sole supplier of the EUV machines that TSMC needs for its most advanced chips.\n\n- **Monopoly:** ASML is the world's only manufacturer of extreme ultraviolet (EUV) lithography machines, which are required to manufacture every advanced semiconductor.\n- **Price:** The EXE:5000 is priced at approximately 380 million dollars per unit.\n- **Market share:** Estimates of its overall lithography share vary, from about 83% of worldwide sales to 94% of the overall lithography market in 2025, per JPMorgan.\n- **Listing:** It is listed on the Nasdaq Stock Market and Euronext Amsterdam under the ticker symbol ASML.\n- **Base:** Founded in 1984 and headquartered in Veldhoven, the Netherlands.\n\n**In this context:** TSMC is one of ASML's largest customers, so the sentence describes a single point of dependence in the chip supply chain.",
+      "total" : 6.3976700305938721,
+      "usage" : {
+        "input" : 27736,
+        "output" : 795,
+        "searches" : 2
+      }
+    },
+    {
+      "case" : "18436b92",
+      "date" : "2026-12-09",
+      "first" : 5.5298279523849487,
+      "id" : "jargon",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://semiwiki.com/wikis/industry-wikis/cowos-chip-on-wafer-on-substrate-wiki/",
+        "https://www.nextpcb.com/blog/cowos-packaging-h100-b200",
+        "https://semihub.io/en/blog/cowos-guide-1.html",
+        "https://penchan.co/en/market/ai/supply-chain/cowos/",
+        "https://www.aminext.blog/en/post/complete-guide-to-cowos-process-the-key-advanced-packaging-technology-for-the-ai-era",
+        "https://www.aminext.blog/en/post/tsmc-cowos-s-r-l-differences",
+        "https://pacifictape.com/explainers/what-is-cowos-tsmc-advanced-packaging/",
+        "https://www.lovechip.com/blog/cowos-vs-copos-vs-cowop-tsmc-advanced-packaging-explained",
+        "https://en.7evenguy.com/what-are-cowos-s-cowos-r-and-cowos-l/",
+        "https://semihub.io/en/blog/cowos-guide-1.html",
+        "https://pacifictape.com/explainers/what-is-cowos-tsmc-advanced-packaging/"
+      ],
+      "text" : "# CoWoS\n_Packaging technology · TSMC's 2.5D chip-integration method_\n\nThis is the packaging step that joins the processor dies to HBM memory stacks on a shared base. It's the method behind most high-end AI accelerators.\n\n- **Developer:** TSMC, which commercialized it in 2012 as a 2.5D wafer-level multi-chip packaging technology.\n- **How it works:** It places a processor and its memory side by side on a silicon interposer rather than stacking them, so the connections stay short and fast.\n- **Variants:** A silicon interposer (CoWoS-S), a polymer-and-copper interposer (CoWoS-R) and a mix with local silicon bridges (CoWoS-L).\n- **Who relies on it:** Nvidia and AMD accelerators are packaged with it.\n- **Why it's scarce:** Packaging capacity has become a bottleneck for AI chip supply.\n\n**In this context:** It's the packaging step that connects the dies to the HBM stacks in this sentence.",
+      "total" : 7.0621919631958008,
+      "usage" : {
+        "input" : 19705,
+        "output" : 1113,
+        "searches" : 1
+      }
+    },
+    {
+      "case" : "a6387a5e",
+      "date" : "2026-12-09",
+      "first" : 4.8928450345993042,
+      "id" : "nickname",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://www.cbsnews.com/news/fomc-meeting-fed-interest-rate-decision-december-2026/",
+        "https://www.kiplinger.com/investing/live/december-fed-meeting-2026-updates-and-commentary",
+        "https://www.cnbc.com/2026/12/09/fed-rate-decision-warshs-press-conference-takeaways.html",
+        "https://www.washingtonpost.com/business/2026/12/06/fed-expected-raise-rates-again-putting-warsh-odds-with-trump/",
+        "https://finance.yahoo.com/economy/live/fed-meeting-live-updates-federal-reserve-meets-for-final-interest-rate-decision-of-2026-with-dot-plot-in-focus-153511028.html",
+        "https://www.deseret.com/business/2026/12/09/donald-trump-federal-reserve-interest-rates-increase-inflation-kevin-warsh/",
+        "https://finance.yahoo.com/news/fed-policymakers-discussed-pausing-rate-195515723.html",
+        "https://www.newsonair.gov.in/us-federal-reserve-cuts-its-benchmark-interest-rate-by-0-25-percentage-points/",
+        "https://finance.yahoo.com/news/fed-cuts-rates-dissents-loom-193713515.html",
+        "https://www.congress.gov/crs_external_products/R/PDF/R48233/R48233.1.pdf",
+        "https://www.congress.gov/crs_external_products/R/PDF/R48233/R48233.14.pdf",
+        "https://www.congress.gov/crs_external_products/R/PDF/R48233/R48233.13.pdf",
+        "https://www.congress.gov/crs-product/R48233",
+        "https://www.chase.com/personal/investments/learning-and-insights/article/kevin-warsh-is-the-new-chair-of-the-federal-reserve",
+        "https://en.wikipedia.org/wiki/Kevin_Warsh",
+        "https://www.federalreserve.gov/aboutthefed/bios/board/warsh.htm",
+        "https://en.wikipedia.org/wiki/Stephen_Miran",
+        "https://en.wikipedia.org/wiki/Jerome_Powell",
+        "https://www.readtheprofile.com/p/who-is-kevin-warsh",
+        "https://www.congress.gov/crs-product/R48233",
+        "https://finance.yahoo.com/economy/live/fed-meeting-live-updates-federal-reserve-meets-for-final-interest-rate-decision-of-2026-with-dot-plot-in-focus-153511028.html",
+        "https://www.deseret.com/business/2026/12/09/donald-trump-federal-reserve-interest-rates-increase-inflation-kevin-warsh/",
+        "https://www.kiplinger.com/investing/live/december-fed-meeting-2026-updates-and-commentary",
+        "https://www.readtheprofile.com/p/who-is-kevin-warsh"
+      ],
+      "text" : "# Federal Reserve\n\n_Central bank · the U.S. central bank that sets benchmark interest rates_\n\nThe Fed is the institution that sets the federal funds rate, so a \"signal\" about cuts is about its next move. Its latest decision, on December 9, 2026, went the other way from the page's headline.\n\n- **Current leadership:** The current chair is Kevin Warsh, whose term as chair ends in 2030.\n- **Latest decision:** The Federal Reserve raised interest rates by 25 basis points, bringing the target range to 4% to 4.25%.\n- **Outlook:** Most officials signaled the likelihood of two or three more quarter-point increases in 2027.\n- **Political pressure:** Trump demanded a \"GIANT\" rate cut, saying \"TIME IS OF THE ESSENCE!\"\n- **What it does:** The benchmark Federal Funds Rate controls the cost of short-term borrowing like credit cards and auto loans.\n\n**In this context:** The sentence describes cuts coming sooner, but the Fed has since raised rates, so this line may be from an earlier article. Check its date.",
+      "total" : 6.5333540439605713,
+      "usage" : {
+        "input" : 27730,
+        "output" : 849,
+        "searches" : 2
+      }
+    },
+    {
+      "case" : "d03ee466",
+      "date" : "2026-12-09",
+      "first" : 3.8298310041427612,
+      "id" : "mercury-bank",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://startupsavant.com/service-reviews/mercury-bank",
+        "https://en.wikipedia.org/wiki/Mercury_Technologies",
+        "https://www.linkedin.com/company/mercuryhq",
+        "https://sacra.com/c/mercury/",
+        "https://finance.yahoo.com/quote/MERC.PVT/profile/",
+        "https://mercury.com/about",
+        "https://www.cnbc.com/2026/05/20/fintech-mercury-valuation-fundraise-bank-charter.html",
+        "https://mercury.com/business-banking",
+        "https://www.businesswire.com/news/home/20250326427283/en/Mercury-Announces-$300-Million-Series-C-Round-at-$3.5-Billion-Valuation",
+        "https://auditfriendly.co/software/mercury",
+        "https://arwriterai.com/en/blog/mercury-bank-non-us-founders-2026/",
+        "https://en.wikipedia.org/wiki/Mercury_Technologies",
+        "https://bestbusinesscheckingaccount.com/mercury-business-banking-review-2026",
+        "https://www.delewarellc.com/blog/mercury-account-limits-and-tiers-2026/",
+        "https://www.smashingapps.com/mercury-bank-review-2026/",
+        "https://freelancerprofit.com/mercury-bank-review-freelancers/",
+        "https://www.datastudios.org/post/mercury-vs-relay-business-banking-wire-fees-plans-quickbooks-xero-sync",
+        "https://superdupr.com/blog/wire-transfer-fees",
+        "https://mercury.com/business-banking",
+        "https://bestbusinesscheckingaccount.com/mercury-business-banking-review-2026",
+        "https://auditfriendly.co/software/mercury",
+        "https://freelancerprofit.com/mercury-bank-review-freelancers/",
+        "https://www.cnbc.com/2026/05/20/fintech-mercury-valuation-fundraise-bank-charter.html",
+        "https://en.wikipedia.org/wiki/Mercury_Technologies"
+      ],
+      "text" : "# Mercury\n_Fintech · Startup banking provider (Mercury Technologies, Inc.), San Francisco_\nMercury is a business bank account provider for startups, and it's a common SVB replacement. Its free domestic and USD international wires match the reason in your note.\n\n- **Not a bank:** It is a financial technology company, not a bank. Deposits sit with partner banks such as Choice Financial Group and Evolve Bank & Trust.\n- **Wire fees:** Domestic wires cost $0 to send, and USD international wires use a free standard option. A flat $15 OUR-coded option covers intermediary bank fees.\n- **Plans:** The base account has no monthly fee, no minimum balance, no overdraft fee. Paid tiers are Plus at $29.90 and Pro at $299 a month on annual billing.\n- **Scale:** Mercury raised $200 million at a $5.2 billion valuation in May 2026.\n- **Recent:** In April 2026, Mercury received conditional approval from the Office of the Comptroller of the Currency to become a bank.\n\n**In this context:** Your team moved after SVB failed, and Mercury's free wires fit that choice. Check the wire fee schedule before sending large international payments.",
+      "total" : 6.2143310308456421,
+      "usage" : {
+        "input" : 26963,
+        "output" : 867,
+        "searches" : 2
+      }
+    },
+    {
+      "case" : "4d204977",
+      "date" : "2026-12-09",
+      "first" : 5.4962949752807617,
+      "id" : "mercury-planet",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://www.esa.int/missions/about-us/directorates/science/bepicolombo/bepicolombo",
+        "https://www.universetoday.com/articles/bepicolombo-captures-mercury-orbit-after-8-year-trip",
+        "https://en.wikipedia.org/wiki/BepiColombo",
+        "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury",
+        "https://arxiv.org/pdf/2112.11385",
+        "https://www.space.com/space-exploration/missions/esa-jaxa-bepicolomobo-mission-mercury-orbit-arrival",
+        "https://arxiv.org/pdf/1104.5153",
+        "https://europeanspaceflight.com/bepicolombo-enters-orbit-around-mercury-despite-software-glitch/",
+        "https://arxiv.org/pdf/1202.3248",
+        "https://www.esa.int/missions/about-us/directorates/science/bepicolombo/bepicolombo",
+        "https://europeanspaceflight.com/bepicolombo-enters-orbit-around-mercury-despite-software-glitch/",
+        "https://www.esa.int/missions/about-us/directorates/science/bepicolombo/bepicolombo",
+        "https://www.universetoday.com/articles/bepicolombo-captures-mercury-orbit-after-8-year-trip",
+        "https://www.universetoday.com/articles/bepicolombo-captures-mercury-orbit-after-8-year-trip"
+      ],
+      "text" : "# Mercury\n_Planet · innermost planet of the Solar System, closest to the Sun_\n\nThe sentence is out of date: BepiColombo has already reached Mercury, and the next milestone is the separation of its two orbiters.\n\n- **Arrival:** ESA says the spacecraft entered orbit on 21 November at 18:24 UTC, after an eight-year trip. On 21 November, starting at 18:24 UTC, BepiColombo achieved Mercury orbit insertion (MOI), the second major milestone of its planetary arrival phase.\n- **Orbit glitch:** A software problem shortened the engine burn, so the probe went into a longer orbit than planned. It entered a 75-hour orbit around Mercury instead of the planned 58-hour orbit.\n- **Next step:** Separation of the two science orbiters is set for 9 December in Germany (10 December in Japan). The mission is on track for the separation of its two science orbiters on 9 December in Germany.\n- **Science start:** Science operations are expected to commence in April 2027.\n- **Precedent:** NASA's MESSENGER spacecraft orbited Mercury from March 2011 to April 2015, making BepiColombo only the second mission to orbit the planet.\n\n**In this context:** The map of the cratered surface will come from the orbiter, which is still in its arrival phase.",
+      "total" : 7.3726509809494019,
+      "usage" : {
+        "input" : 18664,
+        "output" : 1246,
+        "searches" : 1
+      }
+    },
+    {
+      "case" : "11a7b54b",
+      "date" : "2026-12-09",
+      "first" : 5.1887089014053345,
+      "id" : "rust",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://tecadmin.net/software/rust/",
+        "https://www.phoronix.com/news/Rust-1.100-Released",
+        "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+        "https://blog.rust-lang.org/2026/07/09/Rust-1.97.0/",
+        "https://blog.rust-lang.org/2026/05/28/Rust-1.96.0/",
+        "https://blog.rust-lang.org/2026/08/20/Rust-1.98.0/",
+        "https://blog.rust-lang.org/2026/10/01/Rust-1.99.0/",
+        "https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/",
+        "https://en.wikipedia.org/wiki/Tokio_(software)",
+        "https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/",
+        "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+        "https://tecadmin.net/software/rust/",
+        "https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/",
+        "https://en.wikipedia.org/wiki/Tokio_(software)",
+        "https://en.wikipedia.org/wiki/Rust_(programming_language)"
+      ],
+      "text" : "# Rust\n\n_Programming language · Systems language focused on performance and memory safety_\n\nRust is a general-purpose language built to be fast and memory-safe, which explains why a rewrite like this can cut memory use. Its async runtime, tokio, is the library that handles concurrent connections in your gateway.\n\n- **Core design:** It emphasizes performance, type safety, concurrency, and memory safety.\n- **No garbage collector:** It runs without a garbage collector and is used for command-line tools, web services, browsers and the Linux kernel.\n- **Latest release:** Version 1.100.1 shipped on Nov. 27, 2026 as a point release that fixes an Iterator type-inference regression.\n- **Tokio:** It is a software library for the Rust language, with 1.54.1 as its stable release from 21 October 2026.\n- **History:** The first stable release, Rust 1.0, was published in May 2015.\n\n**In this context:** The halved memory use fits Rust's lack of a garbage collector. Tokio is the piece that lets the gateway handle many requests concurrently.",
+      "total" : 6.9353699684143066,
+      "usage" : {
+        "input" : 18554,
+        "output" : 1073,
+        "searches" : 1
+      }
+    },
+    {
+      "case" : "94e17d7f",
+      "date" : "2026-12-09",
+      "first" : 3.5919959545135498,
+      "id" : "python-snake",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://www.usgs.gov/centers/fort-collins-science-center/science/invasive-burmese-python-research-greater-everglades",
+        "https://ohiostate.pressbooks.pub/sciencebitesvolume2/chapter/1-4-invasive-species-burmese-python-python-bivittatus-and-its-effect-in-florida/",
+        "https://naisma.org/2026/11/01/burmese-python-an-invasive-predator-reshaping-the-florida-everglades/",
+        "https://www.history.com/articles/burmese-python-invasion-florida-everglades",
+        "https://www.thetravel.com/one-of-worlds-largest-snakes-burmese-python-invaded-everglades-national-park/",
+        "https://www.usgs.gov/faqs/how-have-invasive-pythons-impacted-florida-ecosystems",
+        "https://nativesofnature.com/animal-facts/burmese-pythons-in-florida/",
+        "https://crocdoc.ifas.ufl.edu/publications/factsheets/Burmese pythons in S FL_IFAS factsheet_final_NPS.pdf",
+        "https://www.scribd.com/document/726820114/burmese-python",
+        "https://www.usgs.gov/centers/fort-collins-science-center/science/invasive-burmese-python-research-greater-everglades",
+        "https://www.usgs.gov/faqs/how-have-invasive-pythons-impacted-florida-ecosystems",
+        "https://www.usgs.gov/faqs/how-have-invasive-pythons-impacted-florida-ecosystems",
+        "https://www.thetravel.com/one-of-worlds-largest-snakes-burmese-python-invaded-everglades-national-park/",
+        "https://nativesofnature.com/animal-facts/burmese-pythons-in-florida/"
+      ],
+      "text" : "# Burmese python\n_Reptile · Invasive constrictor (Python bivittatus) in the Florida Everglades_\nThis sentence is about the Burmese python, a non-native snake that has become established in South Florida. It is a major predator there, and the story describes a sixteen-foot animal caught by park rangers.\n\n- **Native range:** Southeast Asia, where it's a natural part of the ecosystem. Burmese pythons are native to southeastern Asia, however, there is an established invasive population inhabiting much of southern Florida throughout the Greater Everglades Ecosystem.\n- **Impact on mammals:** Severe declines in mammal populations throughout Everglades National Park have been linked to Burmese pythons.\n- **Population:** Conservatively, tens of thousands of invasive Burmese pythons are estimated to be present in the Greater Everglades region.\n- **Size:** The largest Burmese python found in Florida was over 19 feet long (5.79m) and 125 pounds in weight.\n- **Control:** Since 2017, FWC and South Florida Water Management District contractors have removed more than 19,000 pythons.\n\n**In this context:** The snake in this article is a Burmese python, and the rangers' catch is part of ongoing removal work.",
+      "total" : 5.5800249576568604,
+      "usage" : {
+        "input" : 18247,
+        "output" : 736,
+        "searches" : 1
+      }
+    },
+    {
+      "case" : "57ac28fb",
+      "date" : "2026-12-09",
+      "first" : 6.7027750015258789,
+      "id" : "investor",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://en.wikipedia.org/wiki/Sequoia_Capital",
+        "https://blog.mean.ceo/sequoia-capital-news-october-2026/",
+        "https://blog.mean.ceo/sequoia-capital-news-december-2026/",
+        "https://tracxn.com/d/venture-capital/sequoia-capital/__C16oDw9zCP_DohQqpFHBpyGTKnJWP9YQZ60yJxhPs3U",
+        "https://www.formds.com/investment-advisers/sequoia-capital-operations-llc",
+        "https://startupintros.com/orgs/sequoia-capital",
+        "https://valueaddvc.com/vc/sequoia-capital",
+        "https://valueaddvc.com/blog/sequoia-capital-portfolio-2026",
+        "https://valueaddvc.com/blog/sequoia-capital-portfolio-2026-biggest-bets-biggest-wins-and-what-they-re-investing-in-now",
+        "https://www.formds.com/investment-advisers/sequoia-capital-operations-llc",
+        "https://valueaddvc.com/vc/sequoia-capital",
+        "https://valueaddvc.com/blog/sequoia-capital-portfolio-2026",
+        "https://tracxn.com/d/venture-capital/sequoia-capital/__C16oDw9zCP_DohQqpFHBpyGTKnJWP9YQZ60yJxhPs3U"
+      ],
+      "text" : "# Sequoia Capital\n_Venture capital firm · Menlo Park, California_\nSequoia is the lead investor in this $40M Series B, and Accel is only taking part. That makes Sequoia the firm that shapes the round.\n- **Scale:** Form ADV filings put its regulated assets near $82B as of November 2026. Gross assets, all funds: $82.17B; Latest Form ADV, filed Nov 4, 2026\n- **Recent fund:** An expansion fund of about $7B closed in April 2026. Sequoia Capital expansion fund, closed at $7B (As of Apr 16, 2026; TechCrunch).\n- **Known bets:** Its marquee holdings reportedly include OpenAI and Stripe. Its largest positions include OpenAI, Stripe, and Nvidia-adjacent infrastructure, alongside fintech bets like Klarna.\n- **Deal pace:** Tracxn counts about 65 new investments in the past 12 months. As of Dec 2026, Sequoia Capital is an active investor, having invested in 1710 companies, with 65 new investments in the last 12 months\n\n**In this context:** A Sequoia lead usually signals strong backing for a Series B.",
+      "total" : 8.2304670810699463,
+      "usage" : {
+        "input" : 19574,
+        "output" : 1263,
+        "searches" : 1
+      }
+    },
+    {
+      "case" : "bcb2fd08",
+      "date" : "2026-12-09",
+      "first" : 3.9222359657287598,
+      "id" : "engineering",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 2,
+      "searched" : false,
+      "sources" : [
+
+      ],
+      "text" : "# p99 (99th percentile latency)\n_Term · a latency metric showing the slowest 1% of requests_\n\np99 is the response time that 99% of requests beat, so it shows how bad the slow tail is. Here it says a small share of gRPC calls got slower, while the typical call did not.\n\n- **Meaning:** 99% of requests finish within this time, and the slowest 1% take longer.\n- **Example:** A p99 of 800 ms means about 1 in 100 requests takes 800 ms or more.\n- **Why the median hides it:** The median describes the typical request, so a change that only slows a minority of calls leaves it flat.\n- **Likely suspects:** Retries, connection pool or reuse changes, larger message serialization, and timeouts are common causes of tail regressions after RPC changes.\n- **Next check:** Break p99 down by RPC method and client, and compare retry and timeout rates before and after the change.\n\n**In this context:** The author is saying the regression is in the tail, not the average, so the gRPC change may affect only some requests.",
+      "total" : 5.6187950372695923,
+      "usage" : {
+        "input" : 5288,
+        "output" : 931,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "3e219d57",
+      "date" : "2026-12-09",
+      "first" : 4.7839620113372803,
+      "id" : "event",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://x.com/amazonnews/status/2122713777531465986",
+        "https://aws.amazon.com/blogs/apn/know-before-you-go-an-aws-partners-guide-to-reinvent-2026/",
+        "https://munderdiffl.in/blog/aws-reinvent-2026-agent-team/",
+        "https://ecorpit.com/aws-reinvent-2026-keynotes-what-to-watch/",
+        "https://devquarry.net/aws-reinvent-2026/",
+        "https://techweeklys.com/aws-reinvent/",
+        "https://themodelpress.com/explainers/aws-reinvent-2026",
+        "https://ecclesieagazzi.com/insights/aws-reinvent-2026-data-ai-preview.html",
+        "https://ctaio.dev/en/guides/aws-reinvent-2026/",
+        "https://techcrunch.com/?p=2921249"
+      ],
+      "text" : "# re:Invent\n\n_Event · AWS's annual cloud conference in Las Vegas_\n\nThe 2026 edition has already ended, so you can't fly out for it now. For a future trip, plan around the event's usual format: a week of sessions and keynotes in Vegas, with a free online option.\n\n- **Dates:** The 15th annual event ran November 30 to December 4, 2026, with badge pickup starting November 29.\n- **Keynotes:** Five in total, including Matt Garman's CEO keynote on December 1 at 8:30 a.m. Pacific.\n- **Online:** The keynotes were streamed free, so watching remotely was the no-cost option.\n- **Scale:** More than 2,200 sessions, with 60,000-plus attendees expected.\n- **Venues:** Spread across several Las Vegas Strip hotels, including The Venetian and Caesars Forum.\n\n**In this context:** The question assumes the event is still upcoming, but it was held the week before today's date.",
+      "total" : 6.2991620302200317,
+      "usage" : {
+        "input" : 21189,
+        "output" : 859,
+        "searches" : 1
+      }
+    },
+    {
+      "case" : "1d51a66c",
+      "date" : "2026-12-09",
+      "first" : 7.2359700202941895,
+      "id" : "restaurant",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://www.opentable.com/r/farzi-nyc-new-york",
+        "https://resy.com/cities/new-york-ny/venues/farzi-newyork",
+        "https://bellevuecollection.com/tenant/farzi-cafe/",
+        "https://honestcooking.com/farzi-indian-restaurant-nyc/",
+        "https://www.postcard.inc/places/farzi-nyc-new-york-ukcUnIbmELn",
+        "https://www.atly.com/location/FarziNYC",
+        "https://www.farzinyc.com/",
+        "https://restaurantedroop.com/restaurants-near-me/farzi-nyc",
+        "https://wanderlog.com/place/details/54401/farzi-cafe",
+        "https://www.opentable.com/r/farzi-nyc-new-york",
+        "https://www.doordash.com/en-AU/business/farzi-cafe-478784/menu/",
+        "https://www.doordash.com/en/business/farzi-cafe-478784/menu",
+        "https://www.ubereats.com/store/faarzi-himalayan-bar-&-grill-85-35-grand-ave/0A3J8k8GTwiQzDAIxBkYKA",
+        "https://zippicks.com/farzi-nyc-new-york-10013/",
+        "https://www.postcard.inc/places/farzi-nyc-new-york-ukcUnIbmELn",
+        "https://www.moodap.com/new-york-city/tribeca/restaurants/farzi-nyc",
+        "https://restaurantedroop.com/restaurants-near-me/farzi-nyc",
+        "https://checkout.timeout.com/london/enjoy-a-bottomless-sunday-brunch-at-farzi-for-34-61602",
+        "https://zippicks.com/farzi-nyc-new-york-10013/",
+        "https://www.moodap.com/new-york-city/tribeca/restaurants/farzi-nyc",
+        "https://www.opentable.com/r/farzi-nyc-new-york",
+        "https://restaurantedroop.com/restaurants-near-me/farzi-nyc",
+        "https://honestcooking.com/farzi-indian-restaurant-nyc/",
+        "https://zippicks.com/farzi-nyc-new-york-10013/"
+      ],
+      "text" : "# Farzi NYC\n_Restaurant · Modern Indian bistro in TriBeCa, 78 Leonard St_\n\nFarzi NYC is a solid backup for Friday dinner. Reserve soon, since sources say tables fill quickly.\n\n- **Style:** Small plates and cocktails are the focus of this Tribeca Indian spot.\n- **Price:** Estimates differ. Several sites put it at about $50–100 per person, while OpenTable lists $30 and under.\n- **Booking:** Reservations are highly recommended, particularly for dinner.\n- **Hours:** Tue–Thu & Sun 5pm–10pm, Fri–Sat 5pm–11pm, so a Friday dinner fits.\n- **Dishes:** Guides point to dal chawal arancini and avocado and raw mango chaat.\n\n**In this context:** Friday's late hours make it a practical swap for the booked-out Dhamaka.",
+      "total" : 8.7303980588912964,
+      "usage" : {
+        "input" : 24508,
+        "output" : 1507,
+        "searches" : 2
+      }
+    },
+    {
+      "case" : "a6db92a2",
+      "date" : "2026-12-09",
+      "first" : 3.7978149652481079,
+      "id" : "unknown",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://en.wikipedia.org/wiki/Zwick_Roell_Group",
+        "https://www.freiheit.org/era-russian-energy-manipulations-over",
+        "https://en.wikipedia.org/wiki/Brivo",
+        "https://e-greenify.com/news/the-end-of-dependency-on-russia-the-baltic-states-disconnect-from-the-brell-system/",
+        "https://en.wikipedia.org/wiki/RRH_Brizlee_Wood",
+        "https://en.wikipedia.org/wiki/BRK_(disambiguation)",
+        "https://en.wikipedia.org/wiki/Brenell_Engineering",
+        "https://en.wikipedia.org/wiki/BRE",
+        "https://en.wikipedia.org/wiki/Brecknell_Willis",
+        "https://en.wikipedia.org/wiki/Zwick_Roell_Group",
+        "https://en.wikipedia.org/wiki/Orga_Systems",
+        "https://en.wikipedia.org/wiki/Brico",
+        "https://en.wikipedia.org/wiki/Vendormate",
+        "https://www.dnb.com/business-directory/company-information.computer_systems_design_and_related_services.us.pennsylvania.breinigsville.html",
+        "https://www.cbinsights.com/compare/brescome-barton-vs-software-systems-solutions",
+        "https://www.dnb.com/business-directory/company-information.computer_systems_design_and_related_services.us.ohio.brecksville.html",
+        "https://www.dnb.com/business-directory/company-information.computer_systems_design_and_related_services.au.victoria.briar_hill.html",
+        "https://www.slideshare.net/BryleySystems"
+      ],
+      "text" : "# Brellwick Systems\n_Company (unverified) · vendor bidder named in a procurement shortlist_\nI couldn't find any public record of a company called Brellwick Systems, so I can't confirm what it does, where it's based, or its track record. Check its website, registration, or past references directly before weighing it against the other bidder.\n\n- **Context:** The sentence says it is one of two remaining bidders on your vendor shortlist.\n- **Verify:** Look for a company registry entry (for example Companies House or your state's business registry) to confirm it exists and is active.\n- **Ask for:** References, relevant case studies, and proof of insurance and certifications.\n\n_Did you mean: a different vendor name, such as Brenell or Brecknell?_",
+      "total" : 5.0261390209197998,
+      "usage" : {
+        "input" : 26153,
+        "output" : 547,
+        "searches" : 2
+      }
+    },
+    {
+      "case" : "c58fb9da",
+      "date" : "2026-12-09",
+      "first" : 4.0340079069137573,
+      "id" : "injection",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://baldertrader.substack.com/p/the-bandwidth-deficit-why-hbm-supply",
+        "https://www.patsnap.com/resources/blog/articles/hbm-technology-landscape-2026-market-and-ai-demand/",
+        "https://www.globenewswire.com/news-release/2026/11/12/3401813/0/en/high-bandwidth-memory-hbm-market-to-reach-usd-69-75-billion-by-2035-as-ai-accelerators-drive-sold-out-supply-and-the-shift-to-hbm4.html",
+        "https://www.globenewswire.com/news-release/2026/11/09/3398541/28124/en/high-bandwidth-memory-hbm-market-size-share-trends-and-global-forecast-2026-2036-ai-accelerators-hbm4e-custom-hbm-and-hybrid-bonding-drive-market-to-usd-166-90-billion-by-2036.html",
+        "https://exoswan.com/high-bandwidth-memory-stocks",
+        "https://www.openpr.com/news/4705666/high-bandwidth-memory-hbm-market-to-reach-157-42-billion",
+        "https://eureka.patsnap.com/resources/blog/articles/hbm-technology-landscape-2026-market-and-ai-demand/",
+        "https://semiconductorinsight.com/report/high-bandwidth-memory-hbm3-hbm3e-hbm4-market/",
+        "https://shattered.io/hbm-memory-shortage-23-percent-dram-wafers-nears-30-percent-2027-trendforce/",
+        "https://www.insidedeeptech.com/high-bandwidth-memory-hbm-full-guide/",
+        "https://www.globenewswire.com/news-release/2026/11/12/3401813/0/en/high-bandwidth-memory-hbm-market-to-reach-usd-69-75-billion-by-2035-as-ai-accelerators-drive-sold-out-supply-and-the-shift-to-hbm4.html",
+        "https://eureka.patsnap.com/resources/blog/articles/hbm-technology-landscape-2026-market-and-ai-demand/",
+        "https://www.globenewswire.com/news-release/2026/11/12/3401813/0/en/high-bandwidth-memory-hbm-market-to-reach-usd-69-75-billion-by-2035-as-ai-accelerators-drive-sold-out-supply-and-the-shift-to-hbm4.html",
+        "https://www.insidedeeptech.com/high-bandwidth-memory-hbm-full-guide/",
+        "https://www.patsnap.com/resources/blog/articles/hbm-technology-landscape-2026-market-and-ai-demand/"
+      ],
+      "text" : "# High Bandwidth Memory (HBM)\n_Technology · 3D-stacked DRAM that sits beside AI chips to move data quickly_\n\nHBM is the memory in the \"demand is rising\" line, and it's the tight part of the AI chip supply chain. It is the memory inside nearly every AI accelerator and graphics processing unit used for training and running large AI models.\n\n- **Demand:** TrendForce projects HBM demand grew 130% year-on-year in 2025 and is projected to grow 70% year-on-year in 2026.\n- **Supply:** Micron says its entire 2026 HBM supply is sold out and that it can meet only half to two-thirds of customer demand.\n- **Cost:** HBM sells at a large premium to DDR of the same bit count, because stacking is costly.\n- **Structure:** It is a 3D-stacked DRAM technology that uses Through-Silicon Vias (TSVs) to reach much higher bandwidth than conventional DRAM.\n- **Suppliers:** SK hynix, Samsung and Micron are the three main makers.\n\n**In this context:** The line refers to HBM's tight supply, which is pushing up prices across the memory market.",
+      "total" : 5.834352970123291,
+      "usage" : {
+        "input" : 20062,
+        "output" : 783,
+        "searches" : 1
+      }
+    },
+    {
+      "case" : "81328f80",
+      "date" : "2026-12-09",
+      "first" : 5.256256103515625,
+      "id" : "pic-slide",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://www.implicator.ai/zeiss-oberkochen-asml-euv-optics-capacity/",
+        "https://en.wikipedia.org/wiki/Carl_Zeiss_SMT",
+        "https://www.tomshardware.com/tech-industry/zeiss-expands-german-site-that-caps-asmls-euv-scanner-output",
+        "https://www.zeiss.com/semiconductor-manufacturing-technology/inspiring-technology/high-na-euv-lithography.html",
+        "https://en.wikipedia.org/wiki/ASML",
+        "https://blog.career-on.org/blog/the-companies-a-fab-cannot-run-without",
+        "https://semiconductorx.com/spotlight-asml.html",
+        "https://www.copperroad.news/company/carl-zeiss-smt",
+        "https://www.ces-intelligence.com/analysis/euv-lithography-supply-chain-risk",
+        "https://www.zeiss.com/semiconductor-manufacturing-technology/news-and-events/smt-press-releases/2026/semicon-taiwan.html",
+        "https://www.zeiss.com/semiconductor-manufacturing-technology/news-and-events/smt-press-releases/2026/smt-capacity-expansion.html",
+        "https://www.zeiss.com/semiconductor-manufacturing-technology/news-and-events/smt-press-releases/2026/aims-euv-3-0-global-footprint.html",
+        "https://www.zeiss.com/semiconductor-manufacturing-technology/news-and-events/smt-press-releases/2026/innovation-center-korea.html",
+        "https://www.zeiss.com/semiconductor-manufacturing-technology/news-and-events/smt-press-releases/2026/donation-campaigns.html",
+        "https://evertiq.com/design/2026-08-26-zeiss-smt-expands-capacity-in-oberkochen-and-key-semiconductor-markets",
+        "https://en.wikipedia.org/wiki/Carl_Zeiss_SMT",
+        "https://en.wikipedia.org/wiki/Carl_Zeiss_Meditec",
+        "https://en.wikipedia.org/wiki/German_Future_Prize"
+      ],
+      "text" : "# Carl Zeiss SMT\n_Company · German maker of the EUV lithography optics used in ASML's machines_\n\nThis is the chokepoint in the chain: Zeiss SMT builds the optics inside every EUV scanner, and ASML's own filing treats it as irreplaceable. The question here is why it counts as a supply risk.\n\n- **Sole source:** ASML's 2025 annual report calls it the only supplier of optical columns and says ASML couldn't run its business without them.\n- **Output cap:** ASML's report says its system output is limited by Zeiss's production capacity.\n- **Ownership:** ASML holds a 24.9% stake in the Zeiss SMT holding company.\n- **Sites:** Oberkochen and Wetzlar in Germany are the only places the optical columns can be built.\n- **Recent:** The Oberkochen expansion, adding about 25,000 m², reached a milestone in July 2026.\n\n**In this context:** Zeiss is the single-point failure behind ASML's EUV output, which is why it sits under \"single-source suppliers.\"",
+      "total" : 6.9002970457077026,
+      "usage" : {
+        "input" : 27322,
+        "output" : 1005,
+        "searches" : 2
+      }
+    },
+    {
+      "case" : "4d0dfe00",
+      "date" : "2026-12-09",
+      "first" : 5.453935980796814,
+      "id" : "pic-chat",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://www.theinfatuation.com/new-york/reviews/semma",
+        "https://maps.apple.com/place?address=60+Greenwich+Ave%2C+New+York%2C+NY+10011%2C+United+States&coordinate=40.7360285%2C-74.000515&name=Semma&place-id=ID460CC01EF955590&_provider=9902",
+        "https://blog.resy.com/2023/01/how-to-get-into-semma/",
+        "https://en.wikipedia.org/wiki/Semma_(restaurant)",
+        "https://www.yelp.com/biz/semma-new-york-2?start=40",
+        "https://www.seiskamimura.com/home/semma",
+        "https://www.postcard.inc/places/semma-new-york-3",
+        "https://restaurantsforkings.com/city/new-york/semma",
+        "https://www.timeout.com/newyork/restaurants/best-restaurants-in-nyc",
+        "https://www.sevenrooms.com/explore/dhamakanyc/reservations/create/search/",
+        "https://maps.apple.com/place?place-id=I18C0B9513FC3E18A",
+        "https://en.wikipedia.org/wiki/Dhamaka_(restaurant)",
+        "https://guides.seatswiper.com/how-to-get-a-reservation-at-dhamaka",
+        "https://www.seiskamimura.com/home/nyc-guide-dhamaka",
+        "https://www.patakatimes.com/eat/new-york/dhamaka",
+        "https://damnlines.com/venue/dhamaka",
+        "https://www.resynyc.com/restaurants/dhamaka-reservations/",
+        "https://snagres.com/guides/how-to-get-a-dhamaka-reservation",
+        "https://maps.apple.com/place?address=60+Greenwich+Ave%2C+New+York%2C+NY+10011%2C+United+States&coordinate=40.7360285%2C-74.000515&name=Semma&place-id=ID460CC01EF955590&_provider=9902",
+        "https://restaurantsforkings.com/city/new-york/semma",
+        "https://blog.resy.com/2023/01/how-to-get-into-semma/",
+        "https://restaurantsforkings.com/city/new-york/semma",
+        "https://blog.resy.com/2023/01/how-to-get-into-semma/",
+        "https://maps.apple.com/place?address=60+Greenwich+Ave%2C+New+York%2C+NY+10011%2C+United+States&coordinate=40.7360285%2C-74.000515&name=Semma&place-id=ID460CC01EF955590&_provider=9902"
+      ],
+      "text" : "# Semma\n\n_Restaurant · South Indian restaurant at 60 Greenwich Ave, West Village_\n\nSemma is a solid backup for Friday, since its sister restaurant Dhamaka is full. Expect demand to be high, so book early or try the bar.\n\n- **Cuisine:** Chef Vijay Kumar runs the show at Semma, where regional south Indian cuisine is on full display.\n- **Price:** Mains run $31 to $55.\n- **Booking:** Twelve seats at the bar are reserved for walk-ins. Reservations are hard to get, and one guide says they open 14 days out at 9am Eastern.\n- **Acclaim:** The restaurant earned a Michelin star in 2022.\n- **Order:** The gunpowder dosa is on every table for a reason.\n\n**In this context:** Semma comes from the same group as Dhamaka, so it suits the West Village plan.",
+      "total" : 7.1123570203781128,
+      "usage" : {
+        "input" : 26990,
+        "output" : 1060,
+        "searches" : 2
+      }
+    },
+    {
+      "case" : "daffc0a6",
+      "date" : "2026-12-09",
+      "first" : 11.567425966262817,
+      "id" : "pic-chart",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://www.implicator.ai/broadcom-reports-q4-revenue-up-97-yoy-35-4b-vs-34-9b-est-ai/",
+        "https://convergedigest.com/broadcom-q4-fy2026-ai-semiconductor-ethernet-optics/",
+        "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000011/avgo-02012026x8kxex99.htm",
+        "https://theinference.org/article/broadcom-guides-26-billion-of-ai-chip-revenue-for-next-quarter",
+        "https://news.futunn.com/en/post/1006960451/strong-ai-demand-continues-broadcom-s-revenue-nearly-doubled-last",
+        "https://theintelligent.us/economy/2026/broadcom-reports-sharp-revenue-growth-ai-semiconductor-surge",
+        "https://www.stocktitan.net/articles/broadcom-q4-2026-earnings-ai-revenue",
+        "https://dailyaibrief.com/news/broadcom-q4-fy26-ai-revenue-22-3b-CaAIw9lR",
+        "https://www.stocktitan.net/sec-filings/AVGO/8-k-broadcom-inc-reports-material-event-7ff00d0ba1fc.html",
+        "https://alybrian.substack.com/p/strategy-breakdowns-11-broadcom-inc",
+        "https://www.sec.gov/Archives/edgar/data/1730168/000119312526085733/d46845dars.pdf",
+        "https://www.ventureatlas.org/company/broadcom/overview",
+        "https://www.ventureatlas.org/company/broadcom",
+        "https://www.ibtimes.com/what-broadcom-unknown-company-building-ai-chips-powering-google-anthropic-openai-meta-3802922",
+        "https://www.thecodew.com/2026/12/broadcom-ai-semiconductor-business-analysis.html",
+        "https://www.thecodew.com/2026/08/broadcom-company-deep-dive-ai-infrastructure.html",
+        "https://deepnoodle.ai/atlas/organizations/broadcom",
+        "https://jimmyresearch.com/entities/broadcom",
+        "https://www.implicator.ai/broadcom-reports-q4-revenue-up-97-yoy-35-4b-vs-34-9b-est-ai/",
+        "https://convergedigest.com/broadcom-q4-fy2026-ai-semiconductor-ethernet-optics/",
+        "https://www.ventureatlas.org/company/broadcom/overview",
+        "https://www.ibtimes.com/what-broadcom-unknown-company-building-ai-chips-powering-google-anthropic-openai-meta-3802922",
+        "https://convergedigest.com/broadcom-q4-fy2026-ai-semiconductor-ethernet-optics/",
+        "https://deepnoodle.ai/atlas/organizations/broadcom"
+      ],
+      "text" : "# Broadcom\n_Company · Nasdaq: AVGO, custom AI chip and networking designer_\n\nBroadcom's bar is its AI chip revenue, so the number that matters is its latest quarter. Fiscal Q4 AI sales came in at $22.3B, and management guides higher next quarter.\n\n- **Latest AI sales:** Fiscal Q4, which ended Nov. 1, brought in $22.3B, a 245% jump on the year before. AI semiconductor revenue rose 245% from a year earlier to $22.3 billion in the fiscal fourth quarter, which ended Nov. 1, 2026.\n- **Outlook:** The company projected $26.0 billion in AI semiconductor revenue for the January quarter.\n- **Business:** Its chip lineup centers on customer-specific accelerators plus Ethernet switching. Broadcom designs custom AI accelerators and Ethernet silicon for frontier-model customers.\n- **Customers:** Its custom chips are built for the company that designs the custom chips inside Google's AI systems, the compute powering Anthropic's Claude.\n- **Mix:** Custom XPUs accounted for ~75% of Q4's $22.3B AI semiconductor revenue.\n- **Versus Nvidia:** Its chips are designed collaboratively with a specific customer for that customer's own workloads, rather than sold as a general-purpose product.",
+      "total" : 13.549327969551086,
+      "usage" : {
+        "input" : 27200,
+        "output" : 2594,
+        "searches" : 2
+      }
+    },
+    {
+      "case" : "79d61b12",
+      "date" : "2026-12-09",
+      "first" : 2.4734319448471069,
+      "id" : "pic-terminal",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10",
+      "run" : 2,
+      "searched" : false,
+      "sources" : [
+
+      ],
+      "text" : "# OOMKilled\n_Kubernetes pod status · container killed for exceeding its memory limit_\n\nIt means the container used more memory than its limit allowed, so the kernel's out-of-memory killer stopped it. Kubernetes then restarts it, which is why the worker has restarted 4 times.\n\n- **Cause:** The container's memory usage went above its configured memory limit.\n- **Typical exit code:** 137 (128 + SIGKILL).\n- **Check the details:** Run `kubectl describe pod worker-2b1d` and look for `Last State: Terminated, Reason: OOMKilled`.\n- **Fix:** Raise the memory limit if the workload needs it, or find the memory leak or spike causing the overuse.\n\n**In this context:** `worker-2b1d` is repeatedly hitting its memory limit, while `api-7f9c` is running with no restarts.",
+      "total" : 3.6748620271682739,
+      "usage" : {
+        "input" : 5218,
+        "output" : 649,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "f3730720",
+      "date" : "2026-12-09",
+      "id" : "article",
+      "kind" : "underline",
+      "prompt" : "before-2026-12-10",
+      "run" : 2,
+      "terms" : [
+        [
+          "Morris Chang",
+          "person",
+          "TSMC founder, pioneer of dedicated chip foundries"
+        ],
+        [
+          "TSMC",
+          "company",
+          "Taiwan Semiconductor Manufacturing Company, chip foundry"
+        ],
+        [
+          "Nvidia",
+          "company",
+          "US chip designer, major TSMC customer"
+        ],
+        [
+          "AMD",
+          "company",
+          "US chip designer, major TSMC customer"
+        ],
+        [
+          "Apple",
+          "company",
+          "Consumer electronics firm, TSMC customer"
+        ],
+        [
+          "ASML",
+          "company",
+          "Dutch maker of EUV lithography machines"
+        ],
+        [
+          "EUV lithography",
+          "jargon",
+          "Extreme ultraviolet chipmaking patterning technique"
+        ],
+        [
+          "HBM",
+          "acronym",
+          "High Bandwidth Memory, stacked memory chips"
+        ],
+        [
+          "CoWoS",
+          "jargon",
+          "TSMC chip packaging technique joining dies to memory"
+        ]
+      ],
+      "total" : 1.6679539680480957
+    },
+    {
+      "case" : "01c69c0a",
+      "date" : "2026-12-09",
+      "id" : "investors",
+      "kind" : "underline",
+      "prompt" : "before-2026-12-10",
+      "run" : 2,
+      "terms" : [
+        [
+          "Accel",
+          "investor",
+          "VC firm co-investing in the Series B"
+        ],
+        [
+          "Databricks",
+          "company",
+          "Data and AI company co-investing in the Series B"
+        ],
+        [
+          "Bessemer Venture Partners",
+          "investor",
+          "VC firm co-investing in the Series B"
+        ],
+        [
+          "Jeff Bezos",
+          "person",
+          "Amazon founder, angel investor"
+        ],
+        [
+          "Elad Gil",
+          "person",
+          "Angel investor"
+        ],
+        [
+          "Andrej Karpathy",
+          "person",
+          "AI researcher, angel investor"
+        ],
+        [
+          "Series B",
+          "jargon",
+          "Funding round after seed and Series A"
+        ]
+      ],
+      "total" : 1.4422719478607178
+    },
+    {
+      "case" : "f7f5371c",
+      "date" : "2026-12-09",
+      "id" : "chat",
+      "kind" : "underline",
+      "prompt" : "before-2026-12-10",
+      "run" : 2,
+      "terms" : [
+        [
+          "Anthropic",
+          "company",
+          "AI company that builds the Claude models"
+        ],
+        [
+          "re:Invent",
+          "event",
+          "Amazon Web Services' annual cloud conference"
+        ],
+        [
+          "RAG",
+          "acronym",
+          "Retrieval-Augmented Generation, grounding AI answers in documents"
+        ]
+      ],
+      "total" : 1.1354761123657227
+    },
+    {
+      "case" : "9a25c18e",
+      "date" : "2026-12-09",
+      "id" : "nothing",
+      "kind" : "underline",
+      "prompt" : "before-2026-12-10",
+      "run" : 2,
+      "terms" : [
+
+      ],
+      "total" : 0.83439600467681885
+    },
+    {
+      "case" : "24e08080",
+      "date" : "2026-12-10",
+      "first" : 5.681786060333252,
+      "id" : "two-terms",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10b",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://www.nextpcb.com/blog/cowos-packaging-h100-b200",
+        "https://semiwiki.com/wikis/industry-wikis/cowos-chip-on-wafer-on-substrate-wiki/",
+        "https://penchan.co/en/market/ai/supply-chain/cowos/",
+        "https://markets.financialcontent.com/stocks/article/tokenring-2026-1-19-the-silicon-squeeze-how-tsmcs-cowos-packaging-became-the-lifeblood-of-the-ai-era",
+        "https://exponentialindustry.com/blog/2026-08-10-tsmc-cowos-soic-ai-advanced-packaging-bottleneck/",
+        "https://pacifictape.com/explainers/what-is-cowos-tsmc-advanced-packaging/",
+        "https://referently.com/cowos-explained-tsmcs-advanced-packaging-and-why-it-bottlenecks-ai-chips/",
+        "https://www.digi-electronics.com/en/blogs/cowos-packaging-guide-cowos-s-cowos-r-cowos-l-hbm-integration-and-ai-gpu-design/715.html",
+        "https://www.insidedeeptech.com/tsmc-cowos-packaging-full-guide/",
+        "https://www.cnbc.com/2022/03/23/inside-asml-the-company-advanced-chipmakers-use-for-euv-lithography.html",
+        "https://penchan.co/en/market/ai/supply-chain/euv/",
+        "https://medium.com/@ASMLcompany/a-backgrounder-on-extreme-ultraviolet-euv-lithography-a5fccb8e99f4",
+        "https://www.itechguides.com/how-euv-machines-print-the-tiny-features-inside-advanced-chips/",
+        "https://hardwaretheory.net/posts/chipset-design-and-modularity/euv-lithography-explained",
+        "https://aiworldtoday.com/guides/asml-euv-lithography-ai-chips",
+        "https://infrastructure-explained.com/articles/why-advanced-chips-need-euv-lithography/",
+        "https://mlq.ai/academy/how-chips-work/lithography-and-euv/",
+        "https://www.insidedeeptech.com/euv-lithography-asml-machines-full-guide/",
+        "https://mlq.ai/academy/how-chips-work/lithography-and-euv/",
+        "https://mlq.ai/academy/how-chips-work/lithography-and-euv/",
+        "https://www.nextpcb.com/blog/cowos-packaging-h100-b200"
+      ],
+      "text" : "# EUV lithography and CoWoS packaging\n_Concepts · Two chipmaking steps behind TSMC's lead in AI chips_\n\nBoth are hard-to-copy manufacturing steps. One patterns the circuits, and the other assembles the finished chip with its memory.\n\n- **EUV lithography:** A step that imprints tiny circuit layouts onto silicon using 13.5 nm light, which glass absorbs, so mirrors steer and focus it. ASML is the only company that makes EUV tools.\n- **CoWoS packaging:** TSMC's 2.5D assembly method, which places a processor and high-bandwidth memory side by side on a silicon interposer. The primary bottleneck in the supply chain for NVIDIA H100 and B200 GPUs is not the fabrication of the silicon wafers themselves, but the CoWoS packaging capacity.\n\n**In this context:** Rivals struggle here because the EUV machines come from one supplier and CoWoS capacity is scarce, so TSMC's lead depends on both.",
+      "total" : 7.116381049156189,
+      "usage" : {
+        "input" : 27057,
+        "output" : 1351,
+        "searches" : 2
+      }
+    },
+    {
+      "case" : "24e08080",
+      "date" : "2026-12-10",
+      "first" : 3.4080029726028442,
+      "id" : "two-terms",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10b",
+      "run" : 1,
+      "searched" : false,
+      "sources" : [
+
+      ],
+      "text" : "# Chipmaking technologies\n_Concepts · Two advanced steps behind TSMC's chip lead_\n\nBoth are advanced manufacturing steps: one prints the finest circuit patterns on silicon, the other packages finished chips for AI hardware. Together they explain why rivals find TSMC hard to match.\n\n- **EUV lithography:** Extreme ultraviolet lithography prints circuit patterns with 13.5 nm light, which allows far smaller features than older methods. ASML is the only company that makes these machines.\n- **CoWoS packaging:** Chip-on-Wafer-on-Substrate is TSMC's 2.5D packaging method. It places logic chips beside high-bandwidth memory on a silicon interposer, and it is a key bottleneck for AI accelerators such as Nvidia's GPUs.\n\n**In this context:** The sentence credits TSMC's lead to pairing EUV, which makes the chips, with CoWoS, which assembles them into high-performance packages.",
+      "total" : 4.8639219999313354,
+      "usage" : {
+        "input" : 4518,
+        "output" : 927,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "24e08080",
+      "date" : "2026-12-10",
+      "first" : 5.8725249767303467,
+      "id" : "two-terms",
+      "kind" : "lookup",
+      "prompt" : "before-2026-12-10b",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://www.nextpcb.com/blog/cowos-packaging-h100-b200",
+        "https://semiwiki.com/wikis/industry-wikis/cowos-chip-on-wafer-on-substrate-wiki/",
+        "https://penchan.co/en/market/ai/supply-chain/cowos/",
+        "https://markets.financialcontent.com/stocks/article/tokenring-2026-1-19-the-silicon-squeeze-how-tsmcs-cowos-packaging-became-the-lifeblood-of-the-ai-era",
+        "https://exponentialindustry.com/blog/2026-08-10-tsmc-cowos-soic-ai-advanced-packaging-bottleneck/",
+        "https://pacifictape.com/explainers/what-is-cowos-tsmc-advanced-packaging/",
+        "https://referently.com/cowos-explained-tsmcs-advanced-packaging-and-why-it-bottlenecks-ai-chips/",
+        "https://www.digi-electronics.com/en/blogs/cowos-packaging-guide-cowos-s-cowos-r-cowos-l-hbm-integration-and-ai-gpu-design/715.html",
+        "https://www.insidedeeptech.com/tsmc-cowos-packaging-full-guide/",
+        "https://www.cnbc.com/2022/03/23/inside-asml-the-company-advanced-chipmakers-use-for-euv-lithography.html",
+        "https://penchan.co/en/market/ai/supply-chain/euv/",
+        "https://infrastructure-explained.com/articles/why-advanced-chips-need-euv-lithography/",
+        "https://aiworldtoday.com/guides/asml-euv-lithography-ai-chips",
+        "https://launchkudos.com/blog/asml-euv-explained-why-no-one-can-copy-it",
+        "https://stockties.com/what-is-euv/",
+        "https://mlq.ai/academy/how-chips-work/lithography-and-euv/",
+        "https://www.insidedeeptech.com/euv-lithography-asml-machines-full-guide/",
+        "https://www.gate.com/learn/articles/what-is-asml-asml-a-complete-guide-to-the-global-lithography-leader-and-the-core-technology-behind-semiconductor-manufacturing",
+        "https://penchan.co/en/market/ai/supply-chain/euv/",
+        "https://www.nextpcb.com/blog/cowos-packaging-h100-b200"
+      ],
+      "text" : "# Chipmaking technologies\n_Concepts · Two manufacturing steps behind TSMC's lead_\n\nThese are two separate steps in making advanced AI chips. One prints the circuits, and the other packages the finished chip with its memory.\n\n- **EUV lithography:** A printing step that uses 13.5 nm light to etch the finest circuit layers onto silicon wafers. It is the main tool for the critical layers of processes at 7nm and below, and only ASML can mass-produce it.\n- **CoWoS packaging:** TSMC's 2.5D packaging method, which places a processor next to high-bandwidth memory on a shared silicon interposer. The primary bottleneck in the supply chain for NVIDIA H100 and B200 GPUs is not the fabrication of the silicon wafers themselves, but the CoWoS packaging capacity.\n\n**In this context:** The machines for EUV come from ASML, so TSMC's edge lies in how it runs them. CoWoS is TSMC's own process, and it is a supply constraint that rivals find hard to match.",
+      "total" : 7.495521068572998,
+      "usage" : {
+        "input" : 27145,
+        "output" : 1357,
+        "searches" : 2
+      }
+    },
+    {
+      "case" : "9cbe2e88",
+      "date" : "2026-12-10",
+      "first" : 2.8294049501419067,
+      "id" : "three-terms",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : false,
+      "sources" : [
+
+      ],
+      "text" : "# Agent-pattern challenges in OSWorld 2.0\n_Concepts · Difficulty types that OSWorld 2.0 tests for computer-use agents_\n\nThese are three kinds of difficulty the benchmark adds to test AI agents that operate a computer, beyond what earlier versions covered.\n\n- **Cross-source reasoning:** Combining information from several files, apps, or websites to reach one answer.\n- **Implicit-state inference:** Working out facts the task never states, such as what earlier steps changed, from the files or screen.\n- **Visual-spatial precision:** Accurately locating and manipulating on-screen elements, such as exact positions, sizes, or layouts in a graphical interface.\n\n**In this context:** The benchmark's 108 long tasks are built to stress these three skills, which is part of why the best model finishes only about a fifth of them.",
+      "total" : 3.8516089916229248,
+      "usage" : {
+        "input" : 4762,
+        "output" : 707,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "9cbe2e88",
+      "date" : "2026-12-10",
+      "first" : 2.2009270191192627,
+      "id" : "three-terms",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : false,
+      "sources" : [
+
+      ],
+      "text" : "# Agent-pattern challenges\n_Concepts · Difficulty types OSWorld 2.0 added to test computer-use agents_\n\nThese are three kinds of difficulty the benchmark now tests on top of earlier tasks. Each one targets a failure an AI agent can make while working through a long, multi-step computer task.\n\n- **Cross-source reasoning:** Combining facts from several files, apps, or sites to reach one answer, rather than reading a single source.\n- **Implicit-state inference:** Working out what the task requires from context the user never states, such as a constraint set earlier or a change that happened partway through.\n- **Visual-spatial precision:** Locating and acting on the right on-screen elements, such as exact buttons, fields, or positions, where small misclicks cause failure.\n\n**In this context:** The page says the best model completes only about a fifth of these tasks, so these three additions are a main reason the benchmark is hard.",
+      "total" : 3.7419450283050537,
+      "usage" : {
+        "input" : 4762,
+        "output" : 667,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "9cbe2e88",
+      "date" : "2026-12-10",
+      "first" : 2.5112110376358032,
+      "id" : "three-terms",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : false,
+      "sources" : [
+
+      ],
+      "text" : "# Agent-pattern challenges\n_Concepts · Three kinds of difficulty OSWorld 2.0 adds for computer-use AI agents_\n\nThese are the three challenge types the benchmark added because earlier tests missed them. Each one tests a different way an agent can fail on long, realistic computer tasks.\n\n- **Cross-source reasoning:** Combining information scattered across several files, apps, or accounts to reach one answer.\n- **Implicit-state inference:** Working out facts the task never states, such as what earlier steps already changed, from context.\n- **Visual-spatial precision:** Accurately locating and acting on the right element on screen, such as the correct button or field in a layout.\n\n**In this context:** These are added to the 108 long tasks, which the page says the best model completes about a fifth of the time.",
+      "total" : 3.5555629730224609,
+      "usage" : {
+        "input" : 4762,
+        "output" : 670,
+        "searches" : 0
+      }
+    }
+  ]
+}

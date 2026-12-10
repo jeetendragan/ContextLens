@@ -18,7 +18,7 @@ The pop-ups stay with the window or tab you opened them from. Switch to another 
 
 It's built for curious, lazy nerds who love a good rabbit hole.
 
-Context Lens runs on the Claude API today. Support for open-source models is on the way.
+Context Lens runs on the Claude API today. It can also use [an open source model](#using-an-open-source-model) on your own Mac, which is still being tested.
 
 ## What it does
 
@@ -50,6 +50,33 @@ To remove it, quit the app, then delete `/Applications/Context Lens.app` and `~/
 
 Without a signing certificate, macOS treats every build as a new app and asks for permissions again. To avoid that, create a self-signed code-signing certificate named `Context Lens Dev` in Keychain Access (Certificate Assistant › Create a Certificate). `build.sh` uses it automatically.
 
+## Using an open source model
+
+Context Lens can run on a model on your own Mac instead of Claude, with no API key. Install [Ollama](https://ollama.com/download), then in **Settings › AI** choose "Open source model on this Mac" and download one.
+
+### Give it web search
+
+Open source models can't search the web by themselves, so Context Lens searches for them. Choose how in **Settings › AI › Search with**, then press **Test**:
+
+| Search | Setup | Cost |
+|---|---|---|
+| Wikipedia | None | Free |
+| [SearXNG](https://docs.searxng.org) | Run `Scripts/setup-searxng.sh` once | Free |
+| [Tavily](https://tavily.com) | None for light use, or a key | Free for light use |
+| [Brave](https://brave.com/search/api/) | A key | See their pricing |
+| [Exa](https://exa.ai) | A key | See their pricing |
+| Any other search API | See below | Up to you |
+
+For any other API, choose **Another search API** and copy its address from its documentation, with `{query}` where the search words go:
+
+```
+https://api.example.com/search?q={query}
+```
+
+If it needs a key, enter the name of the key header and the key. If it needs a POST, paste the JSON to send, such as `{"query": "{query}"}`. Context Lens finds the titles and links in the answer by itself. If a search fails, it uses Wikipedia.
+
+SearXNG runs on your Mac while Context Lens needs it, and nothing starts at login. Your search words still go to the search engines it asks.
+
 ## Privacy
 
 Context Lens reads the screen only when you press the shortcut. It has no server and no account.
@@ -64,7 +91,7 @@ Context Lens reads the screen only when you press the shortcut. It has no server
 
 A global hotkey triggers a read of the screen through the macOS Accessibility API, with on-screen text recognition as a fallback for underlines. That context goes to Claude (Haiku 5.5 unless you pick another model) with web search, and the answer streams into a floating SwiftUI panel. It's a plain Swift package with no dependencies.
 
-[CLAUDE.md](CLAUDE.md) has the architecture notes and the test hooks.
+[CLAUDE.md](CLAUDE.md) has the architecture notes and the test hooks, and [Benchmark](Benchmark/) compares how well different models do.
 
 ## License
 

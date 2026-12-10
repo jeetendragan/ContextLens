@@ -15,6 +15,37 @@ final class AppSettings {
         set { defaults.set(newValue, forKey: "model") }
     }
 
+    var provider: AIProvider {
+        AIProvider(rawValue: defaults.string(forKey: "provider") ?? "") ?? .claude
+    }
+
+    /// The open source model in Ollama, such as gemma4:26b.
+    var localModel: String { defaults.string(forKey: "localModel") ?? "" }
+
+    var isReady: Bool { makeClient() != nil }
+
+    /// What answers lookups, or nil until it's set up.
+    func makeClient() -> (any LLMClient)? {
+        switch provider {
+        case .local:
+            return localModel.isEmpty ? nil : OllamaClient(model: localModel, webSearch: webSearch)
+        case .claude:
+            guard let apiKey, !apiKey.isEmpty else { return nil }
+            return ClaudeClient(apiKey: apiKey, model: model, webSearch: webSearch)
+        }
+    }
+
+    /// What picks the terms to underline: always the fastest Claude model, or the open source one.
+    func makeTermClient() -> (any LLMClient)? {
+        switch provider {
+        case .local:
+            return localModel.isEmpty ? nil : OllamaClient(model: localModel, webSearch: false)
+        case .claude:
+            guard let apiKey, !apiKey.isEmpty else { return nil }
+            return ClaudeClient(apiKey: apiKey, model: TermFinder.model, webSearch: false)
+        }
+    }
+
     var webSearch: Bool {
         get { defaults.object(forKey: "webSearch") as? Bool ?? true }
         set { defaults.set(newValue, forKey: "webSearch") }
@@ -239,9 +270,34 @@ struct AIPane: View {
     @State private var saved = false
     @AppStorage("model") private var model = "claude-haiku-5-5"
     @AppStorage("webSearch") private var webSearch = true
+    @AppStorage("provider") private var provider = AIProvider.claude.rawValue
 
     var body: some View {
         Form {
+            Section {
+                Picker("Answer with", selection: $provider) {
+                    Text("Claude").tag(AIProvider.claude.rawValue)
+                    Text("Open source model on this Mac").tag(AIProvider.local.rawValue)
+                }
+            }
+            if provider == AIProvider.local.rawValue {
+                LocalModelSection()
+            } else {
+                claude
+            }
+            Section("Web") {
+                Toggle("Search the web for current info", isOn: $webSearch)
+                if provider == AIProvider.local.rawValue {
+                    if webSearch { SearchSection() }
+                } else {
+                    Text("Web search adds sources you can preview, and keeps people and company facts current.")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder private var claude: some View {
             Section("Claude API key") {
                 HStack {
                     SecureField("API key", text: $apiKey, prompt: Text("sk-ant-…"))
@@ -266,11 +322,7 @@ struct AIPane: View {
                     Text("Sonnet 5.5 (balanced)").tag("claude-sonnet-5-5")
                     Text("Opus 5.5 (most capable)").tag("claude-opus-5-5")
                 }
-                Toggle("Search the web for current info", isOn: $webSearch)
-                Text("Web search adds sources you can preview, and keeps people and company facts current.")
-                    .font(.caption).foregroundStyle(.secondary)
             }
-        }
     }
 
     private func save() {

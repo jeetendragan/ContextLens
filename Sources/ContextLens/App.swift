@@ -60,13 +60,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         // Opened by hand (Spotlight, Finder, Dock) → show the window. Started at login → stay in the menu bar.
         let event = NSAppleEventManager.shared().currentAppleEvent
         let atLogin = event?.paramDescriptor(forKeyword: keyAEPropData)?.enumCodeValue == keyAELaunchedAsLogInItem
-        if !atLogin || (AppSettings.shared.apiKey ?? "").isEmpty {
+        if !atLogin || !AppSettings.shared.isReady {
             showSettings()
         }
     }
 
     func applicationWillTerminate(_ notification: Notification) {
         Metrics.shared.markCleanExit()
+        SearXNG.stop()
     }
 
     /// `kill`/`pkill` (build.sh, Activity Monitor's Quit) sends SIGTERM, which skips applicationWillTerminate.
@@ -77,6 +78,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let src = DispatchSource.makeSignalSource(signal: SIGTERM, queue: .main)
         src.setEventHandler {
             Metrics.shared.markCleanExit()
+            SearXNG.stop()
             exit(0)
         }
         src.resume()
@@ -189,7 +191,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     @objc func showSettings() {
         if settingsWindow == nil {
-            let initial: SettingsSection = (AppSettings.shared.apiKey ?? "").isEmpty ? .ai : .general
+            let initial: SettingsSection = !AppSettings.shared.isReady ? .ai : .general
             let window = NSWindow(contentViewController: NSHostingController(rootView: SettingsView(initial: initial)))
             window.title = "Context Lens"
             window.styleMask = [.titled, .closable, .miniaturizable, .fullSizeContentView]

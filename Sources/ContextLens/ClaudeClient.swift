@@ -40,14 +40,14 @@ struct ClaudeError: LocalizedError {
 }
 
 /// Minimal streaming client for the Claude Messages API, with the server-side web search tool.
-struct ClaudeClient {
+struct ClaudeClient: LLMClient {
     let apiKey: String
     let model: String
     let webSearch: Bool
 
     func stream(system: String,
                 messages: [[String: Any]],
-                overrides: [String: Any] = [:],
+                overrides: [String: Any],
                 onEvent: @escaping @MainActor (StreamEvent) -> Void) async throws {
         var req = URLRequest(url: URL(string: "https://api.anthropic.com/v1/messages")!)
         req.httpMethod = "POST"

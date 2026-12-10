@@ -26,6 +26,11 @@
 	<string>Context Lens listens when you click the mic on a card, so you can ask a follow-up by voice. Speech is turned into text on this Mac.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>Context Lens turns your spoken follow-up into text on this Mac.</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 Jeetendra Gan</string>
 	<key>LSApplicationCategoryType</key>

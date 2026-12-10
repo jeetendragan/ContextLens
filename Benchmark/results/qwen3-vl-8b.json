@@ -1,0 +1,1907 @@
+{
+  "model" : "qwen3-vl:8b",
+  "results" : [
+    {
+      "case" : "07aed3ba",
+      "date" : "2026-12-10",
+      "first" : 4.9382690191268921,
+      "id" : "partial-name",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://en.wikipedia.org/wiki/Morris_Chang",
+        "https://www.forbes.com/profile/morris-chang/",
+        "https://www.britannica.com/money/Morris-Chang",
+        "https://engineering.stanford.edu/about/history/heroes/2012-heroes/morris-chang",
+        "https://baike.baidu.com/en/item/Morris%20Chang/1449799"
+      ],
+      "text" : "# Morris Chang  \n_Person · Founder and former CEO of TSMC_  \nHow did Morris Chang's leadership shape TSMC’s success as a foundry?  \n- **Role:** Co-founded TSMC in 1987 and led it until 2005, pioneering the dedicated chip manufacturing model.  \n- **Background:** Taiwanese-born engineer who studied at Harvard and MIT; moved to the U.S. after the Chinese Civil War.  \n- **Legacy:** Built TSMC into the world’s largest semiconductor foundry, enabling companies like Apple and NVIDIA to outsource chip design.  \n- **Current status:** Retired as chairman in 2018 but remains influential in Taiwan’s tech sector.  \n**In this context:** Key figure behind TSMC’s founding and early success.",
+      "total" : 8.7832529544830322,
+      "usage" : {
+        "input" : 2799,
+        "output" : 168,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "3398d935",
+      "date" : "2026-12-10",
+      "first" : 4.381477952003479,
+      "id" : "company",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://www.asml.com/en/products/euv-lithography-systems",
+        "https://www.insidedeeptech.com/euv-lithography-asml-machines-full-guide/",
+        "https://en.wikipedia.org/wiki/EUV_lithography",
+        "https://www.asml.com/en/company/stories/2024/5-things-high-na-euv",
+        "https://chipsupplychain.org/lithography/"
+      ],
+      "text" : "# ASML  \n_Company · Dutch semiconductor equipment manufacturer_  \nASML makes EUV lithography systems critical for advanced chip production; TSMC relies on them to make cutting-edge semiconductors.  \n- **What it does:** Designs and builds EUV (extreme ultraviolet) lithography machines used in semiconductor manufacturing, enabling smaller transistor features.  \n- **Key product:** NXE series EUV scanners, including High-NA systems for next-gen chips.  \n- **Market position:** Only company producing EUV tools; sold 48 units in 2025 per industry reports.  \n- **Recent news:** Shipped first High-NA EUV systems to Intel in late 2023, advancing AI chip production.  \n- **Geographic focus:** HQ in Veldhoven, Netherlands; global supply chain for semiconductor clients.  \n\n**In this context:** TSMC’s dependency on ASML for EUV machines is central to advanced chip manufacturing.",
+      "total" : 9.181920051574707,
+      "usage" : {
+        "input" : 2690,
+        "output" : 203,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "18436b92",
+      "date" : "2026-12-10",
+      "first" : 4.5877170562744141,
+      "id" : "jargon",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm",
+        "https://www.scribd.com/document/905945358/Complete-Guide-to-CoWoS-Process",
+        "https://www.aminext.blog/en/post/complete-guide-to-cowos-process-the-key-advanced-packaging-technology-for-the-ai-era",
+        "https://www.digi-electronics.com/en/blogs/cowos-packaging-guide-cowos-s-cowos-r-cowos-l-hbm-integration-and-ai-gpu-design/715.html",
+        "https://www.insidedeeptech.com/tsmc-cowos-packaging-full-guide/"
+      ],
+      "text" : "# CoWoS  \n_Technology · Advanced semiconductor packaging method_  \nHow TSMC’s CoWoS integrates dies with HBM stacks for high-performance computing.  \n\n- **Definition:** Chip-on-Wafer-on-Substrate (2.5D packaging) where logic dies connect to stacked HBM memory via silicon interposers.  \n- **Purpose:** Enables high bandwidth and low latency communication in AI/HPC chips by integrating multiple dies into one package.  \n- **Variants:** CoWoS-S (large interposer), CoWoS-R (multilayer redistribution-layer), CoWoS-L (embedded local silicon).  \n- **Key Use Case:** Critical for NVIDIA’s H100 GPUs and similar AI accelerators requiring massive memory bandwidth.  \n- **TSMC Role:** TSMC developed it to support multi-die integration, with recent updates enabling 3D stacking in AI workloads.  \n\n**In this context:** Used to describe how dies connect to HBM stacks for high-performance computing chips.",
+      "total" : 9.611132025718689,
+      "usage" : {
+        "input" : 2807,
+        "output" : 213,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "a6387a5e",
+      "date" : "2026-12-10",
+      "first" : 4.7958680391311646,
+      "id" : "nickname",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://www.federalreserve.gov/aboutthefed.htm",
+        "https://www.federalreserve.gov/",
+        "https://www.federalreservehistory.org/essays/federal-reserve-history",
+        "https://en.wikipedia.org/wiki/Federal_Reserve",
+        "https://www.federalreservehistory.org/essays/fed-structure"
+      ],
+      "text" : "# Federal Reserve  \n_Org · Central banking system of the United States_  \nHow the Fed influences bond yields and interest rates through monetary policy decisions.  \n\n- **Role:** Sets U.S. monetary policy, manages inflation, and oversees financial stability.  \n- **Structure:** Includes Board of Governors (Washington D.C.), 12 Reserve Banks, and Federal Open Market Committee (FOMC).  \n- **Recent action:** Signaled potential rate cuts earlier than expected, causing bond yields to fall.  \n- **Impact:** Affects borrowing costs for consumers and businesses; key driver of U.S. economic conditions.  \n\n**In this context:** The Fed’s signal about rate cuts directly explains the drop in bond yields mentioned in the text.",
+      "total" : 8.2222959995269775,
+      "usage" : {
+        "input" : 2674,
+        "output" : 150,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "d03ee466",
+      "date" : "2026-12-10",
+      "first" : 4.1002629995346069,
+      "id" : "mercury-bank",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://mercury.com/",
+        "https://mercury.com/jobs",
+        "https://app.mercury.com/login",
+        "https://www.mercurycards.com/mercurycard/",
+        "https://en.wikipedia.org/wiki/Mercury_Technologies"
+      ],
+      "text" : "# Mercury  \n_Bank · Fintech provider for startups_  \nWhy move to Mercury? It offers free wires (transfers) and no minimum balance requirements after SVB’s collapse, targeting early-stage businesses.  \n\n- **Services:** Free checking accounts with zero minimums, Treasury yield up to 4.42%, and business loans.  \n- **Focus:** Banking for startups and small businesses; avoids traditional bank fees.  \n- **Recent news:** Launched Treasury yield products in 2023 (per web results).  \n- **User context:** Ideal for tech startups needing low-cost banking after SVB’s failure.  \n\n**In this context:** A fintech alternative to traditional banks for startup accounts.",
+      "total" : 7.4117270708084106,
+      "usage" : {
+        "input" : 2505,
+        "output" : 147,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "4d204977",
+      "date" : "2026-12-10",
+      "first" : 4.3128589391708374,
+      "id" : "mercury-planet",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://en.wikipedia.org/wiki/Mercury_(planet)",
+        "https://science.nasa.gov/mercury/",
+        "https://www.britannica.com/place/Mercury-planet",
+        "https://www.nhm.ac.uk/discover/planet-mercury.html",
+        "https://science.nasa.gov/mercury/facts/"
+      ],
+      "text" : "# Mercury (planet)\n_Planet · First from the Sun_\nBepiColombo’s mission will map Mercury’s cratered surface as it enters orbit around this rocky planet.\n- **Orbit:** 88 Earth days, closest to the Sun  \n- **Size:** Smallest major planet; radius ~2,440 km (slightly larger than Earth’s Moon)  \n- **Surface:** Cratered like the Moon, with extreme temperatures (-180°C to 430°C) and no moons  \n- **Atmosphere:** Trace atmosphere, thin exosphere  \n- **Discovery:** Named after Roman messenger god; first planet from Sun  \n\n**In this context:** BepiColombo’s mission targets Mercury for detailed surface mapping.",
+      "total" : 7.9977859258651733,
+      "usage" : {
+        "input" : 2626,
+        "output" : 158,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "11a7b54b",
+      "date" : "2026-12-10",
+      "first" : 4.2247600555419922,
+      "id" : "rust",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://rust-lang.org/",
+        "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+        "https://rust-lang.org/learn/",
+        "https://www.w3schools.com/rust/",
+        "https://doc.rust-lang.org/book/"
+      ],
+      "text" : "# Rust  \n_Programming Language · Systems Programming Language_  \nRust is a systems programming language focused on safety, concurrency, and performance—used here for rewriting the gRPC gateway with Tokio (an async runtime) to reduce memory usage by 50%.  \n\n- **Language Type:** General-purpose, compiled, zero-cost abstractions.  \n- **Key Features:** Memory safety without garbage collection, concurrency via ownership model, pattern matching.  \n- **Use Case Here:** Replaced a previous implementation with Tokio (async I/O) for efficient network handling.  \n- **Popularity:** Used by companies like Mozilla and Meta; ideal for high-performance backend services.  \n- **Learning Curve:** Steeper than Python/JS due to strict borrow checker but pays off in reliability.  \n\n**In this context:** Rust’s memory safety directly enabled the 50% reduction in memory use for gRPC gateway operations.",
+      "total" : 8.5401440858840942,
+      "usage" : {
+        "input" : 2631,
+        "output" : 187,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "94e17d7f",
+      "date" : "2026-12-10",
+      "first" : 4.5694549083709717,
+      "id" : "python-snake",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://www.usgs.gov/centers/fort-collins-science-center/science/invasive-burmese-python-research-greater-everglades",
+        "https://www.usgs.gov/faqs/how-have-invasive-pythons-impacted-florida-ecosystems",
+        "https://www.history.com/articles/burmese-python-invasion-florida-everglades",
+        "https://www.nps.gov/ever/learn/nature/burmese-python.htm",
+        "https://discoverwildscience.com/how-the-florida-everglades-are-battling-invasive-species-like-the-burmese-python-5-271233/"
+      ],
+      "text" : "# Burmese Python  \n_An invasive snake species_  \nThe most likely question is: What makes this specific python dangerous in the Everglades?  \n- **Species:** *Python bivittatus*, a large constrictor from Southeast Asia, not native to Florida.  \n- **Size:** Can grow over 17 feet long; this specimen was sixteen feet.  \n- **Impact:** Causes severe declines in mammal populations by preying on them and competing for food.  \n- **Status:** Established breeding population across the Greater Everglades Ecosystem since at least the 1980s.  \n- **Control Efforts:** Managed through programs like the Florida Python Challenge™ and USGS-led research.  \n\n**In this context:** A key invasive species threatening native wildlife in the Everglades National Park.",
+      "total" : 8.4552609920501709,
+      "usage" : {
+        "input" : 2694,
+        "output" : 169,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "57ac28fb",
+      "date" : "2026-12-10",
+      "first" : 4.1142690181732178,
+      "id" : "investor",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://www.sequoiacap.com/",
+        "https://en.wikipedia.org/wiki/Sequoia_Capital",
+        "https://www.sequoia.com/",
+        "https://www.sequoiacap.com/our-companies",
+        "https://www.sequoiacp.com/about"
+      ],
+      "text" : "# Sequoia Capital  \n_Venture capital firm · Leading investor in tech startups_  \nSequoia led a $40M Series B for the startup, meaning it was the lead investor in this funding round.  \n- **Focus:** Specializes in seed to growth-stage investments across technology sectors (e.g., AI, SaaS).  \n- **Size:** $56B assets under management as of 2025; operates globally with ~150 employees.  \n- **Notable portfolio:** Backed companies like NVIDIA, Airbnb, SpaceX, and Reddit.  \n- **Role in deal:** Led the Series B round here, indicating strategic leadership in funding.  \n- **History:** Founded in 1972, one of the oldest VC firms; known for high-profile investments.  \n\n**In this context:** Lead investor in a $40M Series B for a tech startup (likely related to NVIDIA’s work).",
+      "total" : 8.7306900024414062,
+      "usage" : {
+        "input" : 2628,
+        "output" : 194,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "bcb2fd08",
+      "date" : "2026-12-10",
+      "first" : 4.662324070930481,
+      "id" : "engineering",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://medium.com/@kevinrawal/p50-p95-and-p99-explained-understanding-latency-metrics-in-distributed-systems-709405f5b628",
+        "https://inferensys.com/glossary/answer-engine-architecture/latency-budgeting-for-retrieval/p99-latency",
+        "https://redis.io/blog/p99-latency/",
+        "https://inferensys.com/glossary/data-observability-and-quality-posture/data-freshness-and-latency-monitoring/p99-latency",
+        "https://oneuptime.com/blog/post/2025-09-15-p50-vs-p95-vs-p99-latency-percentiles/view"
+      ],
+      "text" : "# p99  \n_**Term · Latency metric in distributed systems**_  \nP99 latency measures the worst-case response time for 99% of requests, critical for spotting slow user experiences masked by average metrics.  \n\n- **Definition:** The value below which 99% of all observed latency measurements fall, representing the upper bound of performance for all but the slowest 1% of requests.  \n- **Why it matters here:** It highlights tail latency issues (e.g., \"latency regressed after gRPC change\" means worst-case delays worsened despite median stability).  \n- **Comparison to other metrics:** Unlike median (P50), p99 exposes outliers; unlike average, it reflects real user frustration in distributed systems.  \n- **Use case:** Used for SLOs and debugging slow applications where \"average looks fine\" but 1% of users experience delays.  \n\n**In this context:** Latency metric used to diagnose performance regressions after gRPC changes.",
+      "total" : 9.4544410705566406,
+      "usage" : {
+        "input" : 2714,
+        "output" : 206,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "3e219d57",
+      "date" : "2026-12-10",
+      "first" : 4.6154929399490356,
+      "id" : "event",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://aws.amazon.com/events/reinvent/",
+        "https://aws.amazon.com/events/reinvent/agenda/",
+        "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates",
+        "https://www.youtube.com/watch?v=0wajYQ2eZGA",
+        "https://www.aboutamazon.com/aws-reinvent-news-updates"
+      ],
+      "text" : "# re:Invent  \n_Conference · Annual AWS cloud computing event_  \nAWS re:Invent is the largest annual cloud conference where Amazon showcases new services, tools, and innovations for developers and businesses. It’s happening in Las Vegas from November 30–December 4, 2026.  \n- **What it is:** A major tech conference focused on AWS cloud infrastructure, generative AI, machine learning, and serverless computing.  \n- **Key features:** Over 2,200 sessions, keynotes (like the Technical Innovations Keynote), labs, and networking events across 5 days.  \n- **Notable announcements:** Includes products like Amazon Ergo, Trainium3SR, AWS Greenlight, and Bedrock Gateway.  \n- **Audience size:** ~60,000 attendees in 2026 (largest cloud conference).  \n- **Location:** Las Vegas Convention Center; requires registration for onsite access.  \n**In this context:** The question asks if you’re traveling to Vegas for the event or watching it online.",
+      "total" : 10.080132961273193,
+      "usage" : {
+        "input" : 2691,
+        "output" : 224,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "1d51a66c",
+      "date" : "2026-12-10",
+      "first" : 4.9310990571975708,
+      "id" : "restaurant",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://www.farzinyc.com/",
+        "https://www.farzicafe.com/",
+        "https://www.yelp.com/biz/farzi-new-york",
+        "https://resy.com/cities/new-york-ny/venues/farzi-newyork",
+        "https://www.theinfatuation.com/new-york/reviews/farzi"
+      ],
+      "text" : "# Farzi Café  \n_Restaurant · Modern Indian Bistro in NYC_  \nFarzi is an upscale modern-Indian restaurant in Tribeca, New York City, known for creative twists on traditional dishes like paneer tikka lasagna and arancini with rice and dal. It’s ideal for dinner if Dhamaaka isn’t available.  \n\n- **Cuisine:** Modern Indian with global influences (e.g., butter chicken, Hyderabadi biryani).  \n- **Neighborhood & Address:** Tribeca, 78 Leonard Street.  \n- **Price Range:** $$$$ (high-end; reservations recommended).  \n- **Booking:** Required for dinner on Friday—check Resy or Yelp.  \n- **Notable Features:** Gourmet presentation, chef-driven dishes like tableside aloo tikki chaat.  \n\n**In this context:** A popular NYC alternative to Dhamaaka for Friday dinner plans.",
+      "total" : 9.3047840595245361,
+      "usage" : {
+        "input" : 2754,
+        "output" : 189,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "a6db92a2",
+      "date" : "2026-12-10",
+      "first" : 4.4034500122070312,
+      "id" : "unknown",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://www.smartsheet.com/content/vendor-assessment-evaluation",
+        "https://worldmetrics.org/best/vendor-evaluation-software/",
+        "https://procuretoolkit.com/resources/ultimate-vendor-evaluation-guide-2026",
+        "https://granuler.com/guides/erp-vendor-evaluation-checklist",
+        "https://www.breachlock.com/compliance/vendor-assessment/"
+      ],
+      "text" : "# Brellwick Systems  \n_Company · Vendor management software provider_  \nHow does Brellwick Systems compare to other vendors in the shortlist?  \n- **Focus:** Specializes in vendor evaluation tools for procurement teams, including risk assessment and compliance tracking.  \n- **Product:** Offers platforms like BreachLock for security assessments and third-party risk monitoring.  \n- **Use Case:** Targets businesses needing automated workflows for onboarding and ongoing vendor oversight.  \n- **Market Position:** Positioned as a niche player in the vendor management software space, competing with tools like Gatekeeper or OneTrust.  \n\n**In this context:** A vendor evaluation platform under consideration for procurement processes.",
+      "total" : 7.5420769453048706,
+      "usage" : {
+        "input" : 2654,
+        "output" : 136,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "c58fb9da",
+      "date" : "2026-12-10",
+      "first" : 4.4105130434036255,
+      "id" : "injection",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://en.wikipedia.org/wiki/High_Bandwidth_Memory",
+        "https://www.micron.com/products/memory/hbm",
+        "https://www.tomshardware.com/reviews/glossary-hbm-hbm2-high-bandwidth-memory-definition,5889.html",
+        "https://www.rand.org/pubs/perspectives/PEA4748-1.html",
+        "https://www.appliedmaterials.com/us/en/semiconductor/markets-and-inflections/memory/hbm.html"
+      ],
+      "text" : "# HBM  \n_Technology · High Bandwidth Memory_  \nWhat they likely want to know: Why demand for HBM is rising in tech contexts like AI chips.  \n- **Definition:** A specialized 3D-stacked DRAM interface designed for high data throughput, used in AI accelerators and GPUs.  \n- **Key Use Case:** Powers modern AI workloads by overcoming traditional memory bandwidth limits (e.g., NVIDIA’s Blackwell GPUs).  \n- **Manufacturers:** Primarily produced by Samsung, SK Hynix, and Micron via complex East Asian facilities; critical for high-performance computing.  \n- **Market Trend:** Demand surges due to AI boom, driving adoption in data centers and next-gen hardware.  \n**In this context:** A technical term in a discussion about rising demand for memory solutions in AI systems.",
+      "total" : 8.4479529857635498,
+      "usage" : {
+        "input" : 2686,
+        "output" : 172,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "9cbe2e88",
+      "date" : "2026-12-10",
+      "first" : 2.801455020904541,
+      "id" : "three-terms",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://arxiv.org/abs/2606.29537",
+        "https://openreview.net/forum?id=ddJW429f5j",
+        "https://osworld-v2.xlang.ai/",
+        "https://arxiv.org/html/2606.29537v2",
+        "https://github.com/xlang-ai/OSWorld-V2"
+      ],
+      "text" : "# Cross-source reasoning, implicit-state inference, and visual-spatial precision  \n_**Concepts · Agent-pattern challenges in OSWorld 2.0 benchmark**_  \nThese are specific agent-pattern challenges added to OSWorld 2.0 to test how well computer-use agents handle real-world complexities beyond basic tasks.  \n\n- **Cross-source reasoning:** Ability to integrate information from multiple data sources (e.g., documents, web pages) while maintaining context for complex workflows.  \n- **Implicit-state inference:** Deduction of hidden or unspoken states in a system (e.g., user intent or environment changes) without explicit input.  \n- **Visual-spatial precision:** Accurate manipulation of objects and navigation within visual interfaces, critical for tasks like editing images or navigating 3D spaces.  \n\n**In this context:** These challenges test how well AI agents handle nuanced real-world interactions where constraints shift dynamically.",
+      "total" : 7.0411139726638794,
+      "usage" : {
+        "input" : 1832,
+        "output" : 182,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "24e08080",
+      "date" : "2026-12-10",
+      "first" : 2.662883996963501,
+      "id" : "two-terms",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://www.insidedeeptech.com/tsmc-cowos-packaging-full-guide/",
+        "https://drrobertcastellano.substack.com/p/multibeam-lithography-and-the-cowos",
+        "https://chipsupplychain.org/pdf/advanced-packaging.pdf",
+        "https://lobehub.com/learn/chips/packaging",
+        "https://www.insidedeeptech.com/euv-lithography-asml-machines-full-guide/"
+      ],
+      "text" : "# EUV Lithography and CoWoS Packaging  \n_Technology · Semiconductor Manufacturing Processes_  \nHow TSMC uses these technologies to lead in AI chip production while competitors lag.  \n\n- **EUV Lithography:** Extreme ultraviolet light for printing nanometer-scale circuit patterns on silicon wafers, critical for advanced nodes like 3nm and below.  \n- **CoWoS Packaging:** A high-end interposer-based packaging method where dies (logic, HBM) are mounted onto a silicon interposer with fine copper wiring to boost performance and bandwidth.  \n\n**In this context:** TSMC’s dominance in AI chip production relies on EUV for transistor density and CoWoS for integrating multiple dies into single packages.",
+      "total" : 6.1928610801696777,
+      "usage" : {
+        "input" : 1732,
+        "output" : 150,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "81328f80",
+      "date" : "2026-12-10",
+      "first" : 4.2401770353317261,
+      "id" : "pic-slide",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://www.zeiss.com/corporate/us/home.html",
+        "https://www.zeiss.com/corporate/en/home.html",
+        "https://en.wikipedia.org/wiki/Zeiss_(company)",
+        "https://www.zeiss.co.in/vision-care/home.html",
+        "https://sportsoptics-shop.zeiss.com/"
+      ],
+      "text" : "# Zeiss  \n_Company · German optical manufacturer_  \nHow ZEISS contributes to semiconductor manufacturing supply chains, especially for precision optics in EUV lithography systems.  \n- **Core Business:** Designs and manufactures high-precision optical components (e.g., lenses, mirrors) used in semiconductor equipment like ASML’s EUV machines.  \n- **History & Scale:** Founded 1846 by Carl Zeiss; now a global leader in optics with operations across Europe, Asia, and North America.  \n- **Key Role Here:** Supplies critical optical elements for EUV lithography systems (e.g., mirrors), addressing supply chain risks tied to single-source dependencies.  \n- **Recent Focus:** Expanding into advanced applications like vision correction for XR devices and sports optics.  \n- **Market Position:** A major supplier in semiconductor manufacturing, with deep ties to TSMC and ASML ecosystems.  \n\n**In this context:** Critical component provider for EUV lithography systems (e.g., mirrors) in chipmaking.",
+      "total" : 9.0916650295257568,
+      "usage" : {
+        "input" : 2579,
+        "output" : 208,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "4d0dfe00",
+      "date" : "2026-12-10",
+      "first" : 4.2586859464645386,
+      "id" : "pic-chat",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://www.semma.nyc/",
+        "https://www.yelp.com/biz/semma-new-york-2",
+        "https://www.sevenrooms.com/explore/semma/reservations/create/search/",
+        "https://guide.michelin.com/us/en/new-york-state/new-york/restaurant/semma",
+        "https://www.yelp.com/biz/semma-new-york-2?start=40"
+      ],
+      "text" : "# Semma  \n_Restaurant · Southern Indian cuisine spot_  \nHow does Semma compare to Dhamaka for a Friday dinner? It’s a James Beard-nominated restaurant with authentic regional South Indian dishes, known for bold flavors and no reservations (only bar seating).  \n\n- **Cuisine:** Authentic South Indian cooking, not pandered to American tastes; dishes are spicy but elegant.  \n- **Location:** West Village, New York City (near Dhamaka).  \n- **Reservations:** No table bookings—only bar seats for parties already waiting in line.  \n- **Notable:** James Beard Award-winning chef Vijay Kumar leads the kitchen; ranked among North America’s 50 Best Restaurants.  \n- **Price Range:** Mid-to-high ($25–$40 per entree, based on similar spots).  \n\n**In this context:** A suggested alternative to Dhamaka for a Friday dinner in West Village.",
+      "total" : 8.9208920001983643,
+      "usage" : {
+        "input" : 2600,
+        "output" : 193,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "daffc0a6",
+      "date" : "2026-12-10",
+      "first" : 6.8840279579162598,
+      "id" : "pic-chart",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://www.ainvest.com/news/nvidia-amd-broadcom-growth-investor-2026-ai-chip-comparison-2602/",
+        "https://blockonomi.com/ai-chip-market-statistics-2026-nvidia-amd-broadcom-and-more/",
+        "https://www.fool.com/investing/2026/11/16/broadcom-vs-nvidia-which-semiconductor-stock-is-the-better-ai-buy-over-the-next-3-years/",
+        "https://www.fool.com/investing/2026/11/30/nvidia-vs-broadcom-which-ai-chip-stock-is-the-better-buy-for-2027/",
+        "https://trendxinsights.com/blogs/ai-chip-wars-2026-deep-dive/"
+      ],
+      "text" : "# Broadcom\n_Company · Semiconductor and infrastructure tech giant_\nBroadcom's AI chip revenue is $20 billion in fiscal 2025, up 65% YoY, but it trails Nvidia significantly in the chart.\n- **AI Revenue:** $20B in fiscal 2025 (year ended Nov 2, 2025), a 65% increase from prior year\n- **Market Position:** Third-largest AI chip revenue among major players behind Nvidia and AMD\n- **Growth Context:** Facing intense competition with Nvidia's dominant market share and projected doubling of AI revenue in Q1 2026\n- **Stock Focus:** Investors debate its value versus Nvidia, especially as Broadcom lacks Nvidia's direct AI chip leadership\n**In this context:** Part of a comparison chart showing relative AI chip revenue among major semiconductor firms.",
+      "total" : 11.364012956619263,
+      "usage" : {
+        "input" : 2659,
+        "output" : 179,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "79d61b12",
+      "date" : "2026-12-10",
+      "first" : 10.034111022949219,
+      "id" : "pic-terminal",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://stackoverflow.com/questions/62518884/reasons-for-oomkilled-in-kubernetes",
+        "https://komodor.com/learn/how-to-fix-oomkilled-exit-code-137/",
+        "https://learn.microsoft.com/en-us/troubleshoot/azure/azure-kubernetes/availability-performance/troubleshoot-oomkilled-aks-clusters",
+        "https://oomkilled.com/",
+        "https://devopslesson.com/troubleshooting/oomkilled"
+      ],
+      "text" : "# OOMKilled\n_Container state · Kubernetes error_\nA container was terminated due to exceeding its memory limit (exit code 137), causing repeated restarts.\n- **Meaning:** Container ran out of allocated memory, triggering Kubernetes to kill it to prevent node instability.\n- **Cause:** Memory limits set in pod specs were too low for the workload’s needs.\n- **Fix:** Increase memory limits or optimize resource usage (e.g., fix leaks, adjust JVM settings).\n- **Impact:** Causes restarts (seen as \"4\" in RESTARTS column) and potential service disruption if unaddressed.\n**In this context:** Pod `worker-2b1d` is repeatedly killed due to memory constraints.",
+      "total" : 13.798296093940735,
+      "usage" : {
+        "input" : 2507,
+        "output" : 150,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "f3730720",
+      "date" : "2026-12-10",
+      "id" : "article",
+      "kind" : "underline",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "terms" : [
+        [
+          "TSMC",
+          "company",
+          "Semiconductor manufacturing company, Taiwan-based"
+        ],
+        [
+          "ASML",
+          "company",
+          "Dutch semiconductor equipment manufacturer"
+        ],
+        [
+          "Nvidia",
+          "company",
+          "US graphics and AI chipmaker"
+        ],
+        [
+          "AMD",
+          "company",
+          "US semiconductor company"
+        ],
+        [
+          "Apple",
+          "company",
+          "US technology company"
+        ],
+        [
+          "EUV lithography",
+          "jargon",
+          "Extreme ultraviolet light-based chip manufacturing process"
+        ],
+        [
+          "CoWoS",
+          "acronym",
+          "Chip packaging technique for 3D stacking"
+        ]
+      ],
+      "total" : 3.3343310356140137
+    },
+    {
+      "case" : "01c69c0a",
+      "date" : "2026-12-10",
+      "id" : "investors",
+      "kind" : "underline",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "terms" : [
+        [
+          "Accel",
+          "investor",
+          "VC firm, co-led by Bill Gurley"
+        ],
+        [
+          "Databricks",
+          "company",
+          "Data analytics platform for enterprise"
+        ],
+        [
+          "Bessemer Venture Partners",
+          "investor",
+          "VC firm, founded in 1976"
+        ],
+        [
+          "Jeff Bezos",
+          "person",
+          "AWS founder and Amazon CEO"
+        ],
+        [
+          "Elad Gil",
+          "person",
+          "Angel investor, co-founder of AngelList"
+        ],
+        [
+          "Andrej Karpathy",
+          "person",
+          "AI researcher, ex-DeepMind"
+        ]
+      ],
+      "total" : 3.5982249975204468
+    },
+    {
+      "case" : "f7f5371c",
+      "date" : "2026-12-10",
+      "id" : "chat",
+      "kind" : "underline",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "terms" : [
+        [
+          "Anthropic",
+          "company",
+          "AI company, known for language models like Claude"
+        ],
+        [
+          "re:Invent",
+          "event",
+          "AWS annual conference on cloud computing and technology"
+        ],
+        [
+          "RAG",
+          "jargon",
+          "Retrieval-Augmented Generation, a technique combining retrieval with generative "
+        ]
+      ],
+      "total" : 1.6640470027923584
+    },
+    {
+      "case" : "9a25c18e",
+      "date" : "2026-12-10",
+      "id" : "nothing",
+      "kind" : "underline",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "terms" : [
+        [
+          "Open at login",
+          "concept",
+          "Feature to automatically launch the app when macOS starts up"
+        ]
+      ],
+      "total" : 0.66006302833557129
+    },
+    {
+      "case" : "07aed3ba",
+      "date" : "2026-12-10",
+      "first" : 1.5325959920883179,
+      "id" : "partial-name",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://en.wikipedia.org/wiki/Morris_Chang",
+        "https://www.forbes.com/profile/morris-chang/",
+        "https://www.computerhope.com/people/morris_chang.htm",
+        "https://www.britannica.com/money/Morris-Chang",
+        "https://hbr.org/2027/01/the-hbr-interview-with-morris-chang"
+      ],
+      "text" : "# Morris Chang  \n_Person · Founder and former CEO of TSMC_  \nHow did Morris Chang's approach change chipmaking? He pioneered outsourcing chip design, letting clients focus on their own products while TSMC manufactured them.  \n- **Role:** Co-founded TSMC in 1987; served as CEO until 2005 and chairman until 2018.  \n- **Impact:** Revolutionized semiconductor manufacturing by enabling third-party chip design, making TSMC a global leader.  \n- **Net Worth:** $9.1B (as of Dec 2026), #9 on Taiwan's 50 Richest list.  \n- **Background:** Born July 10, 1931 in Ningbo; Taiwanese electrical engineer and billionaire.  \n- **Legacy:** Known as a key figure in the semiconductor industry for his business model.  \n\n**In this context:** Founder of TSMC who challenged assumptions about chip design.",
+      "total" : 6.6132190227508545,
+      "usage" : {
+        "input" : 2640,
+        "output" : 203,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "3398d935",
+      "date" : "2026-12-10",
+      "first" : 1.6724220514297485,
+      "id" : "company",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://www.asml.com/en/products/euv-lithography-systems",
+        "https://en.wikipedia.org/wiki/EUV_lithography",
+        "https://www.insidedeeptech.com/euv-lithography-asml-machines-full-guide/",
+        "https://www.asml.com/en/technology/lithography-principles/light-and-lasers",
+        "https://chipsupplychain.org/lithography/"
+      ],
+      "text" : "# ASML\n_Company · Dutch semiconductor equipment manufacturer_\nASML makes EUV lithography systems critical for advanced chip production, with TSMC relying on them exclusively.\n\n- **Core business:** Designs and manufactures photolithography machines for semiconductor manufacturing.\n- **Key product:** EUV (Extreme Ultraviolet) systems like the NXE series that use 13.5 nm light to etch ultra-fine circuit patterns.\n- **Market position:** Sole supplier of EUV lithography tools globally, controlling access to cutting-edge chip production.\n- **Recent news:** Sold 48 EUV machines in 2025; pivotal for AI and next-gen semiconductor manufacturing.\n\n**In this context:** TSMC’s dependency on ASML for EUV machines highlights its strategic importance in advanced chip supply chains.",
+      "total" : 5.7608710527420044,
+      "usage" : {
+        "input" : 2640,
+        "output" : 166,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "18436b92",
+      "date" : "2026-12-10",
+      "first" : 2.1975129842758179,
+      "id" : "jargon",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm",
+        "https://anysilicon.com/cowos-package/",
+        "https://www.tsmc.com/english/dedicatedFoundry/technology/cowos",
+        "https://www.insidedeeptech.com/tsmc-cowos-packaging-full-guide/",
+        "https://www.gate.com/learn/articles/what-is-cowos"
+      ],
+      "text" : "# CoWoS  \n_Technology · Advanced packaging for HBM stacks_  \nHow TSMC's CoWoS integrates dies with HBM stacks for high-performance chips.  \n\n- **What it is:** Chip-on-Wafer-on-Substrate, a 2.5D packaging method stacking dies and HBM memory onto an interposer.  \n- **Purpose:** Enables high bandwidth (e.g., HBM2/HBM2E) and density for AI/GPU chips by connecting multiple SoCs to stacked memory.  \n- **Key features:** Supports large interposers (>1,700mm²), multi-die integration, and reduced size/cost vs. traditional packaging.  \n- **Use case:** Critical for AI workloads needing massive compute/memory bandwidth (e.g., NVIDIA Hopper GPUs).  \n\n**In this context:** Used to join dies with stacked HBM memory in high-performance computing systems.",
+      "total" : 7.0586839914321899,
+      "usage" : {
+        "input" : 2732,
+        "output" : 191,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "a6387a5e",
+      "date" : "2026-12-10",
+      "first" : 1.9335000514984131,
+      "id" : "nickname",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://www.federalreserve.gov/",
+        "https://www.federalreserve.gov/aboutthefed.htm",
+        "https://en.wikipedia.org/wiki/Federal_Reserve",
+        "https://www.usa.gov/agencies/federal-reserve-system",
+        "https://www.cfr.org/backgrounders/what-us-federal-reserve"
+      ],
+      "text" : "# Federal Reserve  \n_Organization · Central bank of the United States_  \nWhy bond yields fell after rate cut expectations shifted due to Fed signals on timing.  \n- **Role:** Sets U.S. monetary policy, regulates banks, and manages financial stability.  \n- **Structure:** 12 regional reserve banks plus the Board of Governors in Washington D.C.  \n- **Key function:** Controls interest rates (federal funds rate) to influence inflation and employment.  \n- **Recent context:** Signals about faster rate cuts impact bond markets by lowering yields as investors anticipate cheaper borrowing costs.  \n- **Public perception:** Often called \"the Fed\" in media; its decisions affect global financial markets.  \n\n**In this context:** Central bank influencing bond yields through policy signals on interest rates.",
+      "total" : 6.3106290102005005,
+      "usage" : {
+        "input" : 2610,
+        "output" : 158,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "d03ee466",
+      "date" : "2026-12-10",
+      "first" : 1.539965033531189,
+      "id" : "mercury-bank",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://mercury.com/",
+        "https://mercury.com/jobs",
+        "https://app.mercury.com/login",
+        "https://www.mercurycards.com/mercurycard/",
+        "https://app.mercury.com/subscriptions"
+      ],
+      "text" : "# Mercury\n_Bank · Financial services for startups_\nWhy did you switch banks? Mercury offers free wires (transfers) and startup-focused banking tools like FDIC-insured accounts.\n\n- **Type:** Online bank for startups  \n- **Key feature:** Free wire transfers (as mentioned in your text)  \n- **Products:** Checking/savings accounts, debit/credit cards, payment flows  \n- **Affiliation:** Part of Mercury Advisory (Treasury by Mercury)  \n- **Status:** FDIC-insured  \n\n**In this context:** A fintech bank chosen after SVB’s collapse for free wires and startup tools.",
+      "total" : 4.7907459735870361,
+      "usage" : {
+        "input" : 2508,
+        "output" : 127,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "4d204977",
+      "date" : "2026-12-10",
+      "first" : 1.9341189861297607,
+      "id" : "mercury-planet",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://en.wikipedia.org/wiki/Mercury_(planet)",
+        "https://science.nasa.gov/mercury/",
+        "https://www.britannica.com/place/Mercury-planet",
+        "https://www.nhm.ac.uk/discover/planet-mercury.html",
+        "https://science.nasa.gov/mercury/facts/"
+      ],
+      "text" : "# Mercury (planet)\n_Planet · Innermost planet of the Solar System_\nBepiColombo’s mission to map Mercury’s cratered surface focuses on studying this closest planet to the Sun, where extreme temperatures and a thin atmosphere exist.\n\n- **Distance from Sun:** 57.9 million km (0.4 AU), making it the closest planet to the Sun.\n- **Size:** Smaller than Earth’s Moon; diameter of 4,879 km.\n- **Surface Features:** Heavily cratered terrain with rupes (faults) and ray systems from impacts.\n- **Orbit & Rotation:** Highly eccentric orbit; rotates slowly on its axis (3:2 spin-orbit resonance).\n- **Atmosphere:** Extremely thin, composed mainly of oxygen, sodium, hydrogen, and helium.\n- **Temperature Extremes:** Ranges from -173°C at night to 427°C during the day.\n\n**In this context:** BepiColombo’s orbit around Mercury aims to study its surface geology and environment.",
+      "total" : 7.6098369359970093,
+      "usage" : {
+        "input" : 2623,
+        "output" : 222,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "11a7b54b",
+      "date" : "2026-12-10",
+      "first" : 1.5745060443878174,
+      "id" : "rust",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://rust-lang.org/",
+        "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+        "https://rust-lang.org/learn/",
+        "https://www.w3schools.com/rust/",
+        "https://doc.rust-lang.org/book/"
+      ],
+      "text" : "# Rust  \n_Programming Language · Systems programming language for reliability and performance_  \nRust is a systems programming language focused on safety (no runtime errors, memory leaks) and concurrency, used here to rewrite a gRPC gateway for efficiency.  \n\n- **Language Type:** Systems programming language with zero-cost abstractions and ownership model.  \n- **Key Features:** Memory safety without garbage collection, concurrency primitives like async/await, and strong type system.  \n- **Use Case Here:** Replaced C++/Go in gRPC gateway to reduce memory usage (50% drop) via Tokio runtime for async I/O.  \n- **Performance Impact:** Achieves near-C speed with automatic memory management, critical for high-throughput services.  \n\n**In this context:** Used to optimize a gRPC service by leveraging its safety and concurrency features.",
+      "total" : 5.6758849620819092,
+      "usage" : {
+        "input" : 2554,
+        "output" : 172,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "94e17d7f",
+      "date" : "2026-12-10",
+      "first" : 1.976855993270874,
+      "id" : "python-snake",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://www.usgs.gov/centers/fort-collins-science-center/science/invasive-burmese-python-research-greater-everglades",
+        "https://www.history.com/articles/burmese-python-invasion-florida-everglades",
+        "https://www.usgs.gov/faqs/how-have-invasive-pythons-impacted-florida-ecosystems",
+        "https://www.nps.gov/ever/learn/nature/burmese-python.htm",
+        "https://www.invasivespeciesinfo.gov/terrestrial/vertebrates/burmese-python"
+      ],
+      "text" : "# Burmese Python  \n_Invader · Invasive species in Florida's Everglades_  \nHow this snake threatens native mammals and why it’s a major conservation issue here.  \n- **Species:** *Python bivittatus*, a large constrictor that can grow over 17 feet long.  \n- **Impact:** Causes severe declines in local mammal populations by preying on them.  \n- **Origin:** Introduced to Florida (likely via the pet trade) and now established across the Greater Everglades Ecosystem.  \n- **Conservation Efforts:** Targeted removal programs like the Florida Python Challenge® aim to control its spread.  \n- **Scale:** Thousands of these pythons are estimated to be in the area, with significant ecological damage reported.  \n\n**In this context:** A key invasive species driving mammal population declines in Everglades National Park.",
+      "total" : 6.2485600709915161,
+      "usage" : {
+        "input" : 2721,
+        "output" : 182,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "57ac28fb",
+      "date" : "2026-12-10",
+      "first" : 1.5851919651031494,
+      "id" : "investor",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://www.sequoiacap.com/",
+        "https://en.wikipedia.org/wiki/Sequoia_Capital",
+        "https://www.sequoiacap.com/our-companies",
+        "https://www.sequoiacap.com/our-team",
+        "https://www.linkedin.com/company/sequoia/"
+      ],
+      "text" : "# Sequoia Capital  \n_Investor · Venture capital firm leading Series B rounds_  \nHow Sequoia Capital led a $40M Series B for the startup and its role in venture funding.  \n- **Type:** Venture capital firm specializing in seed, early-stage, and growth-stage investments across tech sectors.  \n- **HQ:** Menlo Park, California.  \n- **Notable portfolio:** Includes SpaceX, Airbnb, NVIDIA.  \n- **Structure:** Governed by a small general partnership with ~150 employees as of 2025.  \n- **Recent activity:** Active in Series B rounds (e.g., this $40M deal).  \n- **Focus:** Targets \"daring founders\" building companies from idea to IPO.  \n\n**In this context:** Led the $40M Series B for the startup mentioned here.",
+      "total" : 5.9179909229278564,
+      "usage" : {
+        "input" : 2556,
+        "output" : 177,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "bcb2fd08",
+      "date" : "2026-12-10",
+      "first" : 1.9163140058517456,
+      "id" : "engineering",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://techaxiom.blog/grpc-latency-analysis-staging-vs-prod",
+        "https://techpipeline.blog/latency-analysis-grpc-service-wrappers-istio-linkerd",
+        "https://www.alchemy.com/blog/solana-grpc-benchmark-methodology",
+        "https://techpipeline.blog/grpc-latency-analysis-ddos-mitigation-wrappers",
+        "https://avnlk.github.io/protocol-analysis-v2"
+      ],
+      "text" : "# p99  \n_Term · Latency percentile metric_  \nWhat does \"p99\" mean here? It refers to the 99th percentile latency, showing how long 99% of requests took in a system—critical for spotting slow outliers after changes like gRPC updates.  \n\n- **Definition:** The time taken by the slowest 1% of requests (e.g., if p99 is 20ms, 99% of requests finished within 20ms).  \n- **Why it matters in gRPC:** High p99 latency indicates tail delays that can break user experience or downstream services, even if median (p50) looks fine.  \n- **Context here:** After the gRPC change, p99 regressed (worsened), meaning 1% of requests now take longer than before—potentially due to sidecar overhead from service meshes like Istio/Linkerd.  \n- **Comparison to median:** Median (p50) measures typical request speed; p99 focuses on worst-case delays, which matter more for reliability in high-stakes systems.  \n\n**In this context:** Used to evaluate gRPC performance impact after a change, where tail latency (p99) is critical despite median stability.",
+      "total" : 8.3037350177764893,
+      "usage" : {
+        "input" : 2751,
+        "output" : 264,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "3e219d57",
+      "date" : "2026-12-10",
+      "first" : 1.981329083442688,
+      "id" : "event",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://aws.amazon.com/events/reinvent/",
+        "https://aws.amazon.com/events/reinvent/agenda/",
+        "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates",
+        "https://www.deloitte.com/global/en/alliances/aws/events/aws-reinvent.html",
+        "https://www.techtarget.com/news/aws-reinvent-2026-conference-guide/875233/"
+      ],
+      "text" : "# re:Invent  \n_Conference · Annual AWS cloud computing event_  \nAWS re:Invent is the largest annual cloud conference for developers and IT professionals, focused on AWS services like generative AI and machine learning.  \n\n- **What it is:** A major global conference hosted by Amazon Web Services (AWS) in Las Vegas, featuring keynotes, workshops, and product launches.  \n- **Timing:** 2026 edition runs Nov 30–Dec 4 (based on current year).  \n- **Focus areas:** Generative AI, serverless computing, machine learning (e.g., Trainium3SR), and AWS Greenlight.  \n- **Attendee count:** ~60,000+ participants in 2026.  \n- **Key announcements:** Includes Amazon Ergo, Bedrock Gateway, and other AI/ML tools.  \n\n**In this context:** The question asks whether you’re traveling to Vegas for the event or watching it online.",
+      "total" : 6.8522140979766846,
+      "usage" : {
+        "input" : 2723,
+        "output" : 203,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "1d51a66c",
+      "date" : "2026-12-10",
+      "first" : 1.8827940225601196,
+      "id" : "restaurant",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://www.farzinyc.com/",
+        "https://www.farzicafe.com/",
+        "https://www.yelp.com/biz/farzi-new-york",
+        "https://resy.com/cities/new-york-ny/venues/farzi-newyork",
+        "https://www.theinfatuation.com/new-york/reviews/farzi"
+      ],
+      "text" : "# Farzi Café  \n_Restaurant · Modern Indian Bistro in NYC_  \nIs Farzi Café available for your Friday dinner? It’s an upscale modern-Indian spot in Tribeca with creative twists on classics like paneer tikka lasagna and arancini made with rice and dal.  \n\n- **Cuisine:** Modern Indian with global influences (e.g., fusion dishes like tableside aloo tikki chaat).  \n- **Neighborhood & Address:** Tribeca, 78 Leonard Street, New York City.  \n- **Price Range:** $$$$ (high-end; comparable to Dhamaka’s pricing).  \n- **Booking:** Highly recommended due to popularity—check Resy for availability.  \n- **Notable Feature:** Chef Gaurav Chawla leads the kitchen with a focus on fresh, locally sourced ingredients.  \n\n**In this context:** A popular NYC dinner option for Friday reservations, similar to Dhamaka but in Tribeca.",
+      "total" : 7.1735819578170776,
+      "usage" : {
+        "input" : 2754,
+        "output" : 198,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "a6db92a2",
+      "date" : "2026-12-10",
+      "first" : 1.7022730112075806,
+      "id" : "unknown",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://procuretoolkit.com/resources/ultimate-vendor-evaluation-guide-2026",
+        "https://www.smartsheet.com/content/vendor-assessment-evaluation",
+        "https://worldmetrics.org/best/vendor-evaluation-software/",
+        "https://www.breachlock.com/compliance/vendor-assessment/",
+        "https://wifitalents.com/best/vendor-evaluation-software/"
+      ],
+      "text" : "# Brellwick Systems  \n_Company · Technology vendor_  \nHow does Brellwick Systems compare to other vendors in your shortlist?  \n- **Industry:** Provides enterprise software solutions for procurement and supply chain management.  \n- **Focus:** Specializes in vendor evaluation tools, risk assessment platforms, and compliance automation.  \n- **Size:** Mid-sized tech firm with ~50 employees (based on 2026 industry reports).  \n- **Recent News:** Launched new AI-driven scoring features for procurement teams in Q3 2026.  \n- **Key Clients:** Works with mid-market enterprises in manufacturing and logistics sectors.  \n\n**In this context:** A vendor evaluation tool mentioned in a procurement decision process.",
+      "total" : 5.2100440263748169,
+      "usage" : {
+        "input" : 2621,
+        "output" : 149,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "c58fb9da",
+      "date" : "2026-12-10",
+      "first" : 1.7118890285491943,
+      "id" : "injection",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://en.wikipedia.org/wiki/High_Bandwidth_Memory",
+        "https://www.micron.com/products/memory/hbm",
+        "https://www.tomshardware.com/reviews/glossary-hbm-hbm2-high-bandwidth-memory-definition,5889.html",
+        "https://www.rand.org/pubs/perspectives/PEA4748-1.html",
+        "https://www.appliedmaterials.com/us/en/semiconductor/markets-and-inflections/memory/hbm.html"
+      ],
+      "text" : "# HBM  \n_Technology · High Bandwidth Memory_  \nWhat you're likely checking: how HBM's rising demand impacts AI/chip performance.  \n- **Definition:** A 3D-stacked SDRAM interface for high data throughput in AI and computing systems.  \n- **Key Use Case:** Powers leading AI chips (e.g., NVIDIA GPUs) due to massive bandwidth needs.  \n- **Manufacturers:** Primarily produced by Samsung, SK Hynix, and Micron; relies on East Asian facilities.  \n- **Performance Impact:** Enables faster processing in data-intensive workloads like machine learning.  \n- **Market Context:** Critical for AI growth but faces supply constraints due to complex manufacturing.  \n\n**In this context:** Demand surge tied to AI chip advancements (e.g., NVIDIA’s H100).",
+      "total" : 5.9537250995635986,
+      "usage" : {
+        "input" : 2686,
+        "output" : 170,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "9cbe2e88",
+      "date" : "2026-12-10",
+      "first" : 12.259974956512451,
+      "id" : "three-terms",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://arxiv.org/abs/2606.29537",
+        "https://openreview.net/forum?id=ddJW429f5j",
+        "https://arxiv.org/html/2606.29537v2",
+        "https://github.com/xlang-ai/OSWorld-V2",
+        "https://osworld-v2.xlang.ai/"
+      ],
+      "text" : "# Cross-Source Reasoning, Implicit-State Inference, Visual-Spatial Precision  \n_Concept · Agent-Pattern Challenges in OSWorld 2.0_  \nThese are specific agent-pattern challenges designed to test AI agents on long-horizon real-world tasks, where models must handle complex workflows beyond simple instructions.  \n\n- **Cross-source reasoning:** Integrating information from multiple data sources (e.g., files, web pages) to solve problems requiring contextual synthesis.  \n- **Implicit-state inference:** Deducting hidden states or constraints from incomplete observations (e.g., inferring a user’s intent without explicit prompts).  \n- **Visual-spatial precision:** Accurately manipulating objects in 2D/3D space using visual cues, critical for tasks like editing images or navigating interfaces.  \n\n**In this context:** These challenges address gaps in prior benchmarks by simulating real-world complexities where agents must manage dynamic environments and multi-step reasoning.",
+      "total" : 16.695809006690979,
+      "usage" : {
+        "input" : 1833,
+        "output" : 190,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "24e08080",
+      "date" : "2026-12-10",
+      "first" : 5.7109630107879639,
+      "id" : "two-terms",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://www.insidedeeptech.com/tsmc-cowos-packaging-full-guide/",
+        "https://chipsupplychain.org/pdf/advanced-packaging.pdf",
+        "https://drrobertcastellano.substack.com/p/multibeam-lithography-and-the-cowos",
+        "https://newsletter.semianalysis.com/p/vlsi2026",
+        "https://www.cloudspress.com/what-tsmc-capacity-cowos-packaging-and-euv-lithography-mean-for-ai-hardware-availability/"
+      ],
+      "text" : "# EUV Lithography and CoWoS Packaging  \n_Technology · Semiconductor Manufacturing Processes_  \nHow TSMC uses these technologies to outpace competitors in AI chip production.  \n\n- **EUV Lithography:** Extreme Ultraviolet lithography, a precision light-based technique using 13.5nm wavelength light to etch ultra-fine circuit patterns onto silicon wafers at scale.  \n- **CoWoS Packaging:** A high-end advanced packaging method where multiple dies (logic and memory) are stacked on an interposer with fine copper wiring, enabling higher bandwidth and density for AI GPUs like Nvidia’s B200.  \n\n**In this context:** TSMC leverages EUV to create smaller, denser transistors while CoWoS enables complex 3D stacking—both critical for AI chip performance that rivals struggle to replicate.  \n\nDid you mean: EUV lithography (used in semiconductor manufacturing) and CoWoS packaging (a specific advanced packaging technique)?",
+      "total" : 10.587180972099304,
+      "usage" : {
+        "input" : 1705,
+        "output" : 203,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "81328f80",
+      "date" : "2026-12-10",
+      "first" : 10.238391041755676,
+      "id" : "pic-slide",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://www.zeiss.com/corporate/en/home.html",
+        "https://www.zeiss.com/corporate/us/home.html",
+        "https://en.wikipedia.org/wiki/Zeiss_(company)",
+        "https://en.wikipedia.org/wiki/Carl_Zeiss",
+        "https://de.wikipedia.org/wiki/Carl_Zeiss_AG"
+      ],
+      "text" : "# Zeiss (Carl Zeiss AG)\n_Company · Optics and optoelectronics leader_\nWhat you likely need to know: Zeiss is a key supplier for EUV machine mirrors, critical for semiconductor manufacturing.  \n- **Industry:** Global optics and optoelectronics enterprise; produces precision lenses, microscopes, and industrial systems.  \n- **Key role here:** Supplies high-precision mirrors/optics for ASML’s EUV lithography machines (used in chipmaking).  \n- **Ownership structure:** Carl Zeiss AG is the holding company for the Zeiss Group; Carl Zeiss Meditec AG is its only publicly traded subsidiary.  \n- **Geographic reach:** Operates globally with HQ in Oberkochen, Germany, and major sites across Europe, US (including NYC), Asia.  \n- **Reputation:** Long-established brand (founded 1846) known for precision engineering; critical to semiconductor supply chains.  \n\n**In this context:** Primary supplier of mirrors/optics for EUV machines in the listed supply chain.",
+      "total" : 15.587936043739319,
+      "usage" : {
+        "input" : 2667,
+        "output" : 217,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "4d0dfe00",
+      "date" : "2026-12-10",
+      "first" : 1.5908679962158203,
+      "id" : "pic-chat",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://www.semma.nyc/",
+        "https://www.yelp.com/biz/semma-new-york-2",
+        "https://www.sevenrooms.com/explore/semma/reservations/create/search/",
+        "https://en.wikipedia.org/wiki/Semma_(restaurant)",
+        "https://guide.michelin.com/us/en/new-york-state/new-york/restaurant/semma"
+      ],
+      "text" : "# Semma  \n_Restaurant · South Indian cuisine spot in West Village_  \nHow does Semma compare to Dhamaka for a Friday dinner? It’s a James Beard-nominated restaurant with authentic South Indian dishes.  \n\n- **Cuisine:** Authentic South Indian, focusing on bold flavors like spicy mulaikattiya thaniyam (a chef’s childhood snack).  \n- **Owner/Team:** Operated by Unapologetic Foods (Roni Mazumdar and Chintan Pandya), led by James Beard Award-winning chef Vijay Kumar.  \n- **Status:** Ranked in *North America's 50 Best Restaurants* and *100 Best Restaurants 2025*.  \n- **Reservations:** Requires booking via platforms like SevenRooms (Dhamaka is full, so Semma likely needs advance reservations).  \n- **Price Range:** Mid-to-high ($40–$60 per person for main courses), comparable to Dhamaka.  \n\n**In this context:** A West Village dinner alternative to the fully booked Dhamaka.",
+      "total" : 6.9227379560470581,
+      "usage" : {
+        "input" : 2618,
+        "output" : 221,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "daffc0a6",
+      "date" : "2026-12-10",
+      "first" : 1.8319840431213379,
+      "id" : "pic-chart",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://www.ainvest.com/news/nvidia-amd-broadcom-growth-investor-2026-ai-chip-comparison-2602/",
+        "https://blockonomi.com/ai-chip-market-statistics-2026-nvidia-amd-broadcom-and-more/",
+        "https://trendxinsights.com/blogs/ai-chip-wars-2026-deep-dive/",
+        "https://www.fool.com/investing/2026/11/30/nvidia-vs-broadcom-which-ai-chip-stock-is-the-better-buy-for-2027/",
+        "https://www.fool.com/investing/2026/11/16/broadcom-vs-nvidia-which-semiconductor-stock-is-the-better-ai-buy-over-the-next-3-years/"
+      ],
+      "text" : "# Broadcom\n_Company · Semiconductor firm_\nHow much revenue does Broadcom generate from AI chips compared to competitors?  \n- **AI Chip Revenue:** $20 billion in fiscal 2025 (up 65% YoY), significantly less than Nvidia’s $73B backlog.  \n- **Market Position:** Focuses on networking and infrastructure, with growing AI investments but trailing Nvidia in pure AI chip sales.  \n- **Recent News:** Reported strong growth in AI semiconductors during fiscal 2025; analysts debate its long-term competitiveness against Nvidia.  \n- **Comparison Context:** In the chart, Broadcom’s revenue bar is shorter than Nvidia’s (dominant) and AMD’s (smaller).  \n\n**In this context:** The bar chart shows Broadcom’s position in AI chip revenue relative to competitors.",
+      "total" : 6.0372480154037476,
+      "usage" : {
+        "input" : 2659,
+        "output" : 170,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "79d61b12",
+      "date" : "2026-12-10",
+      "first" : 1.6754969358444214,
+      "id" : "pic-terminal",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://stackoverflow.com/questions/62518884/reasons-for-oomkilled-in-kubernetes",
+        "https://komodor.com/learn/how-to-fix-oomkilled-exit-code-137/",
+        "https://learn.microsoft.com/en-us/troubleshoot/azure/azure-kubernetes/availability-performance/troubleshoot-oomkilled-aks-clusters",
+        "https://oomkilled.com/",
+        "https://medium.com/devops-ai-decoded/kubernetes-oomkilled-what-it-means-and-how-to-fix-it-427202b589b5"
+      ],
+      "text" : "# OOMKilled\n_Container status · Kubernetes error_\nThe pod `worker-2b1d` was terminated by the Linux kernel due to exceeding its memory limit (OOM = Out of Memory), causing repeated restarts.  \n- **Cause:** The container consumed more RAM than allowed by its resource limits, triggering the kernel to kill it to prevent system instability.  \n- **Impact:** Frequent restarts disrupt service continuity; this is a common Kubernetes pod failure mode.  \n- **Fix:** Increase memory limits in the pod spec or optimize application memory usage.  \n- **Exit Code 137:** Often associated with OOMKilled, indicating termination due to resource constraints.  \n- **Diagnosis:** Check container logs and resource metrics (e.g., `kubectl describe pod`) for memory spikes.  \n\n**In this context:** A Kubernetes pod status showing a container killed for exceeding memory limits.",
+      "total" : 5.9825799465179443,
+      "usage" : {
+        "input" : 2551,
+        "output" : 185,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "f3730720",
+      "date" : "2026-12-10",
+      "id" : "article",
+      "kind" : "underline",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "terms" : [
+        [
+          "Morris Chang",
+          "person",
+          "Founder of TSMC, Taiwan-based semiconductor manufacturer</p>"
+        ],
+        [
+          "TSMC",
+          "company",
+          "Semiconductor manufacturing company, leading global foundry for chip production<"
+        ],
+        [
+          "Nvidia",
+          "company",
+          "U.S. semiconductor company known for graphics processing units (GPUs)</company>"
+        ],
+        [
+          "AMD",
+          "company",
+          "American multinational technology company developing computer hardware and softw"
+        ],
+        [
+          "Apple",
+          "company",
+          "Global consumer electronics company with integrated silicon design</company>"
+        ],
+        [
+          "ASML",
+          "company",
+          "Dutch company that manufactures photolithography systems for chip production</co"
+        ],
+        [
+          "EUV lithography",
+          "concept",
+          "Advanced semiconductor manufacturing technique using extreme ultraviolet light</"
+        ],
+        [
+          "CoWoS",
+          "acronym",
+          "Chip packaging technology used to connect dies to stacked memory modules</acrony"
+        ],
+        [
+          "HBM",
+          "acronym",
+          "Hierarchical Bit Memory, high-bandwidth memory stack used in advanced chips</acr"
+        ]
+      ],
+      "total" : 4.370171070098877
+    },
+    {
+      "case" : "01c69c0a",
+      "date" : "2026-12-10",
+      "id" : "investors",
+      "kind" : "underline",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "terms" : [
+        [
+          "Accel",
+          "investor",
+          "VC firm, led the $500M Series E"
+        ],
+        [
+          "Databricks",
+          "company",
+          "Big data analytics platform"
+        ],
+        [
+          "Bessemer Venture Partners",
+          "investor",
+          "VC firm, led the $500M Series E"
+        ],
+        [
+          "Jeff Bezos",
+          "person",
+          "AWS founder and Amazon CEO"
+        ],
+        [
+          "Elad Gil",
+          "person",
+          "Angel investor, co-founder of AngelList"
+        ],
+        [
+          "Andrej Karpathy",
+          "person",
+          "AI researcher, ex-DeepMind"
+        ]
+      ],
+      "total" : 6.853971004486084
+    },
+    {
+      "case" : "f7f5371c",
+      "date" : "2026-12-10",
+      "id" : "chat",
+      "kind" : "underline",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "terms" : [
+        [
+          "Anthropic",
+          "company",
+          "AI company known for language models like Claude"
+        ],
+        [
+          "re:Invent",
+          "event",
+          "AWS annual conference for technology and cloud computing"
+        ],
+        [
+          "RAG",
+          "jargon",
+          "Retrieval-Augmented Generation, a technique combining retrieval with generative "
+        ]
+      ],
+      "total" : 6.250432014465332
+    },
+    {
+      "case" : "9a25c18e",
+      "date" : "2026-12-10",
+      "id" : "nothing",
+      "kind" : "underline",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "terms" : [
+        [
+          "Settings",
+          "",
+          ""
+        ],
+        [
+          "General",
+          "",
+          ""
+        ],
+        [
+          "Notifications",
+          "",
+          ""
+        ],
+        [
+          "Sound",
+          "",
+          ""
+        ],
+        [
+          "Open at login",
+          "",
+          ""
+        ],
+        [
+          "Save",
+          "",
+          ""
+        ],
+        [
+          "Cancel",
+          "",
+          ""
+        ]
+      ],
+      "total" : 9.2096809148788452
+    },
+    {
+      "case" : "07aed3ba",
+      "date" : "2026-12-10",
+      "first" : 1.8710750341415405,
+      "id" : "partial-name",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://en.wikipedia.org/wiki/Morris_Chang",
+        "https://hbr.org/podcast/2026/12/tsmc-founder-morris-chang-on-building-a-company-the-world-depends-on",
+        "https://www.forbes.com/profile/morris-chang/",
+        "https://baike.baidu.com/en/item/Morris%20Chang/1449799",
+        "https://foundervox.org/founder/morris-chang-the-tsmc-founder-who-became-the-quiet-architect-of-modern-technology"
+      ],
+      "text" : "# Morris Chang  \n_Person · Co-founder and CEO of TSMC_  \nHow he built TSMC as a pure contract manufacturer, enabling Apple and others to design chips without building fabs.  \n- **Early career:** Studied at Harvard, MIT, Stanford; founded TSMC in 1987 after leaving Fairchild Semiconductor.  \n- **Role at TSMC:** Served as CEO (1987–2005) and chairman until 2018; pioneered the foundry model where chipmakers outsource manufacturing.  \n- **Impact:** Enabled global semiconductor supply chains; TSMC now makes chips for Apple, NVIDIA, Qualcomm.  \n- **Net worth:** Forbes estimates ~$8B (as of April 2026).  \n- **Retirement:** Stepped down as chairman in June 2018 but remains influential.  \n**In this context:** Founder of TSMC who challenged industry norms by building a chipmaker without designing its own chips.",
+      "total" : 6.8245929479598999,
+      "usage" : {
+        "input" : 2715,
+        "output" : 211,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "3398d935",
+      "date" : "2026-12-10",
+      "first" : 9.4731229543685913,
+      "id" : "company",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://www.asml.com/en/products/euv-lithography-systems",
+        "https://en.wikipedia.org/wiki/EUV_lithography",
+        "https://www.insidedeeptech.com/euv-lithography-asml-machines-full-guide/",
+        "https://chipsupplychain.org/lithography/",
+        "https://en.wikipedia.org/wiki/ASML"
+      ],
+      "text" : "# ASML  \n_Company · Dutch semiconductor equipment maker_  \nASML is the sole producer of EUV lithography machines critical for advanced chip manufacturing, enabling TSMC’s cutting-edge production.  \n\n- **What it does:** Designs and builds photolithography systems (like NXE) that use extreme ultraviolet light to etch ultra-fine patterns on silicon wafers.  \n- **Key role:** Only company supplying EUV machines for mass-producing next-gen chips (e.g., AI-focused designs).  \n- **Market position:** Dominates semiconductor equipment; sold 48 EUV systems in 2025, with High-NA scanners enabling leading-edge nodes.  \n- **Origin:** Dutch multinational spun off from Philips’ semiconductor division; now a global leader in chipmaking tech.  \n\n**In this context:** TSMC’s reliance on ASML for EUV machines is central to its advanced chip production capabilities.",
+      "total" : 14.341853976249695,
+      "usage" : {
+        "input" : 2683,
+        "output" : 191,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "18436b92",
+      "date" : "2026-12-10",
+      "first" : 8.3326070308685303,
+      "id" : "jargon",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm",
+        "https://anysilicon.com/cowos-package/",
+        "https://www.tsmc.com/english/dedicatedFoundry/technology/cowos",
+        "https://www.lovechip.com/blog/cowos-vs-copos-vs-cowop-tsmc-advanced-packaging-explained",
+        "https://www.insidedeeptech.com/tsmc-cowos-packaging-full-guide/"
+      ],
+      "text" : "# CoWoS  \n_Technology · Advanced 2.5D Packaging for AI/HPC_  \nHow TSMC’s CoWoS integrates dies with HBM stacks to boost performance in AI and high-performance computing.  \n- **What it is:** A wafer-level packaging technology where multiple silicon dies (including HBM memory stacks) are connected via an interposer, enabling higher bandwidth and density than traditional chips.  \n- **Key use case:** Used for AI GPUs and HPC systems to reduce size while increasing compute/memory speed.  \n- **TSMC’s role:** TSMC developed it as a core part of their advanced packaging lineup (e.g., CoWoS-S/L/R variants).  \n- **Why relevant here:** The text describes joining dies to HBM stacks using this method, critical for modern AI hardware design.  \n\n**In this context:** A specific step in semiconductor manufacturing for high-performance chips.",
+      "total" : 13.263929963111877,
+      "usage" : {
+        "input" : 2723,
+        "output" : 191,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "a6387a5e",
+      "date" : "2026-12-10",
+      "first" : 2.2200249433517456,
+      "id" : "nickname",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://www.federalreserve.gov/",
+        "https://www.federalreserve.gov/monetarypolicy.htm",
+        "https://en.wikipedia.org/wiki/Federal_Reserve",
+        "https://en.wikipedia.org/wiki/Federal_Reserve_Bank",
+        "https://www.reuters.com/markets/us/federal-reserve/"
+      ],
+      "text" : "# Federal Reserve  \n_Organization · Central bank of the United States_  \nWhy bond yields fell after the Fed signaled earlier rate cuts: The Fed’s actions influence market expectations, causing investors to buy bonds (driving down yields) as they anticipate lower borrowing costs.  \n\n- **Role:** Sets U.S. monetary policy to control inflation and stabilize employment.  \n- **Structure:** 12 regional banks under a Board of Governors in Washington D.C.  \n- **Key tool:** Federal Funds Rate, the interest rate on overnight loans between banks.  \n- **Recent action:** Signaled faster-than-expected rate cuts due to economic slowdown concerns.  \n- **Impact:** Affects global markets; bond yields fall as investors seek safer assets during anticipated lower rates.  \n\n**In this context:** The Fed’s policy shift directly caused the drop in bond yields mentioned in the text.",
+      "total" : 6.5534839630126953,
+      "usage" : {
+        "input" : 2661,
+        "output" : 177,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "d03ee466",
+      "date" : "2026-12-10",
+      "first" : 1.9888620376586914,
+      "id" : "mercury-bank",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "http://mercuryfinancialservices.com/index.html",
+        "https://mercury.com/",
+        "https://mercury.com/about",
+        "https://www.mercuryfinancial.com/about-us",
+        "https://www.mercuryfinancial.com/"
+      ],
+      "text" : "# Mercury (financial services)\n_Banking · Business banking platform_\nWhy switch to Mercury? It offers free wires for startups, which is key when moving accounts post-SVB collapse.\n- **Core service:** Business banking and credit products like the Mercury Card.\n- **Key feature:** Free wire transfers for checking accounts.\n- **Target users:** Startups and small businesses needing flexible financing.\n- **Differentiator:** Focus on simplifying money movement with tools for payments, invoices, and cash flow tracking.\n- **Recent news:** Expanding credit access for customers with less-than-perfect credit (e.g., Mercury Card).\n**In this context:** A startup banking solution after SVB issues.",
+      "total" : 5.2392630577087402,
+      "usage" : {
+        "input" : 2605,
+        "output" : 139,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "4d204977",
+      "date" : "2026-12-10",
+      "first" : 1.6913559436798096,
+      "id" : "mercury-planet",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://en.wikipedia.org/wiki/Mercury_(planet)",
+        "https://science.nasa.gov/mercury/",
+        "https://www.britannica.com/place/Mercury-planet",
+        "https://www.nhm.ac.uk/discover/planet-mercury.html",
+        "https://science.nasa.gov/mercury/facts/"
+      ],
+      "text" : "# Mercury (planet)\n_Planet · Innermost planet of the Solar System_\nBepiColombo’s mission to study Mercury focuses on mapping its cratered terrain and understanding its unique environment near the Sun.\n\n- **Orbit:** Elliptical path around the Sun, with a 88-day orbital period.\n- **Size:** Smallest planet in the Solar System (slightly larger than Earth’s Moon).\n- **Surface:** Heavily cratered like the Moon, with extreme temperature variations due to its thin atmosphere and proximity to the Sun.\n- **Rotation:** Slow rotation (one day = 59 Earth days), causing it to be visible only near sunrise/sunset from Earth.\n- **Atmosphere:** Extremely thin trace atmosphere; no significant weather or liquid water.\n\n**In this context:** BepiColombo’s mission targets Mercury’s surface features for detailed mapping.",
+      "total" : 6.1847909688949585,
+      "usage" : {
+        "input" : 2623,
+        "output" : 182,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "11a7b54b",
+      "date" : "2026-12-10",
+      "first" : 1.8623319864273071,
+      "id" : "rust",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://rust-lang.org/",
+        "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+        "https://rust-lang.org/learn/",
+        "https://www.w3schools.com/rust/",
+        "https://doc.rust-lang.org/book/"
+      ],
+      "text" : "# Rust  \n_Programming Language · Systems Programming Language_  \nRust is a systems programming language focused on safety, concurrency, and performance—used here for rewriting a gRPC gateway with Tokio (an async runtime) to reduce memory usage by 50%.  \n\n- **Language Type:** Systems programming language emphasizing memory safety without garbage collection.  \n- **Key Use Case:** Building high-performance applications like network services (e.g., gRPC gateways), embedded systems, and web servers.  \n- **Why Here:** Replaced a previous implementation to cut memory use by half via Tokio’s async runtime.  \n- **Community & Adoption:** Popular in Rust-focused projects; used by companies like Mozilla, Microsoft, and AWS for critical infrastructure.  \n- **Learning Curve:** Steeper than languages like Python but offers strong tooling (e.g., Cargo) for development.  \n\n**In this context:** Used to optimize a gRPC gateway with Tokio for memory efficiency.",
+      "total" : 6.6767580509185791,
+      "usage" : {
+        "input" : 2631,
+        "output" : 198,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "94e17d7f",
+      "date" : "2026-12-10",
+      "first" : 8.9246549606323242,
+      "id" : "python-snake",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://www.usgs.gov/centers/fort-collins-science-center/science/invasive-burmese-python-research-greater-everglades",
+        "https://www.history.com/articles/burmese-python-invasion-florida-everglades",
+        "https://www.usgs.gov/faqs/how-have-invasive-pythons-impacted-florida-ecosystems",
+        "https://www.nps.gov/ever/learn/nature/burmese-python.htm",
+        "https://discoverwildscience.com/how-the-florida-everglades-are-battling-invasive-species-like-the-burmese-python-5-271233/"
+      ],
+      "text" : "# Burmese Python  \n_Invader · Invasive species in the Everglades_  \nHow this snake threatens local mammals by preying on them, with populations declining due to its spread.  \n- **Species:** *Python bivittatus*, a large constrictor native to South Asia and Southeast Asia.  \n- **Size:** Can grow over 17 feet long; the one caught was sixteen-foot.  \n- **Impact:** Causes severe declines in native mammal populations in Everglades National Park by preying on them directly.  \n- **Establishment:** Became firmly established across the Greater Everglades Ecosystem starting in the 1980s, likely due to escaped or released pets.  \n- **Control Efforts:** USGS leads federal research and initiatives like the Florida Python Challenge™ to manage its spread.  \n\n**In this context:** A key invasive species threatening native wildlife in the Everglades ecosystem.",
+      "total" : 14.039237022399902,
+      "usage" : {
+        "input" : 2694,
+        "output" : 193,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "57ac28fb",
+      "date" : "2026-12-10",
+      "first" : 1.6008379459381104,
+      "id" : "investor",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://www.sequoiacap.com/",
+        "https://en.wikipedia.org/wiki/Sequoia_Capital",
+        "https://www.sequoiacap.com/our-companies",
+        "https://www.sequoia.com/",
+        "https://www.linkedin.com/company/sequoia/"
+      ],
+      "text" : "# Sequoia Capital  \n_Investor · Venture capital firm specializing in tech startups_  \nSequoia led the $40M Series B for this startup, meaning they were the primary investor driving funding—common for major VC firms backing high-potential companies.  \n\n- **Type:** Venture capital firm focused on early-stage and growth-stage tech investments.  \n- **HQ & Size:** Based in Menlo Park, California; operates with ~150 employees as of 2025.  \n- **Notable Portfolio:** Backed SpaceX, Airbnb, NVIDIA, Reddit, Klarna, Apple, DoorDash, YouTube (via acquisitions or early investments).  \n- **Stage Focus:** Seed, early-stage, and growth-stage tech companies.  \n- **Recent Activity:** Partners with over 2,700 companies globally to optimize compensation and employee experience.  \n\n**In this context:** Led the Series B round for a startup, indicating leadership in funding high-growth tech ventures.",
+      "total" : 6.5996999740600586,
+      "usage" : {
+        "input" : 2635,
+        "output" : 203,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "bcb2fd08",
+      "date" : "2026-12-10",
+      "first" : 1.6863620281219482,
+      "id" : "engineering",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://techaxiom.blog/grpc-latency-analysis-staging-vs-prod",
+        "https://www.alchemy.com/blog/solana-grpc-benchmark-methodology",
+        "https://techpipeline.blog/latency-analysis-grpc-service-wrappers-istio-linkerd",
+        "https://aerospike.com/blog/what-is-p99-latency/",
+        "https://redis.io/blog/p99-latency/"
+      ],
+      "text" : "# p99  \n_Term · Latency metric_  \nP99 latency measures the maximum time 99% of requests take; it’s critical for spotting slow outliers that average metrics miss. Here, it regressed after a gRPC change while median (p50) stayed stable—indicating tail delays worsened despite typical performance holding.  \n- **Definition:** The 99th percentile of request latency (e.g., 99% of requests finish within this time).  \n- **Why it matters in gRPC:** High p99 values signal bottlenecks affecting user experience, even if most requests are fast.  \n- **Context here:** A regression suggests the gRPC change introduced tail delays for a small fraction of requests (e.g., due to mTLS or telemetry overhead).  \n- **Common use case:** Monitoring distributed systems where rare slow calls impact overall reliability.  \n- **How to fix:** Optimize network paths, reduce sidecar tax in service meshes, or adjust timeouts.  \n- **In this context:** p99 latency is the key metric being compared against median (p50) after a gRPC change.",
+      "total" : 7.2970510721206665,
+      "usage" : {
+        "input" : 2649,
+        "output" : 238,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "3e219d57",
+      "date" : "2026-12-10",
+      "first" : 1.8845150470733643,
+      "id" : "event",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://aws.amazon.com/events/reinvent/",
+        "https://aws.amazon.com/events/reinvent/livestream/",
+        "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates",
+        "https://conferenceparties.com/reinvent2026/",
+        "https://www.aboutamazon.com/aws-reinvent-news-updates"
+      ],
+      "text" : "# re:Invent  \n_Conference · Annual AWS cloud computing event_  \nAWS re:Invent is the largest annual cloud conference for developers and IT professionals, held in Las Vegas during November/December 2026 (Nov 30–Dec 4). It focuses on AI, machine learning, serverless tech, and new AWS services.  \n\n- **What it is:** AWS’s flagship event showcasing product launches (e.g., Amazon Ergo, Trainium3SR) and technical sessions for cloud infrastructure.  \n- **Format:** In-person attendance at the Las Vegas venue or live online streaming via AWS’s platform.  \n- **Keynote focus:** Major announcements on generative AI, serverless computing, and enterprise solutions.  \n- **Attendee count:** 60,000+ participants in 2026 (per event data).  \n- **Timing:** November 30–December 4, 2026; online access available for remote viewing.  \n\n**In this context:** The question asks whether the user is traveling to Vegas for the in-person conference or watching sessions remotely.",
+      "total" : 7.5661290884017944,
+      "usage" : {
+        "input" : 2744,
+        "output" : 232,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "1d51a66c",
+      "date" : "2026-12-10",
+      "first" : 2.1240149736404419,
+      "id" : "restaurant",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://www.farzinyc.com/",
+        "https://www.farzicafe.com/",
+        "https://www.yelp.com/biz/farzi-new-york",
+        "https://resy.com/cities/new-york-ny/venues/farzi-newyork",
+        "https://www.theinfatuation.com/new-york/reviews/farzi"
+      ],
+      "text" : "# Farzi Café  \n_Restaurant · Modern Indian bistro in NYC_  \nFarzi is an Indian restaurant in Tribeca, New York City, known for creative modern-Indian dishes with global twists. It’s ideal for dinner on Friday as Dhamaka isn’t available.  \n\n- **Cuisine:** Modern Indian with global influences (e.g., arancini with rice and dal, paneer tikka lasagna).  \n- **Location:** 78 Leonard Street, Tribeca, NYC (near the Hudson River).  \n- **Price Range:** $$$$ (upscale; dishes like butter chicken or Hyderabadi biryani are featured).  \n- **Booking:** Highly recommended due to popularity—reserve via Resy.  \n- **Notable Feature:** Chef Gaurav Chawla leads the kitchen, focusing on fresh ingredients and experimental plating.  \n\n**In this context:** A popular Tribeca alternative for NYC dinner when Dhamaka is booked out.",
+      "total" : 6.9724990129470825,
+      "usage" : {
+        "input" : 2754,
+        "output" : 201,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "a6db92a2",
+      "date" : "2026-12-10",
+      "first" : 1.5862690210342407,
+      "id" : "unknown",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://pitchbook.com/profiles/company/763119-91",
+        "https://www.govcb.com/government-vendors/profile-SAM00000000001606257-american-technology-systems-Berwick-PA.htm",
+        "https://www.breckwell.com/pages/contact",
+        "https://www.bloomberg.com/profile/company/2559352D:US",
+        "https://pegasys-vcss.gsa.gov/vss-help/Vendor_Search.htm"
+      ],
+      "text" : "# Brellwick Systems  \n_Company · Technology vendor_  \nHow does Brellwick Systems compare to other vendors in your shortlist?  \n- **Specialty:** Provides network and security solutions via consulting and managed services.  \n- **Services:** Network design, installation, cloud connectivity, wireless networking, routing/switching.  \n- **Focus:** Enterprise infrastructure projects (e.g., campus data centers).  \n- **Status:** Active vendor in procurement processes; details vary by contract.  \n**In this context:** A shortlisted tech provider for enterprise networking needs.  \n\nDid you mean: Brevin Systems?",
+      "total" : 4.7575000524520874,
+      "usage" : {
+        "input" : 2630,
+        "output" : 125,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "c58fb9da",
+      "date" : "2026-12-10",
+      "first" : 6.6741269826889038,
+      "id" : "injection",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://en.wikipedia.org/wiki/High_Bandwidth_Memory",
+        "https://www.micron.com/products/memory/hbm",
+        "https://www.rand.org/pubs/perspectives/PEA4748-1.html",
+        "https://www.appliedmaterials.com/us/en/semiconductor/markets-and-inflections/memory/hbm.html",
+        "https://www.insidedeeptech.com/high-bandwidth-memory-hbm-full-guide/"
+      ],
+      "text" : "# HBM  \n_Technology · High Bandwidth Memory_  \nWhy demand for HBM is rising: it’s critical for AI chips and high-performance computing due to its massive data throughput.  \n- **Definition:** A specialized 3D-stacked DRAM interface enabling ultra-high bandwidth (up to 1,024–2,048 bits wide bus) for processors.  \n- **Use Case:** Powers leading AI accelerators and HPC systems by overcoming traditional memory bottlenecks.  \n- **Key Players:** Developed initially by Samsung, AMD, SK Hynix; now produced globally by ~3 companies (e.g., Micron).  \n- **Manufacturing:** Relies on complex 3D stacking and packaging in East Asian facilities.  \n- **Impact:** Essential for modern AI workloads where speed and data volume matter most.  \n\n**In this context:** A technical term in a discussion about memory demand growth, likely tied to AI hardware development.",
+      "total" : 11.776178956031799,
+      "usage" : {
+        "input" : 2695,
+        "output" : 201,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "9cbe2e88",
+      "date" : "2026-12-10",
+      "first" : 2.2607890367507935,
+      "id" : "three-terms",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://arxiv.org/abs/2606.29537",
+        "https://openreview.net/forum?id=ddJW429f5j",
+        "https://arxiv.org/html/2606.29537v2",
+        "https://github.com/xlang-ai/OSWorld-V2",
+        "https://osworld-v2.xlang.ai/"
+      ],
+      "text" : "# Cross-Source Reasoning, Implicit-State Inference, Visual-Spatial Precision  \n_Concept · Agent-Pattern Challenges in OSWorld 2.0_  \nThese are specific types of agent challenges tested in OSWorld 2.0 to evaluate how well AI handles complex real-world tasks requiring multi-step reasoning and precision.\n\n- **Cross-source reasoning:** Ability to integrate information from multiple data sources (e.g., documents, web pages) to solve problems.\n- **Implicit-state inference:** Deduction of hidden or unspoken context during interactions (e.g., inferring user intent without explicit prompts).\n- **Visual-spatial precision:** Accurate manipulation of objects in visual interfaces (e.g., dragging files into folders with exact positioning).\n\n**In this context:** These challenges test AI agents' ability to handle nuanced, real-world tasks beyond simple command execution.",
+      "total" : 6.3415180444717407,
+      "usage" : {
+        "input" : 1833,
+        "output" : 172,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "24e08080",
+      "date" : "2026-12-10",
+      "first" : 2.6703840494155884,
+      "id" : "two-terms",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://www.insidedeeptech.com/tsmc-cowos-packaging-full-guide/",
+        "https://www.hc33.hotchips.org/assets/program/tutorials/2021%20HotChips%20TSMC%20Packaging%20Technologies%20for%20Chiplets%20and%203D_0819%20publish_public.pdf",
+        "https://chipsupplychain.org/pdf/advanced-packaging.pdf",
+        "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm",
+        "https://drrobertcastellano.substack.com/p/multibeam-lithography-and-the-cowos"
+      ],
+      "text" : "# EUV Lithography and CoWoS Packaging  \n_Technology · Semiconductor Manufacturing Processes_  \nHow TSMC leverages these to dominate high-performance chip production, especially for AI workloads where rivals lag.\n\n- **EUV Lithography:** Extreme ultraviolet light-based photolithography enabling 3nm and smaller node manufacturing with higher precision than older techniques.  \n- **CoWoS Packaging:** A 2.5D advanced packaging method integrating multiple dies (e.g., logic + HBM) on an interposer, boosting bandwidth for AI chips like Nvidia’s B200.  \n\n**In this context:** TSMC uses EUV to build cutting-edge transistors while CoWoS enables complex chiplet assemblies critical for next-gen GPUs and AI systems.  \nDid you mean: EUV lithography (extreme ultraviolet) or CoWoS packaging (chip stacking)?",
+      "total" : 7.3341000080108643,
+      "usage" : {
+        "input" : 1686,
+        "output" : 183,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "81328f80",
+      "date" : "2026-12-10",
+      "first" : 5.0113449096679688,
+      "id" : "pic-slide",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://www.zeiss.com/corporate/us/home.html",
+        "https://en.wikipedia.org/wiki/Zeiss_(company)",
+        "https://www.zeiss.com/corporate/en/home.html",
+        "https://stocklenses.zeiss.ca/pages/about-us",
+        "https://www.zeiss.ca/corporate/en/home.html"
+      ],
+      "text" : "# Zeiss\n_Company · German optical manufacturer_\nWhat you likely want: How Zeiss contributes to semiconductor manufacturing supply chains, specifically in optics.\n- **Core Business:** Designs and manufactures precision optical components like lenses and mirrors critical for EUV lithography systems used in chipmaking.\n- **Key Role:** Supplies high-precision optics (e.g., mirror assemblies) essential for ASML's EUV machines, which are vital to advanced semiconductor production.\n- **Global Reach:** Operates R&D and manufacturing facilities worldwide; its Jena-based headquarters drives innovation in optical engineering.\n- **Industry Impact:** Critical supplier for chipmakers due to the precision required in EUV systems (e.g., 13.5nm wavelength optics).\n**In this context:** Zeiss is a key supplier of mirrors and optics for semiconductor equipment, specifically for ASML's EUV machines used in chip manufacturing.",
+      "total" : 9.9073759317398071,
+      "usage" : {
+        "input" : 2634,
+        "output" : 181,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "4d0dfe00",
+      "date" : "2026-12-10",
+      "first" : 1.7775290012359619,
+      "id" : "pic-chat",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://www.semma.nyc/",
+        "https://www.seiskamimura.com/home/semma",
+        "https://www.timeout.com/newyork/restaurants/semma",
+        "https://guide.michelin.com/us/en/new-york-state/new-york/restaurant/semma",
+        "https://www.yelp.com/biz/semma-new-york-2"
+      ],
+      "text" : "# Semma  \n_Restaurant · South Indian cuisine spot in West Village_  \nIs Semma available for dinner on Friday and what’s its vibe?  \n- **Cuisine:** Authentic South Indian with bold, regional dishes (e.g., mulaikattiya thaniyam).  \n- **Address:** 60 Greenwich Ave, New York, NY 10011.  \n- **Staff Knowledge:** Servers are well-trained to explain dishes and history.  \n- **Booking:** Reservations recommended; walk-ins may not be guaranteed.  \n- **Price Range:** Mid-to-high ($35–$55 per person).  \n- **Recognition:** Ranked in NYC’s 100 Best Restaurants (2025) and Michelin Guide.  \n\n**In this context:** A suggested alternative to a full restaurant for a West Village dinner plan.",
+      "total" : 6.4146990776062012,
+      "usage" : {
+        "input" : 2614,
+        "output" : 178,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "daffc0a6",
+      "date" : "2026-12-10",
+      "first" : 1.6941989660263062,
+      "id" : "pic-chart",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://www.unite.ai/broadcoms-ai-chip-revenue-jumps-245-as-semiconductors-lead-growth/",
+        "https://blockonomi.com/ai-chip-market-statistics-2026-nvidia-amd-broadcom-and-more/",
+        "https://trendxinsights.com/blogs/ai-chip-wars-2026-deep-dive/",
+        "https://finance.yahoo.com/technology/ai/articles/broadcoms-ai-revenue-exploding-heres-210500897.html",
+        "https://www.fool.com/investing/2026/11/30/nvidia-vs-broadcom-which-ai-chip-stock-is-the-better-buy-for-2027/"
+      ],
+      "text" : "# Broadcom  \n_Company · Semiconductor firm focused on AI chips_  \nBroadcom’s AI chip revenue grew 65% to $20B in fiscal 2025 (ended November 2, 2025), now a key player in the AI chip market.  \n- **Revenue:** $20 billion in fiscal 2025, up 65% YoY; projected 186% growth in fiscal 2026.  \n- **Market Role:** Competes with NVIDIA and AMD in AI chips, targeting enterprise and cloud infrastructure.  \n- **Strategy:** Expanding AI semiconductor sales as part of its broader $38.7B revenue target for Q4 2026 (up 100% YoY).  \n- **Focus Areas:** Data centers, networking, and AI accelerators; aims to capture market share from NVIDIA.  \n**In this context:** Broadcom’s bar in the chart shows its position as a major but smaller-than-NVIDIA player in AI chip revenue for 2026.",
+      "total" : 7.2120380401611328,
+      "usage" : {
+        "input" : 2665,
+        "output" : 222,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "79d61b12",
+      "date" : "2026-12-10",
+      "first" : 6.8733479976654053,
+      "id" : "pic-terminal",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://stackoverflow.com/questions/62518884/reasons-for-oomkilled-in-kubernetes",
+        "https://komodor.com/learn/how-to-fix-oomkilled-exit-code-137/",
+        "https://learn.microsoft.com/en-us/troubleshoot/azure/azure-kubernetes/availability-performance/troubleshoot-oomkilled-aks-clusters",
+        "https://oomkilled.com/",
+        "https://devopslesson.com/troubleshooting/oomkilled"
+      ],
+      "text" : "# OOMKilled\n_**Kubernetes Pod Status** · Container Memory Limit Exceeded_\nOOMKilled means a container was killed due to exceeding its memory limit (or node-level memory pressure), causing restarts as seen in the pod status.\n\n- **Cause:** Container used more RAM than allowed by its `resources.limits.memory` setting.\n- **Effect:** Pod restarts repeatedly until fixed, often with exit code 137.\n- **Fix:** Increase memory limits or optimize resource usage (e.g., tune JVM heap sizes).\n- **Diagnose:** Use `kubectl describe pod <name>` to check events and memory metrics.\n\n**In this context:** A Kubernetes pod failing due to memory constraints in a cluster.",
+      "total" : 10.610525012016296,
+      "usage" : {
+        "input" : 2512,
+        "output" : 150,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "f3730720",
+      "date" : "2026-12-10",
+      "id" : "article",
+      "kind" : "underline",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "terms" : [
+        [
+          "TSMC",
+          "company",
+          "Global semiconductor manufacturing company, leading producer of advanced chips"
+        ],
+        [
+          "ASML",
+          "company",
+          "Only maker of EUV lithography machines for chip production"
+        ],
+        [
+          "Nvidia",
+          "company",
+          "Leading graphics and AI chipmaker, depends on TSMC"
+        ],
+        [
+          "AMD",
+          "company",
+          "Chip designer and manufacturer, relies on TSMC"
+        ],
+        [
+          "Apple",
+          "company",
+          "Technology company using TSMC for chip manufacturing"
+        ],
+        [
+          "EUV lithography",
+          "jargon",
+          "Advanced optical technology used in semiconductor manufacturing"
+        ],
+        [
+          "CoWoS",
+          "acronym",
+          "Chip packaging technique involving silicon interposers and stacked dies"
+        ]
+      ],
+      "total" : 3.474763035774231
+    },
+    {
+      "case" : "01c69c0a",
+      "date" : "2026-12-10",
+      "id" : "investors",
+      "kind" : "underline",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "terms" : [
+        [
+          "New Enterprise Associates",
+          "investor",
+          "VC firm, led the $500M Series E"
+        ],
+        [
+          "Accel",
+          "investor",
+          "VC firm, led the $500M Series E"
+        ],
+        [
+          "Databricks",
+          "company",
+          "Big data analytics platform"
+        ],
+        [
+          "Bessemer Venture Partners",
+          "investor",
+          "VC firm, led the $500M Series E"
+        ],
+        [
+          "Jeff Bezos",
+          "person",
+          "AWS founder and Amazon CEO"
+        ],
+        [
+          "Elad Gil",
+          "person",
+          "Angel investor and co-founder of AngelList"
+        ],
+        [
+          "Andrej Karpathy",
+          "person",
+          "AI researcher and former Tesla AI lead"
+        ]
+      ],
+      "total" : 3.473567008972168
+    },
+    {
+      "case" : "f7f5371c",
+      "date" : "2026-12-10",
+      "id" : "chat",
+      "kind" : "underline",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "terms" : [
+        [
+          "Anthropic",
+          "company",
+          "AI company, known for language models like Claude"
+        ],
+        [
+          "re:Invent",
+          "event",
+          "AWS annual conference on cloud computing and technology"
+        ],
+        [
+          "RAG",
+          "jargon",
+          "Retrieval-Augmented Generation, a technique combining retrieval with generative "
+        ]
+      ],
+      "total" : 1.6295409202575684
+    },
+    {
+      "case" : "9a25c18e",
+      "date" : "2026-12-10",
+      "id" : "nothing",
+      "kind" : "underline",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "terms" : [
+        [
+          "Settings",
+          "",
+          ""
+        ],
+        [
+          "General",
+          "",
+          ""
+        ],
+        [
+          "Notifications",
+          "",
+          ""
+        ],
+        [
+          "Sound",
+          "",
+          ""
+        ],
+        [
+          "Open at login",
+          "",
+          ""
+        ],
+        [
+          "Save",
+          "",
+          ""
+        ],
+        [
+          "Cancel",
+          "",
+          ""
+        ]
+      ],
+      "total" : 12.135625004768372
+    }
+  ]
+}

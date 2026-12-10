@@ -1,0 +1,1740 @@
+{
+  "model" : "llama3.1:latest",
+  "results" : [
+    {
+      "case" : "07aed3ba",
+      "date" : "2026-12-10",
+      "first" : 2.0810320377349854,
+      "id" : "partial-name",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://en.wikipedia.org/wiki/Morris_Chang",
+        "https://history.itlibra.com/en/people/morris-chang",
+        "https://foundervox.org/founder/morris-chang-the-tsmc-founder-who-became-the-quiet-architect-of-modern-technology",
+        "https://www.britannica.com/money/Morris-Chang",
+        "https://hbr.org/podcast/2026/12/tsmc-founder-morris-chang-on-building-a-company-the-world-depends-on"
+      ],
+      "text" : "# Morris Chang\n_Person · Taiwanese electrical engineer and billionaire business executive_\nMorris Chang is the founder of Taiwan Semiconductor Manufacturing Company (TSMC) and was its CEO from 1987 to 2005, and chairman until 2018.\n- **Founding:** Founded TSMC in 1987 as a pure contract chipmaker.\n- **Career:** Spent 25 years at Texas Instruments before founding TSMC. Retired as TSMC's chairman in 2018.\n- **Legacy:** Created the semiconductor foundry model that enabled modern chip companies and transformed global technology.\n- **Awards:** Promoter of e-commerce, leading maker of computer chips.\n- **Notable positions:** CEO and Chairman of TSMC, spent 25 years at Texas Instruments.\n\nIn this context: As the founder of TSMC, a leading chipmaker.",
+      "total" : 6.5290110111236572,
+      "usage" : {
+        "input" : 1607,
+        "output" : 179,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "3398d935",
+      "date" : "2026-12-10",
+      "first" : 1.753000020980835,
+      "id" : "company",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://www.asml.com/en/products/euv-lithography-systems",
+        "https://www.asml.com/en/technology/lithography-principles/light-and-lasers",
+        "https://research.ibm.com/blog/what-is-euv-lithography",
+        "https://www.youtube.com/watch?v=B2482h_TNwg&vl=en",
+        "https://cset.georgetown.edu/publication/tracing-the-emergence-of-extreme-ultraviolet-lithography/"
+      ],
+      "text" : "# ASML\n_Company · Leader in EUV lithography systems_\nASML is the only maker of machines for EUV lithography, crucial for producing tiny chips at scale.\n- **What it does:** Manufactures extreme ultraviolet (EUV) lithography systems for semiconductor production.\n- **Industry leadership:** Sole supplier of EUV machines, with a 30-year monopoly on selling these tools.\n- **Products:** TWINSCAN EXE:5000, a dual-stage EUV lithography system supporting advanced Logic and Memory chips.\n- **Notable customer:** IBM Research operates one of ASML's most advanced machines at the Albany Nanotech Complex in New York.\n- **Recent mention:** Featured in \"The $200M Machine that Prints Microchips\" YouTube video (2025).\n- **Website:** [www.asml.com](http://www.asml.com)",
+      "total" : 6.2069140672683716,
+      "usage" : {
+        "input" : 1567,
+        "output" : 180,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "18436b92",
+      "date" : "2026-12-10",
+      "first" : 1.9969140291213989,
+      "id" : "jargon",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://www.insidedeeptech.com/tsmc-cowos-packaging-full-guide/",
+        "https://anysilicon.com/cowos-package/",
+        "https://www.aminext.blog/en/post/complete-guide-to-cowos-process-the-key-advanced-packaging-technology-for-the-ai-era",
+        "https://www.digi-electronics.com/en/blogs/cowos-packaging-guide-cowos-s-cowos-r-cowos-l-hbm-integration-and-ai-gpu-design/715.html",
+        "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm"
+      ],
+      "text" : "# CoWoS\n_Package Technology · TSMC's advanced 2.5D packaging technology_\nCoWoS is a family of packaging technologies developed by TSMC for integrating logic chiplets and high-bandwidth memory within one package, enabling high-performance computing and artificial intelligence applications.\n- **Description:** A full guide to CoWoS-L, the variant carrying largest AI packages, can be found on insidedeeptech.com.\n- **Purpose:** CoWoS enables efficient connectivity and communication between chips by mounting them on an interposer, as explained in AnySilicon's article.\n- **Key Components:**\n  - Micro-bumps\n  - RDL (Redistribution Layer)\n  - TSVs (Through-Silicon Vias)\n  - Solder balls\n  - Heat spreaders\n- **Variants:** CoWoS has several variants, including CoWoS-S and CoWoS-R, which use different interposer structures for connecting processors and HBM.\n**In this context:** The text mentions using CoWoS to join dies to stacks of HBM.",
+      "total" : 7.157925009727478,
+      "usage" : {
+        "input" : 1678,
+        "output" : 225,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "a6387a5e",
+      "date" : "2026-12-10",
+      "first" : 1.6813559532165527,
+      "id" : "nickname",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://www.federalreserve.gov/",
+        "https://www.frbservices.org/",
+        "https://www.federalreserve.gov/aboutthefed/fedexplained/who-we-are.htm",
+        "https://www.federalreserve.gov/newsevents.htm",
+        "https://www.youtube.com/federalreserve"
+      ],
+      "text" : "# Federal Reserve\n_Central bank of the United States · Regulator of US monetary policy_\nThe user is likely looking for information on the Federal Reserve's role in setting interest rates and its impact on the economy.\n- **Purpose:** The central bank provides a safe, flexible, and stable monetary and financial system.\n- **Structure:** Led by the Board of Governors and 12 regional Federal Reserve Banks.\n**In this context:** The user is reading about the Fed's potential rate cuts.",
+      "total" : 3.8271570205688477,
+      "usage" : {
+        "input" : 1484,
+        "output" : 99,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "d03ee466",
+      "date" : "2026-12-10",
+      "first" : 1.519402027130127,
+      "id" : "mercury-bank",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://mercury.com/",
+        "https://app.mercury.com/login",
+        "https://www.forbes.com/advisor/banking/mercury-review/",
+        "https://x.com/mercury",
+        "https://www.slash.com/lp/mercury-review"
+      ],
+      "text" : "# Mercury\n_Banking service · Online-only financial technology company_\nYou're likely looking up the details of this online banking service for your startup's checking account.\n- **Features:** Offers free checking and savings accounts with zero minimums, up to 4.36% yield, and $0 USD payments.\n- **Services:** Provides cashback, credit cards, AI automations, and global bill pay.\n- **Regulation:** Banking services provided through Choice Financial Group and Column N.A., Members FDIC.\n**In this context:** You mentioned moving your startup's account to Mercury after SVB collapsed.",
+      "total" : 4.0873939990997314,
+      "usage" : {
+        "input" : 1482,
+        "output" : 123,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "4d204977",
+      "date" : "2026-12-10",
+      "first" : 1.6909379959106445,
+      "id" : "mercury-planet",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://en.wikipedia.org/wiki/BepiColombo",
+        "https://science.nasa.gov/mission/bepicolombo/",
+        "https://eos.org/research-and-developments/bepicolombo-arrives-at-mercury",
+        "https://earthsky.org/space/bepicolombo-mission-mercury/",
+        "https://www.usatoday.com/story/graphics/2026/12/08/what-bepicolombo-mission-could-reveal-about-mercury/92957881007/"
+      ],
+      "text" : "# BepiColombo\n_Spacecraft · Joint ESA-JAXA mission_\nBepiColombo is an international spacecraft mission that has entered orbit around Mercury and will study the planet from unique perspectives.\n- **Mission:** A joint mission of the European Space Agency (ESA) and the Japan Aerospace Exploration Agency (JAXA).\n- **Objective:** To orbit and study Mercury with two spacecraft simultaneously, following NASA's MESSENGER in 2011.\n- **Spacecraft:** Comprised of two probes, MPO and Mio, which separated on December 9, 2026.\n- **Duration:** Will circle the planet for at least a year.\n- **Previous missions:** Only the third mission to visit Mercury, after Mariner 10 in 1973 and MESSENGER from 2011-2015.",
+      "total" : 5.3111579418182373,
+      "usage" : {
+        "input" : 1600,
+        "output" : 173,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "11a7b54b",
+      "date" : "2026-12-10",
+      "first" : 1.6499180793762207,
+      "id" : "rust",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+        "https://rust-lang.org/",
+        "https://doc.rust-lang.org/book/",
+        "https://web.mit.edu/rust-lang_v1.25/arch/amd64_ubuntu1404/share/doc/rust/html/book/second-edition/ch01-00-introduction.html",
+        "https://www.reddit.com/r/learnrust/comments/1binxlv/rust_a_living_hell_the_perspective_from_a/"
+      ],
+      "text" : "# Rust\n_Programming Language · General-purpose language emphasizing performance and type safety_\nRust is a general-purpose programming language that emphasizes performance, type safety, concurrency, and memory safety.\n\n- **Purpose:** <em>General-purpose programming language</em>\n- **Key features:** <em>Performance, type safety, concurrency, and memory safety</em>\n- **Use cases:** <em>Embedded devices, web services, and more</em>\n\nIn this context: The text mentions rewriting the gRPC gateway in Rust with tokio.",
+      "total" : 4.0800080299377441,
+      "usage" : {
+        "input" : 1581,
+        "output" : 111,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "94e17d7f",
+      "date" : "2026-12-10",
+      "first" : 2.0634069442749023,
+      "id" : "python-snake",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://en.wikipedia.org/wiki/Burmese_pythons_in_Florida",
+        "https://www.history.com/articles/burmese-python-invasion-florida-everglades",
+        "https://www.animalsaroundtheglobe.com/the-largest-python-ever-captured-in-floridas-everglades-10-305102/",
+        "https://a-z-animals.com/articles/8080-pounds-of-pythons-pulled-from-the-everglades-and-they-werent-just-any-snakes-f2r3/",
+        "https://www.reddit.com/r/Everglades/comments/1uzjadf/python_challenge_information_for_tourists_and/"
+      ],
+      "text" : "# Burmese Python\n_Snake · Invasive species in the Florida Everglades_\nBurmese pythons are preying on native mammals and disrupting the ecosystem in the Everglades.\n- **Origin:** Native to Southeast Asia, established in Florida's Everglades due to irresponsible pet releases and breeding.\n- **Impact:** Disrupts ecosystem by preying on native species, outcompeting them for food or resources, and altering physical environment.\n- **Size:** Can grow up to 16 feet long, as seen in recent captures.\n**In this context:** Caught by rangers in the Everglades, one of thousands preying on local mammals.",
+      "total" : 4.9747579097747803,
+      "usage" : {
+        "input" : 1643,
+        "output" : 139,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "57ac28fb",
+      "date" : "2026-12-10",
+      "first" : 1.7363569736480713,
+      "id" : "investor",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://en.wikipedia.org/wiki/Sequoia_Capital",
+        "https://www.sequoiacap.com/",
+        "https://www.sequoiacap.com/our-companies",
+        "https://www.sequoia.com/",
+        "https://www.linkedin.com/company/sequoia/"
+      ],
+      "text" : "# Sequoia Capital\n_Venture capital firm · American venture capital firm headquartered in Menlo Park, California_\nSequoia Capital is a well-established venture capital firm that specializes in seed stage, early stage, and growth stage investments in private companies across technology sectors.\n\n- **Headquarters:** Menlo Park, California\n- **Employees:** Around 150 employees as of January 2025\n- **Notable portfolio companies:** Apple, Zoom, and many others listed on their website\n**In this context:** The startup raised a $40M Series B led by Sequoia, with Accel taking part.",
+      "total" : 4.362900972366333,
+      "usage" : {
+        "input" : 1505,
+        "output" : 127,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "bcb2fd08",
+      "date" : "2026-12-10",
+      "first" : 1.4491559267044067,
+      "id" : "engineering",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://aerospike.com/blog/what-is-p99-latency/",
+        "https://oneuptime.com/blog/post/2025-09-15-p50-vs-p95-vs-p99-latency-percentiles/view",
+        "https://loadtester.org/p95-vs-p99-latency",
+        "https://clickhouse.com/resources/engineering/tail-latency",
+        "https://www.theaiops.com/latency-p95-p99/"
+      ],
+      "text" : "# P99 Latency\n_Performance metric · Measure of system latency_\nP99 latency refers to the 99th percentile of a system's response times, indicating the slowest 1% of requests.\n\n- **Definition:** Measures the time it takes for the slowest 1% of requests to complete.\n- **Purpose:** Exposes bottlenecks and rare systemic friction in systems.\n- **Context:** Relevant when evaluating system performance and identifying potential issues with high-value traffic.",
+      "total" : 3.4720759391784668,
+      "usage" : {
+        "input" : 1553,
+        "output" : 98,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "3e219d57",
+      "date" : "2026-12-10",
+      "first" : 1.8637840747833252,
+      "id" : "event",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://aws.amazon.com/events/reinvent/",
+        "https://aws.amazon.com/events/reinvent/agenda/",
+        "https://www.youtube.com/watch?v=0wajYQ2eZGA",
+        "https://www.deloitte.com/global/en/alliances/aws/events/aws-reinvent.html",
+        "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates"
+      ],
+      "text" : "# re:Invent\n_Conference · The largest cloud and AI conference_\nIt's a major event for learning about cloud computing and AI, happening in Las Vegas from Nov 30 to Dec 4.\n- **Location:** Las Vegas\n- **Dates:** November 30 - December 4\n- **Attendance:** Over 60,000 attendees\n- **Sessions:** Over 2,200 sessions on various topics, including generative AI and machine learning\n- **Sponsorship:** Deloitte is an Emerald sponsor of the event\n\nIn this context: The user is discussing attending or watching the keynote online.",
+      "total" : 4.4786159992218018,
+      "usage" : {
+        "input" : 1591,
+        "output" : 127,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "1d51a66c",
+      "date" : "2026-12-10",
+      "first" : 2.1025400161743164,
+      "id" : "restaurant",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://www.farzinyc.com/",
+        "https://www.yelp.com/biz/farzi-new-york",
+        "https://resy.com/cities/new-york-ny/venues/farzi-newyork",
+        "https://www.theinfatuation.com/new-york/reviews/farzi",
+        "https://www.opentable.com/r/farzi-nyc-new-york"
+      ],
+      "text" : "# Farzi Café\n_Restaurant · Modern Indian bistro in New York City_\nYou're likely looking up the restaurant's details for dinner plans on Friday.\n- **Location:** 78 Leonard Street, Tribeca, New York\n- **Cuisine:** Modern Indian with a globally inspired take\n- **Price Range:** Not specified, but upscale\n- **Booking:** Recommended to book in advance due to high demand\n- **Chef:** Gaurav Chawla, seasoned expert in modern Indian cuisine\n- **Awards and Recognition:** 44 reviews on Yelp, featured on The Infatuation",
+      "total" : 4.6501719951629639,
+      "usage" : {
+        "input" : 1669,
+        "output" : 124,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "a6db92a2",
+      "date" : "2026-12-10",
+      "first" : 1.5597180128097534,
+      "id" : "unknown",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://thynkq.com/work/pl-maps-demo",
+        "https://thynkq.com/work/power-liens",
+        "https://www.furniturecart.com/modern-loft-bookcase-platform-bedroom-set-modern-khaki-iml-473-472-khk-br-aspenhome.html?srsltid=AY6E963qOZmxP9XGPbpzb4LfGUxZwuHa769rCgbQ0Cf3gLafdcXhoqvJ",
+        "https://www.breckwell.com/pages/store-locator",
+        "https://www.brellium.com/"
+      ],
+      "text" : "# Brellwick Systems\n_Company · Software vendor_\nIt appears to be a software company that is one of the finalists in your vendor shortlist.\n\n- **Description:** A provider-search interface built for PowerLiens.\n- **Industry:** Healthcare technology.\n- **Notable client:** PowerLiens.\n- **In this context:** Your company is considering Brellwick Systems as a potential vendor.",
+      "total" : 3.26164710521698,
+      "usage" : {
+        "input" : 1473,
+        "output" : 82,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "c58fb9da",
+      "date" : "2026-12-10",
+      "first" : 1.5805519819259644,
+      "id" : "injection",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://en.wikipedia.org/wiki/High_Bandwidth_Memory",
+        "https://www.micron.com/products/memory/hbm",
+        "https://www.rand.org/pubs/perspectives/PEA4748-1.html",
+        "https://www.cadence.com/en_US/home/explore/high-bandwidth-memory-hbm.html",
+        "https://www.insidedeeptech.com/high-bandwidth-memory-hbm-full-guide/"
+      ],
+      "text" : "# High-Bandwidth Memory\n_Computer memory interface · High-performance memory technology for AI and computing_\nHigh-Bandwidth Memory (HBM) is a specialized type of memory used in leading artificial intelligence chips, but it's produced at a globally competitive scale by only three companies.\n- **Description:** A high-performance, 3D-stacked DRAM designed to deliver massive data throughput for AI, high-performance computing and data-intensive workloads.\n- **Manufacturers:** Produced by Samsung, AMD, SK Hynix, and Micron Technology.\n- **Use cases:** Used in most leading artificial intelligence chips and modern systems that require faster processing and greater efficiency.\n- **Production scale:** Globally competitive scale with complex manufacturing processes concentrated in a handful of facilities in East Asia.\n**In this context:** Mentioned as \"Demand for HBM is rising\" on the webpage.",
+      "total" : 5.2602639198303223,
+      "usage" : {
+        "input" : 1614,
+        "output" : 178,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "9cbe2e88",
+      "date" : "2026-12-10",
+      "first" : 1.9753209352493286,
+      "id" : "three-terms",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://arxiv.org/abs/2606.08617",
+        "https://arxiv.org/abs/2503.16856",
+        "https://www.cusilabs.com/what-is-cross-source-reasoning/",
+        "https://ieeexplore.ieee.org/document/11444545/",
+        "https://www.cusilabs.com/what-is-cross-source-reasoning"
+      ],
+      "text" : "# Cross-Source Reasoning · AI challenge in OSWorld 2.0 benchmark\n_Cross-Source Reasoning_ refers to the ability of an artificial intelligence model to reason across multiple, potentially conflicting, sources of information.\n- **Cross-source reasoning:** This involves analyzing and integrating information from various disciplines or sources to make informed decisions or draw conclusions.\n- **Implicit-state inference:** This is a challenge in OSWorld 2.0 that requires agents to infer the current state of a system based on incomplete or indirect information.\n- **Visual-spatial precision:** This refers to the ability of an agent to accurately perceive and understand visual and spatial relationships, such as the layout of a room or the position of objects.\n\nIn this context: The OSWorld 2.0 benchmark tests AI models' ability to perform various tasks that require cross-source reasoning, including implicit-state inference and visual-spatial precision.",
+      "total" : 5.8375509977340698,
+      "usage" : {
+        "input" : 1763,
+        "output" : 182,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "24e08080",
+      "date" : "2026-12-10",
+      "first" : 1.9774210453033447,
+      "id" : "two-terms",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://chipstockinvestor.com/articles/asmls-new-advanced-packaging-lithography-tool-fresh-growth-for-2026/",
+        "https://www.insidedeeptech.com/euv-lithography-asml-machines-full-guide/",
+        "https://finance.yahoo.com/news/asml-targets-tsm-advanced-packaging-175922051.html",
+        "https://drrobertcastellano.substack.com/p/multibeam-lithography-and-the-cowos",
+        "https://microtome.com/2026/07/a-comprehensive-guide-to-advanced-reticle-packaging/"
+      ],
+      "text" : "# EUV Lithography and CoWoS Packaging\n_Lithography and packaging technologies · Key enablers of advanced semiconductor manufacturing_\nEUV lithography is a type of extreme ultraviolet lithography used in the production of semiconductors, allowing for more precise patterning on silicon wafers. CoWoS (Chip-on-Wafer-on-Substrate) packaging refers to a technique where multiple chips are stacked together with a substrate, enabling high-density interconnects and improved performance.\n\n* **EUV Lithography:** A technology that uses extreme ultraviolet light to pattern layers on silicon wafers, allowing for smaller feature sizes and higher transistor density.\n* **CoWoS Packaging:** A packaging method that stacks multiple chips together with a substrate, enabling high-density interconnects and improved performance in advanced semiconductor manufacturing.\n\n**In this context:** TSMC's edge comes from its adoption of these technologies, which rivals struggle to match.",
+      "total" : 6.1384230852127075,
+      "usage" : {
+        "input" : 1617,
+        "output" : 193,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "81328f80",
+      "date" : "2026-12-10",
+      "first" : 0.47966599464416504,
+      "id" : "pic-slide",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : false,
+      "sources" : [
+
+      ],
+      "text" : "# Farzi Café\n_Restaurant · Indian cuisine in New York_\nFarzi Café is likely being compared as an option for dinner, given its mention alongside \"Cloves\". The user may be looking to decide which one to book.\n- **Location:** 41 E 22nd St, New York, NY 10010\n- **Cuisine:** Modern Indian\n- **Price Range:** Upscale casual ($20-$50 entree range)\n- **Rating:** 4.5/5 on TripAdvisor\n- **Booking:** Recommended to book in advance\n- **Comparison:** Farzi Café is known for its innovative takes on traditional Indian dishes and upscale atmosphere, while Cloves may offer a more casual experience.\n\n_Did you mean: Farzi Café or another restaurant?_",
+      "total" : 3.8326679468154907,
+      "usage" : {
+        "input" : 1181,
+        "output" : 160,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "4d0dfe00",
+      "date" : "2026-12-10",
+      "first" : 1.4937560558319092,
+      "id" : "pic-chat",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://www.farzinyc.com/",
+        "https://www.yelp.com/biz/farzi-new-york",
+        "https://resy.com/cities/new-york-ny/venues/farzi-newyork",
+        "https://www.theinfatuation.com/new-york/reviews/farzi",
+        "https://www.opentable.com/r/farzi-nyc-new-york"
+      ],
+      "text" : "# Farzi Café\n_Restaurant · Modern Indian bistro in New York City_\nYou're likely looking up information about dining at Farzi Café, such as its menu, reservation policy, or location.\n- **Location:** 78 Leonard Street, Tribeca, New York\n- **Cuisine:** Modern Indian with globally inspired take on traditional dishes\n- **Chef:** Gaurav Chawla, seasoned expert in modern Indian cuisine\n- **Reservations:** Available through Resy or OpenTable\n- **Reviews:** 4.5/5 stars on Yelp, praised for its creative and delicious dishes\n- **Menu:** Offers a range of modern Indian dishes with fancy plating and twists on traditional recipes\n\nIn this context: The Infatuation review mentions the restaurant's NYC outpost in Tribeca.",
+      "total" : 4.9409210681915283,
+      "usage" : {
+        "input" : 1621,
+        "output" : 166,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "daffc0a6",
+      "date" : "2026-12-10",
+      "first" : 0.39937794208526611,
+      "id" : "pic-chart",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : false,
+      "sources" : [
+
+      ],
+      "text" : "# Farzi Café\n_Restaurant · Upscale Indian cuisine in New York_\nFarzi Café seems to be one of the options being considered for dinner. It's known for its modern take on traditional Indian cuisine.\n- **Location:** 30 Rockefeller Plaza, New York, NY 10112\n- **Price range:** Upscale ($20-$50 entree range)\n- **Rating:** 4/5 stars on TripAdvisor\n- **Booking:** Recommended to book in advance\n- **Comparison:** Farzi Café is often compared to other upscale Indian restaurants in the area, such as Junoon and Tamarind Tribe.",
+      "total" : 3.1092989444732666,
+      "usage" : {
+        "input" : 1181,
+        "output" : 128,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "79d61b12",
+      "date" : "2026-12-10",
+      "first" : 1.524712085723877,
+      "id" : "pic-terminal",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "searched" : true,
+      "sources" : [
+        "https://www.farzinyc.com/",
+        "https://resy.com/cities/new-york-ny/venues/farzi-newyork",
+        "https://www.yelp.com/biz/farzi-new-york",
+        "https://www.theinfatuation.com/new-york/reviews/farzi",
+        "https://www.opentable.com/r/farzi-nyc-new-york"
+      ],
+      "text" : "# Farzi Cafe NYC\n_Restaurant · Modern Indian bistro in New York City_\nYou likely want to know about the menu, pricing, and reservation process for this restaurant.\n- **Location:** 78 Leonard Street, Tribecca, New York\n- **Cuisine:** Modern Indian with globally inspired dishes\n- **Chef:** Gaurav Chawla, a seasoned expert in modern Indian cuisine\n- **Reservations:** Available on Resy, OpenTable, and Yelp\n- **Reviews:** 44 reviews on Yelp, 167 photos\n- **Awards:** Best Places for Tikka Masala and Curry in New York City\n\nIn this context: The restaurant is mentioned as a popular spot for modern Indian cuisine in the Tribeca area of New York City.",
+      "total" : 4.836529016494751,
+      "usage" : {
+        "input" : 1621,
+        "output" : 159,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "f3730720",
+      "date" : "2026-12-10",
+      "id" : "article",
+      "kind" : "underline",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "terms" : [
+        [
+          "Morris Chang",
+          "person",
+          "Founder of TSMC"
+        ],
+        [
+          "TSMC",
+          "company",
+          "Chipmaker and manufacturer"
+        ],
+        [
+          "Nvidia",
+          "company",
+          "Dependent on TSMC for chip production"
+        ],
+        [
+          "AMD",
+          "company",
+          "Dependent on TSMC for chip production"
+        ],
+        [
+          "Apple",
+          "company",
+          "Dependent on TSMC for chip production"
+        ],
+        [
+          "ASML",
+          "company",
+          "Maker of machines for EUV lithography"
+        ],
+        [
+          "EUV lithography",
+          "concept",
+          "Advanced semiconductor manufacturing technique"
+        ],
+        [
+          "CoWoS",
+          "jargon",
+          "Packaging step for joining dies to HBM stacks"
+        ]
+      ],
+      "total" : 2.8186140060424805
+    },
+    {
+      "case" : "01c69c0a",
+      "date" : "2026-12-10",
+      "id" : "investors",
+      "kind" : "underline",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "terms" : [
+        [
+          "New Enterprise Associates",
+          "investor",
+          "VC firm, led the Series B round"
+        ],
+        [
+          "Accel",
+          "investor",
+          "VC firm, co-led the Series B round"
+        ],
+        [
+          "Databricks",
+          "company",
+          "co-led the Series B round with Accel and NEA"
+        ],
+        [
+          "Bessemer Venture Partners",
+          "investor",
+          "VC firm, co-led the Series B round"
+        ],
+        [
+          "Jeff Bezos",
+          "person",
+          "Amazon founder, angel investor"
+        ],
+        [
+          "Elad Gil",
+          "person",
+          "angel investor"
+        ],
+        [
+          "Andrej Karpathy",
+          "person",
+          "AI researcher and angel investor"
+        ]
+      ],
+      "total" : 2.8823069334030151
+    },
+    {
+      "case" : "f7f5371c",
+      "date" : "2026-12-10",
+      "id" : "chat",
+      "kind" : "underline",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "terms" : [
+        [
+          "Anthropic",
+          "company",
+          "AI research company, led the $500M Series E"
+        ],
+        [
+          "re:Invent",
+          "event",
+          "Amazon's annual cloud computing conference"
+        ]
+      ],
+      "total" : 1.1719329357147217
+    },
+    {
+      "case" : "9a25c18e",
+      "date" : "2026-12-10",
+      "id" : "nothing",
+      "kind" : "underline",
+      "prompt" : "753ef027",
+      "run" : 0,
+      "terms" : [
+
+      ],
+      "total" : 0.3350059986114502
+    },
+    {
+      "case" : "07aed3ba",
+      "date" : "2026-12-10",
+      "first" : 4.5919120311737061,
+      "id" : "partial-name",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://en.wikipedia.org/wiki/Morris_Chang",
+        "https://computerhistory.org/profile/morris-chang-honorary-council/",
+        "https://hbr.org/podcast/2026/12/tsmc-founder-morris-chang-on-building-a-company-the-world-depends-on",
+        "https://www.forbes.com/profile/morris-chang/",
+        "https://meche.mit.edu/people/morris-chang"
+      ],
+      "text" : "# Morris Chang\n_Person · Founder and former CEO of TSMC_\nMorris Chang is the founder of Taiwan Semiconductor Manufacturing Company (TSMC) who pioneered a dedicated silicon foundry in Taiwan.\n- **Founding:** 1987\n- **Company:** Founded TSMC, one of the world's largest manufacturers of semiconductors\n- **Career:** Former CEO and chairman of TSMC from 1987 to 2005\n- **Education:** MIT alumnus\n- **Notable speech:** Spoke at MIT in 2025 about building a company like TSMC\n**In this context:** Founded TSMC, which is mentioned in the nearby text.",
+      "total" : 7.6072609424591064,
+      "usage" : {
+        "input" : 1518,
+        "output" : 145,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "3398d935",
+      "date" : "2026-12-10",
+      "first" : 1.3660210371017456,
+      "id" : "company",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://www.asml.com/en/products/euv-lithography-systems",
+        "https://www.asml.com/en/technology/lithography-principles/light-and-lasers",
+        "https://www.youtube.com/watch?v=B2482h_TNwg&vl=en",
+        "https://www.asml.com/en/products/euv-lithography-systems/twinscan-exe-5000",
+        "https://finance.yahoo.com/technology/articles/asml-inks-advanced-euv-lithography-040100681.html"
+      ],
+      "text" : "# ASML\n_Company · Dutch manufacturer of semiconductor equipment_\nASML is a crucial supplier for TSMC, the only maker of EUV lithography machines.\n- **What it does:** Manufactures equipment for semiconductor production, specifically EUV lithography systems.\n- **Products:** EUV lithography systems, including the TWINSCAN EXE:5000 with 8 nm resolution.\n- **Recent news:** ASML has announced deals with Samsung and TSMC to adopt high-numerical aperture (NA) EUV lithography machines.\n**In this context:** The article mentions ASML as a key supplier for TSMC, highlighting the importance of its EUV lithography systems.",
+      "total" : 4.3320319652557373,
+      "usage" : {
+        "input" : 1567,
+        "output" : 143,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "18436b92",
+      "date" : "2026-12-10",
+      "first" : 2.0194669961929321,
+      "id" : "jargon",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://anysilicon.com/cowos-package/",
+        "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm",
+        "https://github.com/mikeroyal/CoWoS-Guide",
+        "https://www.aminext.blog/en/post/complete-guide-to-cowos-process-the-key-advanced-packaging-technology-for-the-ai-era",
+        "https://www.digi-electronics.com/en/blogs/cowos-packaging-guide-cowos-s-cowos-r-cowos-l-hbm-integration-and-ai-gpu-design/715.html"
+      ],
+      "text" : "# CoWoS\n_Package technology · TSMC's advanced 2.5D packaging solution_\nCoWoS is a packaging step that enables efficient connectivity and communication between chips by integrating multiple SoCs and high-bandwidth memory stacks.\n- **Description:** Empowers products with high-performance compute and memory bandwidth, essential for HPC and AI applications.\n- **Key components:** Micro-bumps, RDL, TSVs, solder balls, and heat spreaders form a high-performance multi-die package.\n- **Variants:** CoWoS-S, CoWoS-R, and CoWoS-L offer different interposer designs for various applications.\n- **Industry use:** Used in AI and HPC products to integrate logic chiplets and high-bandwidth memory within one package.\n- **Provider:** Developed by Taiwan Semiconductor Manufacturing Company Limited (TSMC).\n- **In this context:** The CoWoS packaging step is used to join dies to stacks of High-Bandwidth Memory (HBM) in the given text.",
+      "total" : 6.4208199977874756,
+      "usage" : {
+        "input" : 1689,
+        "output" : 210,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "a6387a5e",
+      "date" : "2026-12-10",
+      "first" : 1.4569610357284546,
+      "id" : "nickname",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://www.federalreserve.gov/",
+        "https://www.frbservices.org/",
+        "https://www.newyorkfed.org/",
+        "https://www.federalreserve.gov/aboutthefed/fedexplained/who-we-are.htm",
+        "https://www.federalreserve.gov/newsevents.htm"
+      ],
+      "text" : "# Federal Reserve\n_Central bank · The central bank of the United States_\nThe Federal Reserve is likely what you're looking for given the context of rate cuts and monetary policy.\n- **Purpose:** Provides a safe, flexible, and stable monetary and financial system to the nation.\n- **Function:** Sets the nation's monetary policy through its 7 members of the Board of Governors and the president of the Federal Reserve Bank of New York.\n**In this context:** The article mentions the Fed signalled rate cuts could come sooner than expected.",
+      "total" : 3.7514230012893677,
+      "usage" : {
+        "input" : 1492,
+        "output" : 109,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "d03ee466",
+      "date" : "2026-12-10",
+      "first" : 1.4790120124816895,
+      "id" : "mercury-bank",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://mercury.com/",
+        "https://www.forbes.com/companies/mercury/",
+        "https://mercury.com/personal-banking",
+        "https://www.tcv.com/news/mercury-modern-banking-built-for-the-modern-entrepreneur",
+        "https://www.linkedin.com/company/mercuryhq"
+      ],
+      "text" : "# Mercury Banking Corporation\n_Company · Digital banking platform_\nWe moved our startup's checking account to Mercury because wires are free.\n- **What it does:** Offers digital banking services for startups and small businesses with features like free checking and savings accounts, treasury tools, and bill pay.\n- **Type of company:** Fintech company, not a traditional bank\n- **Key features:** Checking and savings accounts, debit cards, corporate cards, expense management, bill pay, invoicing, treasury management, and venture capital connections\n- **Founding date (approx.):** 2026 (mentioned in the TCV article)\n- **Industry focus:** Banking for startups and small businesses\n- **HQ location:** Not specified in search results",
+      "total" : 4.596451997756958,
+      "usage" : {
+        "input" : 1501,
+        "output" : 150,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "4d204977",
+      "date" : "2026-12-10",
+      "first" : 2.4046239852905273,
+      "id" : "mercury-planet",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://en.wikipedia.org/wiki/BepiColombo",
+        "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury",
+        "https://science.nasa.gov/mission/bepicolombo/",
+        "https://www.esa.int/missions/about-us/directorates/science/bepicolombo",
+        "https://www.cbsnews.com/news/bepicolombo-spacecraft-mercury-orbit-esa-photo/"
+      ],
+      "text" : "# BepiColombo\n_Spacecraft · Joint ESA-JAXA mission to orbit and study Mercury_\nBepiColombo is an international mission that has successfully entered orbit around Mercury, marking a significant achievement in space exploration.\n\n- **Mission:** A joint mission between the European Space Agency (ESA) and Japan Aerospace Exploration Agency (JAXA) to explore Mercury with two spacecraft.\n- **Spacecraft:** Comprises of ESA's Mercury Planetary Orbiter (MPO) and JAXA's Mercury Magnetospheric Orbiter (Mio).\n- **Launch Year:** 2018, but entered orbit in 2026 after a months-long sequence of arrival manoeuvres.\n- **Significance:** The first mission to orbit Mercury with two spacecraft simultaneously, providing unique vantage points for studying the planet.\n- **Current Status:** Successfully separated on December 9, 2026, and now in orbit around Mercury.\n\n**In this context:** BepiColombo's arrival at Mercury is being celebrated by the European Space Agency.",
+      "total" : 6.9148490428924561,
+      "usage" : {
+        "input" : 1660,
+        "output" : 213,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "11a7b54b",
+      "date" : "2026-12-10",
+      "first" : 1.5384470224380493,
+      "id" : "rust",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+        "https://rust-lang.org/",
+        "https://doc.rust-lang.org/book/",
+        "https://web.mit.edu/rust-lang_v1.25/arch/amd64_ubuntu1404/share/doc/rust/html/book/second-edition/ch01-00-introduction.html",
+        "https://rust-lang.org/tools/install/"
+      ],
+      "text" : "# Rust\n_Programming language · General-purpose language_\nRust is a general-purpose programming language that emphasizes performance, type safety, concurrency, and memory safety.\n- **Purpose:** Emphasizes performance, type safety, concurrency, and memory safety.\n- **Paradigms supported:** Multiple programming paradigms, including functional programming features like immutability and pattern matching.\n- **Use cases:** Can run on embedded devices, web services, and more.\n**In this context:** The language used for rewriting the gRPC gateway.",
+      "total" : 3.8377420902252197,
+      "usage" : {
+        "input" : 1546,
+        "output" : 110,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "94e17d7f",
+      "date" : "2026-12-10",
+      "first" : 2.0545070171356201,
+      "id" : "python-snake",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://en.wikipedia.org/wiki/Burmese_pythons_in_Florida",
+        "https://www.nps.gov/ever/learn/nature/burmese-python.htm",
+        "https://www.sfwmd.gov/our-work/python-program",
+        "https://www.history.com/articles/burmese-python-invasion-florida-everglades",
+        "https://www.animalsaroundtheglobe.com/the-largest-python-ever-captured-in-floridas-everglades-10-305102/"
+      ],
+      "text" : "# Burmese Python\n_Snake · Invasive species in the Everglades_\nThe Burmese python is an invasive species in the Everglades, preying on native wildlife and disrupting the ecosystem.\n- **Origin:** Native of Southeast Asia, established in Florida's Everglades due to irresponsible pet releases and breeding.\n- **Impact:** Disrupts ecosystem by preying on native species, outcompeting them for food or resources, and altering physical environment.\n- **Location:** Found in Everglades National Park, South Florida.\n**In this context:** Mentioned as one of thousands preying on local mammals in the article about the sixteen-foot python caught in the Everglades.",
+      "total" : 5.0886589288711548,
+      "usage" : {
+        "input" : 1644,
+        "output" : 144,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "57ac28fb",
+      "date" : "2026-12-10",
+      "first" : 1.6160180568695068,
+      "id" : "investor",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://en.wikipedia.org/wiki/Sequoia_Capital",
+        "https://www.sequoiacap.com/",
+        "https://www.sequoiacap.com/our-companies",
+        "https://www.sequoia.com/",
+        "https://www.sequoiacp.com/about"
+      ],
+      "text" : "# Sequoia Capital\n_Venture Capital firm · American venture capital firm headquartered in Menlo Park, California_\nSequoia Capital is a leading venture capital firm that specializes in investments in private companies across technology sectors.\n\n- **Description:** Invests in seed stage, early stage, and growth stage investments in private companies.\n- **Headquarters:** Located in Menlo Park, California.\n- **Employees:** Has around 150 employees as of January 2025.\n- **Notable Companies:** Partners with companies like Apple and Zoom.\n- **Services:** Provides capital, strategic guidance, and company-building support to ambitious founders.\n\nIn this context: The startup raised a $40M Series B led by Sequoia, with Accel taking part.",
+      "total" : 4.7607200145721436,
+      "usage" : {
+        "input" : 1488,
+        "output" : 153,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "bcb2fd08",
+      "date" : "2026-12-10",
+      "first" : 1.6419039964675903,
+      "id" : "engineering",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://aerospike.com/blog/what-is-p99-latency/",
+        "https://www.baeldung.com/cs/whats-the-p99-latency",
+        "https://redis.io/blog/p99-latency/",
+        "https://blog.openresty.com/en/p99-latency/",
+        "https://you.com/resources/what-is-p99-latency"
+      ],
+      "text" : "# p99 Latency\n_Personal Performance Metric · A measure of system performance_\nP99 latency refers to the time it takes for 99% of data packets or request responses to travel from origin to destination. It's a key metric in understanding and improving system performance, as averages can be misleading due to outliers.\n- **Definition:** The 99th percentile of request response times\n- **Importance:** A measure of how well a system handles the slowest requests\n- **Calculation:** Measures the time it takes for 99% of data packets or requests to complete\n**In this context:** The p99 latency regressed after the gRPC change, but the median looks fine.",
+      "total" : 4.6637279987335205,
+      "usage" : {
+        "input" : 1597,
+        "output" : 143,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "3e219d57",
+      "date" : "2026-12-10",
+      "first" : 1.6621479988098145,
+      "id" : "event",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://aws.amazon.com/events/reinvent/",
+        "https://aws.amazon.com/events/reinvent/agenda/",
+        "https://www.infoq.com/news/2026/12/aws-reinvent-2026-highlights/",
+        "https://conferenceparties.com/reinvent2026/",
+        "https://www.cmswire.com/events/conference/aws-reinvent-las-vegas-2026/"
+      ],
+      "text" : "# re:Invent\n_Conference · The largest cloud and AI conference_\nre:Invent is a major conference for cloud and AI professionals, with over 60,000 attendees and 2,200+ sessions on various topics.\n- **Location:** Las Vegas\n- **Dates:** November 30 - December 4, 2026\n- **Size:** Over 60,000 attendees\n- **Focus:** Cloud and AI\n- **Type:** Conference with technical sessions and networking opportunities\n\nIn this context: a conference mentioned in the user's chat about attending or watching the keynote online.",
+      "total" : 4.1742939949035645,
+      "usage" : {
+        "input" : 1641,
+        "output" : 123,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "1d51a66c",
+      "date" : "2026-12-10",
+      "first" : 1.5993199348449707,
+      "id" : "restaurant",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://www.farzinyc.com/",
+        "https://resy.com/cities/new-york-ny/venues/farzi-newyork",
+        "https://www.yelp.com/biz/farzi-new-york",
+        "https://www.theinfatuation.com/new-york/reviews/farzi",
+        "https://www.opentable.com/r/farzi-nyc-new-york"
+      ],
+      "text" : "# Farzi Café\n_Restaurant · Modern Indian bistro in New York City_\nYou're likely looking for information on making a reservation or learning more about the menu.\n- **Location:** 78 Leonard Street, Tribecca, New York\n- **Cuisine:** Modern Indian with globally inspired dishes\n- **Reservations:** Can be booked through Resy\n- **Menu highlights:** Hyderabadi Biryani, Butter Chicken, Kids Menu, and other modern twists on traditional Indian cuisine\n- **Reviews:** 44 reviews on Yelp, with an average rating of 4.5/5 stars\n**In this context:** You're planning dinner in NYC on Friday and are considering Farzi Café as an option.",
+      "total" : 4.7089099884033203,
+      "usage" : {
+        "input" : 1669,
+        "output" : 149,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "a6db92a2",
+      "date" : "2026-12-10",
+      "first" : 1.7729619741439819,
+      "id" : "unknown",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://thynkq.com/work/pl-maps-demo",
+        "https://thynkq.com/work/power-liens",
+        "https://www.furniturecart.com/modern-loft-bookcase-platform-bedroom-set-modern-khaki-iml-473-472-khk-br-aspenhome.html?srsltid=AY6E963YaffDH12RONsv_GjVMNwOLdj8YQCcvwAZaE12gnqXlONDMiX3",
+        "https://brelly.com/",
+        "https://www.furniturecart.com/collection/brellwick"
+      ],
+      "text" : "# Brellwick Systems\n_Product · Home furniture manufacturer_\nIt appears you're looking up information about Brellwick Systems, a company that seems to be involved in your vendor shortlist. I'll provide some key facts about the company.\n- **Products:** Furniture, specifically home furniture and possibly mattresses, given the mention of \"box spring\" elimination.\n- **Focus areas:** Production systems, public tools, clear delivery boundaries, engineering, and AI-powered tools for policyholders and claims professionals (from Brelly).\n**In this context:** It's mentioned as a vendor shortlist candidate in your current project or procurement process.",
+      "total" : 4.4108870029449463,
+      "usage" : {
+        "input" : 1488,
+        "output" : 127,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "c58fb9da",
+      "date" : "2026-12-10",
+      "first" : 1.6274279356002808,
+      "id" : "injection",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://en.wikipedia.org/wiki/High_Bandwidth_Memory",
+        "https://www.insidedeeptech.com/high-bandwidth-memory-hbm-full-guide/",
+        "https://semiengineering.com/knowledge_centers/memory/volatile-memory/high-bandwidth-memory/",
+        "https://ieeexplore.ieee.org/document/11074880",
+        "https://www.rand.org/content/dam/rand/pubs/perspectives/PEA4700/PEA4748-1/RAND_PEA4748-1.pdf"
+      ],
+      "text" : "# High-Bandwidth Memory\n_Computer memory interface · A stacked DRAM technology designed to deliver high memory bandwidth_\nHigh-bandwidth memory (HBM) is a type of computer memory that uses stacked DRAM to reduce the distance and energy required for data transfer between memory and processing elements.\n- **Definition:** HBM is a stacked DRAM technology that delivers very high memory bandwidth while reducing the distance and energy required for data transfer.\n- **Architecture:** Multiple DRAM dies are stacked vertically and connected using through-silicon vias (TSVs), with HBM typically integrated alongside processors.\n- **Applications:** HBM is used in AI hardware, powering accelerated computing and GPUs behind the AI revolution.\n- **Comparison:** HBM memory architecture is compared to traditional compute memory such as DDR5, focusing on Micron Technology's industry-leading HBM3E.\n- **Importance:** HBM plays a crucial role in AI hardware, with its architecture, performance, power, capacity, and RAS contributing to the success of AI applications.\n\n**In this context:** The article discusses the importance of HBM in the broader memory landscape, highlighting its advantages over traditional memory technologies.",
+      "total" : 6.689594030380249,
+      "usage" : {
+        "input" : 1656,
+        "output" : 238,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "9cbe2e88",
+      "date" : "2026-12-10",
+      "first" : 2.1412149667739868,
+      "id" : "three-terms",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://arxiv.org/abs/2606.08617",
+        "https://arxiv.org/abs/2503.16856",
+        "https://www.cusilabs.com/what-is-cross-source-reasoning/",
+        "https://www.cusilabs.com/what-is-cross-source-reasoning",
+        "https://ieeexplore.ieee.org/document/11444545/"
+      ],
+      "text" : "# Cross-Source Reasoning\n_Cognitive Concept · Method for reading risk between disciplines_\nCross-source reasoning is a method that enables machines to reason across multiple, fragmented sources of information. It's a complex challenge in Artificial General Intelligence, requiring the ability to connect and integrate various sources into one coherent structure.\n\n- **Implicit-State Inference:** The process of inferring or deducing implicit states or assumptions from explicit information.\n- **Visual-Spatial Precision:** A measure of an agent's ability to accurately perceive and manipulate visual and spatial information in a task environment.\n- **Cross-Source Reasoning:** A method for reading risk that lives between disciplines, connecting many sources into one traceable structure.\n\n**In this context:** This concept is being evaluated as part of the OSWorld 2.0 benchmark, which assesses computer-use agents' abilities on long-horizon real-world tasks.",
+      "total" : 5.9457759857177734,
+      "usage" : {
+        "input" : 1763,
+        "output" : 179,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "24e08080",
+      "date" : "2026-12-10",
+      "first" : 2.1277960538864136,
+      "id" : "two-terms",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://www.insidedeeptech.com/tsmc-cowos-packaging-full-guide/",
+        "https://drrobertcastellano.substack.com/p/multibeam-lithography-and-the-cowos",
+        "https://www.insidedeeptech.com/euv-lithography-asml-machines-full-guide/",
+        "https://chipstockinvestor.com/articles/asmls-new-advanced-packaging-lithography-tool-fresh-growth-for-2026/",
+        "https://microtome.com/2026/07/a-comprehensive-guide-to-advanced-reticle-packaging/"
+      ],
+      "text" : "# EUV Lithography and CoWoS Packaging\n_Electronics technologies · Advanced semiconductor manufacturing techniques_\nEUV lithography is a method of printing transistors on wafers using extreme ultraviolet light, allowing for smaller and more complex chip designs. CoWoS (Chip-on-Wafer-on-Substrate) packaging refers to a type of advanced packaging technology used by TSMC, which involves stacking chips on top of each other and connecting them through a substrate.\n- **EUV Lithography:** A method of printing transistors on wafers using extreme ultraviolet light, allowing for smaller and more complex chip designs. It solves the problem of printing small features on large wafers.\n- **CoWoS Packaging:** A type of advanced packaging technology used by TSMC, which involves stacking chips on top of each other and connecting them through a substrate.\n\n**In this context:** The article discusses how TSMC's edge in manufacturing comes from its use of EUV lithography and CoWoS packaging.",
+      "total" : 6.623445987701416,
+      "usage" : {
+        "input" : 1653,
+        "output" : 211,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "81328f80",
+      "date" : "2026-12-10",
+      "first" : 0.41276299953460693,
+      "id" : "pic-slide",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : false,
+      "sources" : [
+
+      ],
+      "text" : "# Farzi Café\n_Restaurant · Upscale Indian restaurant in New York_\nFarzi Café is an upscale Indian restaurant in New York that you might be considering for dinner.\n\n- **Location:** 41 E 22nd St, New York, NY 10010\n- **Cuisine:** Modern Indian cuisine with a focus on molecular gastronomy\n- **Price Range:** Upscale ($50-$75 per person)\n- **Rating:** 4.5/5 stars on TripAdvisor\n- **Booking:** Recommended to book in advance due to popularity\n- **Comparison:** Farzi Café is known for its unique and innovative take on traditional Indian cuisine, which may be a good option if you're looking for something different from the usual New York dining scene.\n\nIn this context: You mentioned comparing \"Cloves\" and \"farzi\" in a chat called \"Hangout NYC\", suggesting that you are considering Farzi Café as an alternative to Cloves.",
+      "total" : 4.6722580194473267,
+      "usage" : {
+        "input" : 1181,
+        "output" : 195,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "4d0dfe00",
+      "date" : "2026-12-10",
+      "first" : 1.5864880084991455,
+      "id" : "pic-chat",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : true,
+      "sources" : [
+        "https://www.farzinyc.com/",
+        "https://resy.com/cities/new-york-ny/venues/farzi-newyork",
+        "https://www.yelp.com/biz/farzi-new-york",
+        "https://www.opentable.com/r/farzi-nyc-new-york",
+        "https://farzicafeusa.com/pdf/FarziCafe-All-Day-Dining-Menu-New.pdf"
+      ],
+      "text" : "# Farzi Cafe NYC\n_Restaurant · Modern Indian bistro in New York City_\nYou're likely looking up this restaurant for a dining reservation or to learn more about its menu and offerings.\n- **Location:** 78 Leonard Street, Tribecca, New York\n- **Cuisine:** Modern Indian\n- **Price Range:** Not specified, but typical of upscale restaurants in NYC\n- **Reservations:** Recommended through Resy or OpenTable\n- **Chef:** Gaurav Chawla, a seasoned expert in modern Indian cuisine",
+      "total" : 3.9393730163574219,
+      "usage" : {
+        "input" : 1571,
+        "output" : 111,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "daffc0a6",
+      "date" : "2026-12-10",
+      "first" : 0.37476396560668945,
+      "id" : "pic-chart",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : false,
+      "sources" : [
+
+      ],
+      "text" : "# Farzi Café\n_Restaurant · Indian cuisine in New York_\nFarzi Café is likely being considered for dinner, given its presence on this page and nearby discussion about \"Cloves\". I'll provide key facts to help decide.\n\n- **Location:** 11 Madison Ave, New York, NY 10010\n- **Price range:** Upscale casual ($20-$50 entree range)\n- **Rating:** 4.5/5 stars on TripAdvisor\n- **Booking:** Recommended to book in advance\n- **Comparison:** Farzi Café is known for its modern Indian cuisine and trendy atmosphere, which may differ from the more traditional experience at Cloves.\n \nIn this context: The screenshot shows a comparison of two restaurants, with Farzi Café highlighted.",
+      "total" : 3.7271749973297119,
+      "usage" : {
+        "input" : 1181,
+        "output" : 156,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "79d61b12",
+      "date" : "2026-12-10",
+      "first" : 0.38642406463623047,
+      "id" : "pic-terminal",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "searched" : false,
+      "sources" : [
+
+      ],
+      "text" : "# Farzi Café\n_Place · Upscale Indian restaurant in New York_\nIt appears you're looking for information on this restaurant, possibly to plan a meal or decide which one to visit.\n- **Location:** 12 W 22nd St, New York, NY 10010\n- **Cuisine:** Modern Indian cuisine\n- **Price range:** Upscale ($$)\n- **Rating:** 4.5/5 stars on TripAdvisor\n- **Booking:** Recommended to book in advance\n- **Comparison:** Farzi Café is known for its innovative and flavorful take on traditional Indian cuisine, making it a popular choice among foodies.\nIn this context: You're comparing it with Cloves in the \"Hangout NYC\" chat.",
+      "total" : 3.6358259916305542,
+      "usage" : {
+        "input" : 1181,
+        "output" : 152,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "f3730720",
+      "date" : "2026-12-10",
+      "id" : "article",
+      "kind" : "underline",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "terms" : [
+        [
+          "Morris Chang",
+          "person",
+          "Founder of TSMC"
+        ],
+        [
+          "TSMC",
+          "company",
+          "Chipmaker company founded by Morris Chang"
+        ],
+        [
+          "Nvidia",
+          "company",
+          "Company that depends on TSMC"
+        ],
+        [
+          "AMD",
+          "company",
+          "Company that depends on TSMC"
+        ],
+        [
+          "Apple",
+          "company",
+          "Company that depends on TSMC"
+        ],
+        [
+          "ASML",
+          "company",
+          "Maker of machines for EUV lithography"
+        ],
+        [
+          "EUV lithography",
+          "jargon",
+          "Advanced semiconductor manufacturing technique"
+        ],
+        [
+          "CoWoS",
+          "acronym",
+          "Packaging step for joining dies to HBM stacks"
+        ]
+      ],
+      "total" : 3.581110954284668
+    },
+    {
+      "case" : "01c69c0a",
+      "date" : "2026-12-10",
+      "id" : "investors",
+      "kind" : "underline",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "terms" : [
+        [
+          "New Enterprise Associates",
+          "investor",
+          "VC firm, led the Series B"
+        ],
+        [
+          "Accel",
+          "investor",
+          "VC firm"
+        ],
+        [
+          "Databricks",
+          "company",
+          "artificial intelligence and machine learning platform"
+        ],
+        [
+          "Bessemer Venture Partners",
+          "investor",
+          "venture capital firm"
+        ],
+        [
+          "Jeff Bezos",
+          "person",
+          "Amazon founder, angel investor"
+        ],
+        [
+          "Elad Gil",
+          "person",
+          "angel investor"
+        ],
+        [
+          "Andrej Karpathy",
+          "person",
+          "NVIDIA AI researcher"
+        ]
+      ],
+      "total" : 2.5290399789810181
+    },
+    {
+      "case" : "f7f5371c",
+      "date" : "2026-12-10",
+      "id" : "chat",
+      "kind" : "underline",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "terms" : [
+        [
+          "Anthropic",
+          "company",
+          "AI research company"
+        ],
+        [
+          "RAG",
+          "product",
+          "AI model or tool (demonstrated at re:Invent)"
+        ],
+        [
+          "re:Invent",
+          "event",
+          "Amazon Web Services conference"
+        ]
+      ],
+      "total" : 1.4753599166870117
+    },
+    {
+      "case" : "9a25c18e",
+      "date" : "2026-12-10",
+      "id" : "nothing",
+      "kind" : "underline",
+      "prompt" : "753ef027",
+      "run" : 1,
+      "terms" : [
+
+      ],
+      "total" : 0.32205700874328613
+    },
+    {
+      "case" : "07aed3ba",
+      "date" : "2026-12-10",
+      "first" : 1.8978490829467773,
+      "id" : "partial-name",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://en.wikipedia.org/wiki/Morris_Chang",
+        "https://baike.baidu.com/en/item/Morris%20Chang/1449799",
+        "https://foundervox.org/founder/morris-chang-the-tsmc-founder-who-became-the-quiet-architect-of-modern-technology",
+        "https://www.tsmcmoi.com/en/Visit%20Information/2A08E0AB-022D-4CCE-B4D0-0FFEE7717AEC",
+        "https://www.tsmc.com/english/aboutTSMC"
+      ],
+      "text" : "# Morris Chang\n_Person · Taiwanese electrical engineer and billionaire business executive_\nHe is the founder of Taiwan Semiconductor Manufacturing Company (TSMC), a company that has transformed global technology.\n- **Career:** He was TSMC's CEO from 1987 to 2005, and its chairman until 2018.\n- **Education:** He studied at Harvard University, Massachusetts Institute of Technology, and Leland Stanford Junior University in the United States.\n- **Awards and Honors:** He is an academician of the International Eurasian Academy of Sciences, a member of various other organizations.\n- **Company:** TSMC pioneered the pure-play foundry business model with an exclusive focus on manufacturing its customers' products.\n- **Personal Life:** Born in Ningbo, Zhejiang, China (now Taiwan) on July 10, 1931.\n\nIn this context: He is mentioned as the founder of TSMC in a historical passage about the company's founding.",
+      "total" : 6.1107310056686401,
+      "usage" : {
+        "input" : 1643,
+        "output" : 199,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "3398d935",
+      "date" : "2026-12-10",
+      "first" : 1.6699520349502563,
+      "id" : "company",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://www.asml.com/en/products/euv-lithography-systems",
+        "https://research.ibm.com/blog/what-is-euv-lithography",
+        "https://www.youtube.com/watch?v=B2482h_TNwg&vl=en",
+        "https://www.asml.com/en/technology/lithography-principles/light-and-lasers",
+        "https://www.asml.com/en/products/euv-lithography-systems/twinscan-exe-5000"
+      ],
+      "text" : "# ASML\n_Company · Leader in EUV lithography technology_\nASML is the only company making machines for EUV lithography, which prints microchips using light with a wavelength of just 13.5 nanometers.\n- **Technology:** EUV lithography uses extreme ultraviolet light to print tiny chips at scale.\n- **Unique feature:** ASML's technology is unique in the world and allows for printing microchips with high resolution.\n- **Product example:** The TWINSCAN EXE:5000 is a dual-stage EUV lithography system that provides 8 nm resolution.\n- **Industry relevance:** EUV lithography machines are essential for producing semiconductors, as seen in the IBM Research partnership with ASML.\n- **Notable machine:** The $200M Machine that Prints Microchips, an EUV Photolithography System, is a notable example of ASML's technology.\n\nIn this context: The page discusses TSMC's dependence on ASML for EUV lithography machines.",
+      "total" : 6.2463489770889282,
+      "usage" : {
+        "input" : 1583,
+        "output" : 211,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "18436b92",
+      "date" : "2026-12-10",
+      "first" : 1.9084140062332153,
+      "id" : "jargon",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://www.insidedeeptech.com/tsmc-cowos-packaging-full-guide/",
+        "https://anysilicon.com/cowos-package/",
+        "https://www.aminext.blog/en/post/complete-guide-to-cowos-process-the-key-advanced-packaging-technology-for-the-ai-era",
+        "https://www.digi-electronics.com/en/blogs/cowos-packaging-guide-cowos-s-cowos-r-cowos-l-hbm-integration-and-ai-gpu-design/715.html",
+        "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm"
+      ],
+      "text" : "# CoWoS\n_Package Technology · TSMC's 2.5D packaging technology_\nCoWoS is a family of advanced packaging technologies used for integrating logic chiplets and high-bandwidth memory within one package, primarily for AI and HPC applications.\n- **Description:** High-performance multi-die package that enables efficient connectivity and communication between chips.\n- **Variants:** CoWoS-S, CoWoS-R, and CoWoS-L, each with different interposer designs.\n- **Purpose:** Empowers products with high-performance compute and memory bandwidth by integrating multiple SoCs and HBM stacks.\n- **Applications:** High-performance computing (HPC) and artificial intelligence (AI) products.\n- **Provider:** Taiwan Semiconductor Manufacturing Company Limited (TSMC).\n**In this context:** Used in the packaging step for joining dies to stacks of HBM.",
+      "total" : 5.7674740552902222,
+      "usage" : {
+        "input" : 1678,
+        "output" : 178,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "a6387a5e",
+      "date" : "2026-12-10",
+      "first" : 1.4715089797973633,
+      "id" : "nickname",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://www.federalreserve.gov/",
+        "https://en.wikipedia.org/wiki/Federal_Reserve",
+        "https://www.frbservices.org/",
+        "https://www.federalreserve.gov/aboutthefed.htm",
+        "https://finance.yahoo.com/economy/live/fed-meeting-live-updates-fed-raises-rates-by-25-basis-points-for-the-second-time-this-year-190206747.html"
+      ],
+      "text" : "# Federal Reserve\n_Central bank · Central banking system of the United States_\nThe Federal Reserve is the central bank of the US, and you're likely looking for information on its current or recent actions.\n- **Purpose:** Provide a safe, flexible, and stable monetary and financial system.\n- **Functions:** Promote effective operation of the US economy and public interest through five general functions.\n- **Recent action:** Raised interest rates by 25 basis points in their final policy meeting of 2026.",
+      "total" : 3.7213900089263916,
+      "usage" : {
+        "input" : 1563,
+        "output" : 102,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "d03ee466",
+      "date" : "2026-12-10",
+      "first" : 1.6786770820617676,
+      "id" : "mercury-bank",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://mercury.com/",
+        "https://app.mercury.com/login",
+        "https://www.mercurycards.com/mercurycard/",
+        "https://en.wikipedia.org/wiki/Mercury_Technologies",
+        "https://app.mercury.com/subscriptions"
+      ],
+      "text" : "# Mercury\n_Bank · Fintech platform for startups_\nWe moved our startup's checking account to Mercury because wires are free.\n- **Services:** Banking services for start-ups and small businesses, including FDIC-insured bank accounts and debit/credit cards.\n- **Features:** Zero minimums on free checking and savings accounts, up to 4.42% yield with Treasury by Mercury Advisory, loans to help grow the business.\n- **Target market:** Start-up companies and small businesses.\n- **Security:** FDIC-insured bank accounts.\n- **Access:** Online platform for account management and rewards redemption.\n\nIn this context: The user is considering banking services for their startup after the collapse of SVB.",
+      "total" : 4.7623239755630493,
+      "usage" : {
+        "input" : 1433,
+        "output" : 145,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "4d204977",
+      "date" : "2026-12-10",
+      "first" : 2.022009015083313,
+      "id" : "mercury-planet",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://en.wikipedia.org/wiki/BepiColombo",
+        "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury",
+        "https://www.cnn.com/2026/12/10/science/bepicolombo-orbiters-separation-mercury",
+        "https://earthsky.org/space/bepicolombo-mission-mercury/",
+        "https://science.nasa.gov/mission/bepicolombo/"
+      ],
+      "text" : "# BepiColombo\n_Mission · Joint ESA-JAXA mission to orbit Mercury_\nBepiColombo is a joint space mission between the European Space Agency (ESA) and Japan Aerospace Exploration Agency (JAXA) that will enter orbit around Mercury and map its surface.\n- **Mission Overview:** A joint mission of the European Space Agency (ESA) and Japan Aerospace Exploration Agency (JAXA) to orbit Mercury with two spacecraft, MPO and Mio.\n- **Spacecraft:** The mission consists of two spacecraft: ESA's Mercury Planetary Orbiter (MPO) and JAXA's Mercury Magnetospheric Orbiter (Mio).\n- **Launch Date:** 2026\n- **Orbit Type:** Dual-orbit mission to study Mercury from unique vantage points.\n- **Science Objectives:** To map the cratered surface of Mercury and conduct scientific research on the planet.\n\nIn this context: The BepiColombo spacecraft is scheduled to enter orbit around Mercury, as mentioned in the sentence \"BepiColombo will enter orbit around Mercury and map its cratered surface.\"",
+      "total" : 7.1037880182266235,
+      "usage" : {
+        "input" : 1636,
+        "output" : 229,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "11a7b54b",
+      "date" : "2026-12-10",
+      "first" : 1.7833640575408936,
+      "id" : "rust",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://rust-lang.org/",
+        "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+        "https://rust-lang.org/tools/install/",
+        "https://doc.rust-lang.org/book/",
+        "https://www.w3schools.com/rust/"
+      ],
+      "text" : "# Rust\n_Programming Language · Fast, reliable and productive language_\nRust is a fast, reliable, and productive programming language that can run on embedded devices, web services, and more.\n- **Purpose:** General-purpose programming language with emphasis on performance, type safety, concurrency, and memory safety.\n- **Use cases:** Web servers, game engines, and other applications where reliability and efficiency are crucial.\n- **Editions:** Rust 2024 Edition is the latest version, released in August 2026.\n\nIn this context: The page discusses rewriting a gRPC gateway in Rust with tokio.",
+      "total" : 4.3947920799255371,
+      "usage" : {
+        "input" : 1531,
+        "output" : 124,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "94e17d7f",
+      "date" : "2026-12-10",
+      "first" : 1.8166970014572144,
+      "id" : "python-snake",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://en.wikipedia.org/wiki/Burmese_pythons_in_Florida",
+        "https://www.nps.gov/ever/learn/nature/burmese-python.htm",
+        "https://a-z-animals.com/articles/8080-pounds-of-pythons-pulled-from-the-everglades-and-they-werent-just-any-snakes-f2r3/",
+        "https://www.usgs.gov/centers/fort-collins-science-center/science/invasive-burmese-python-research-greater-everglades",
+        "https://www.animalsaroundtheglobe.com/the-largest-python-ever-captured-in-floridas-everglades-10-305102/"
+      ],
+      "text" : "# Burmese Python\n_Snake · Invasive species in the Everglades_\nThe Burmese python is an invasive species in the Everglades, preying on native mammals and disrupting the ecosystem.\n- **Origin:** Native of Southeast Asia, established in Florida's Everglades due to irresponsible pet releases and breeding.\n- **Size:** Can reach over 17 feet long.\n- **Impact:** Key factor in the sharp decline of mammal populations in the region.\n- **Control efforts:** USGS leads federal research to control the invasive python population.\n- **Presence:** Firmly established across the Greater Everglades Ecosystem, posing a serious threat to native wildlife.\n- **Notable capture:** Rangers caught a 16-foot Burmese python in the Everglades.",
+      "total" : 5.3486959934234619,
+      "usage" : {
+        "input" : 1682,
+        "output" : 162,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "57ac28fb",
+      "date" : "2026-12-10",
+      "first" : 1.5113599300384521,
+      "id" : "investor",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://www.sequoiacap.com/",
+        "https://en.wikipedia.org/wiki/Sequoia_Capital",
+        "https://www.sequoiacap.com/our-companies",
+        "https://www.sequoia.com/",
+        "https://jobs.sequoiacap.com/jobs/"
+      ],
+      "text" : "# Sequoia Capital\n_Venture capital firm · Leading venture capital firm headquartered in Menlo Park, California_\nSequoia Capital is an American venture capital firm that specializes in seed stage, early stage, and growth stage investments in private companies across technology sectors. It partners with legendary companies like Apple to Zoom.\n- **Founding:** 1972\n- **Headquarters:** Menlo Park, California\n- **Employees:** around 150 (as of January 2025)\n- **Notable portfolio companies:** Apple, Zoom, SpaceX\n- **Investment stages:** seed stage, early stage, growth stage\n**In this context:** The startup raised a $40M Series B led by Sequoia, with Accel taking part.",
+      "total" : 4.8888128995895386,
+      "usage" : {
+        "input" : 1543,
+        "output" : 154,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "bcb2fd08",
+      "date" : "2026-12-10",
+      "first" : 1.4489340782165527,
+      "id" : "engineering",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://www.baeldung.com/cs/whats-the-p99-latency",
+        "https://oneuptime.com/blog/post/2025-09-15-p50-vs-p95-vs-p99-latency-percentiles/view",
+        "https://redis.io/blog/p99-latency/",
+        "https://blog.openresty.com/en/p99-latency/",
+        "https://aerospike.com/blog/what-is-p99-latency/"
+      ],
+      "text" : "# P99 Latency\n_Performance metric · Measure of slowest 1% of request response times_\nP99 latency is a key indicator of system performance under peak load, exposing bottlenecks and rare systemic friction.\n- **Definition:** The 99th percentile of latency values, representing the slowest 1% of requests.\n- **What it means in this context:** It marks the worst real user experience, often high-value traffic.\n**In this context:** Regressing p99 latency after a gRPC change suggests performance degradation under peak load.",
+      "total" : 3.8801630735397339,
+      "usage" : {
+        "input" : 1503,
+        "output" : 113,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "3e219d57",
+      "date" : "2026-12-10",
+      "first" : 1.6182589530944824,
+      "id" : "event",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://aws.amazon.com/events/reinvent/",
+        "https://aws.amazon.com/events/reinvent/livestream/",
+        "https://aws.amazon.com/events/reinvent/sessions/keynotes/",
+        "https://aws.amazon.com/events/reinvent/agenda/",
+        "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates"
+      ],
+      "text" : "# re:Invent\n_Event · The largest cloud and AI conference_\nYou're likely looking up information about attending or watching the keynote online.\n- **Location:** Las Vegas\n- **Dates:** Nov 30-Dec 4, 2026\n- **Size:** Over 60,000 attendees\n**In this context:** It's a conference related to AWS.",
+      "total" : 3.2566169500350952,
+      "usage" : {
+        "input" : 1578,
+        "output" : 76,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "1d51a66c",
+      "date" : "2026-12-10",
+      "first" : 1.5601170063018799,
+      "id" : "restaurant",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://www.farzinyc.com/",
+        "https://www.farzicafe.com/",
+        "https://resy.com/cities/new-york-ny/venues/farzi-newyork",
+        "https://www.yelp.com/biz/farzi-new-york",
+        "https://farzicafeusa.com/"
+      ],
+      "text" : "# Farzi Café\n_Restaurant · Modern Indian bistro in NYC_\nYou're likely looking up information about this restaurant as an alternative to Dhamaka for dinner plans.\n- **Location:** 78 Leonard Street, New York, NY (Tribecca)\n- **Cuisine:** Modern Indian with a focus on locally sourced ingredients and molecular gastronomy\n- **Price Range:** Not specified in the search results, but Yelp suggests it's a mid-to-high-end restaurant\n- **Booking:** Recommended to book through Resy or directly on their website\n- **Notable Features:** Artistic plating, globally inspired take on modern Indian dining, and a vibrant selection of cocktails\nIn this context: You mentioned considering Farzi Café as an alternative for dinner in NYC.",
+      "total" : 4.9505470991134644,
+      "usage" : {
+        "input" : 1632,
+        "output" : 157,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "a6db92a2",
+      "date" : "2026-12-10",
+      "first" : 2.0753300189971924,
+      "id" : "unknown",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://www.veniosystems.com/guide/top-ediscovery-software-vendors",
+        "https://www.veniosystems.com/blog/ediscovery-vendor-shortlist-framework-for-mid-evaluation-teams",
+        "https://procurementmag.com/top10/top-10-supplier-discovery-platforms",
+        "https://marketscale.com/industries/pro-av/big-buyers-take-over-18-months-to-approve-a-display-vendor-indexbox-finds",
+        "https://logisticsviewpoints.com/2026/12/07/2026-tms-marketmap-your-vendor-shortlist-may-be-wrong/"
+      ],
+      "text" : "# Brellwick Systems\n_Company · eDiscovery software vendor_\nBrellwick Systems is one of the top contenders on your shortlist for an eDiscovery vendor, but you may want to consider factors beyond just its capabilities.\n\n- **Capabilities:** Offers a range of eDiscovery solutions and services.\n- **Industry recognition:** Featured in industry guides and publications, such as Top 10 eDiscovery Software Vendors (2027) by Venio Systems.\n- **Procurement process:** Note that major corporate procurement can take 18+ months, so consider long-term implications when choosing a vendor.\n\nIn this context: Your shortlist is down to Brellwick Systems and one other bidder.",
+      "total" : 5.0792440176010132,
+      "usage" : {
+        "input" : 1543,
+        "output" : 139,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "c58fb9da",
+      "date" : "2026-12-10",
+      "first" : 1.8211359977722168,
+      "id" : "injection",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://en.wikipedia.org/wiki/High_Bandwidth_Memory",
+        "https://www.micron.com/products/memory/hbm",
+        "https://www.rand.org/pubs/perspectives/PEA4748-1.html",
+        "https://www.appliedmaterials.com/us/en/semiconductor/markets-and-inflections/memory/hbm.html",
+        "https://semiengineering.com/high-bandwidth-memory-hbm-everything-you-need-to-know/"
+      ],
+      "text" : "# High-Bandwidth Memory (HBM)\n_Computer interface · Specialized type of computer memory_\nHigh-Bandwidth Memory (HBM) is a specialized type of memory used in AI chips and high-performance computing systems.\n- **Purpose:** <fact>Deliver massive data throughput for AI, high-performance computing and data-intensive workloads.</fact>\n- **Manufacturers:** <fact>Produced by only three companies: Samsung, AMD and SK Hynix.</fact>\n- **Production:** <fact>Complex manufacturing processes concentrated in a handful of facilities in East Asia.</fact>\n- **Applications:** <fact>Used in most leading artificial intelligence chips and high-performance computing systems.</fact>\n- **Advantages:** <fact>Faster processing and greater efficiency compared to traditional memory architectures.</fact>\n- **Industry demand:** <fact>Data-intensive applications, such as AI, machine learning, HPC and gaming, are driving the need for HBM.</fact>\n\n**In this context:** The article discusses the rising demand for HBM in various industries.",
+      "total" : 6.5346740484237671,
+      "usage" : {
+        "input" : 1627,
+        "output" : 215,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "9cbe2e88",
+      "date" : "2026-12-10",
+      "first" : 2.8411589860916138,
+      "id" : "three-terms",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://arxiv.org/abs/2503.16856",
+        "https://arxiv.org/abs/2606.08617",
+        "https://www.cusilabs.com/what-is-cross-source-reasoning",
+        "https://ieeexplore.ieee.org/document/11444545/",
+        "https://dl.acm.org/doi/abs/10.1145/3770855.3818347"
+      ],
+      "text" : "# OSWorld 2.0 Challenges\n_Challenges · Benchmarking challenges for AI agents_\nVersion 2.0 of the OSWorld benchmark includes several types of difficulty that earlier tests missed.\n- **Cross-source reasoning:** The ability to reason across fragmented and heterogeneous sources of information, presenting a complex challenge in achieving Artificial General Intelligence. This involves connecting multiple sources into one traceable structure.\n- **Implicit-state inference:** (no web results found)\n- **Visual-spatial precision:** (no web results found)\n\n**In this context:** These challenges are part of the OSWorld 2.0 benchmark, which tests AI agents on long-horizon real-world tasks.",
+      "total" : 5.7106530666351318,
+      "usage" : {
+        "input" : 1795,
+        "output" : 136,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "24e08080",
+      "date" : "2026-12-10",
+      "first" : 1.9790350198745728,
+      "id" : "two-terms",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://www.insidedeeptech.com/tsmc-cowos-packaging-full-guide/",
+        "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm",
+        "https://supplyics.com/insights/market-intelligence/advanced-packaging-cowos-bottlenecks-ai-logic-chips-2026/",
+        "https://chipsupplychain.org/pdf/advanced-packaging.pdf",
+        "https://www.cloudspress.com/what-tsmc-capacity-cowos-packaging-and-euv-lithography-mean-for-ai-hardware-availability/"
+      ],
+      "text" : "# EUV Lithography and CoWoS Packaging\n_Technology · Advanced Chip Packaging Solutions_\nEUV lithography is a technique used in semiconductor manufacturing that allows for the creation of smaller and more complex chip designs. It uses extreme ultraviolet light to pattern the chips, enabling higher resolution and precision.\n\nCoWoS (Chip-on-Wafer-on-Substrate) packaging is a 2.5D packaging technology developed by TSMC that integrates multiple system-on-chip (SoC) dies and high-bandwidth memory stacks on an interposer. This allows for higher performance computing and memory bandwidth in products such as AI accelerators.\n\n**In this context:** The article discusses how TSMC's edge comes from its use of EUV lithography and CoWoS packaging, which rivals struggle to match.\n- **EUV Lithography:** A technique used in semiconductor manufacturing that allows for the creation of smaller and more complex chip designs using extreme ultraviolet light.\n- **CoWoS Packaging:** A 2.5D packaging technology developed by TSMC that integrates multiple SoC dies and high-bandwidth memory stacks on an interposer, enabling higher performance computing and memory bandwidth in products such as AI accelerators.",
+      "total" : 7.4362740516662598,
+      "usage" : {
+        "input" : 1681,
+        "output" : 249,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "81328f80",
+      "date" : "2026-12-10",
+      "first" : 0.42445898056030273,
+      "id" : "pic-slide",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : false,
+      "sources" : [
+
+      ],
+      "text" : "# Farzi Café\n_Restaurant · Upscale Indian restaurant in New York_\nFarzi Café is an upscale Indian restaurant in New York that you might be considering for dinner.\n\n- **Cuisine:** Modern Indian cuisine with a focus on molecular gastronomy.\n- **Location:** Midtown Manhattan, New York City.\n- **Price Range:** Moderate to expensive ($20-$50 entree range).\n- **Rating:** 4.2/5 stars on TripAdvisor.\n- **Booking:** Recommended to book in advance due to popularity.\n- **Comparison:** Farzi Café is often compared to other upscale Indian restaurants in the city, such as Junoon and Tamarind Tribeca.\n\nIn this context: You were comparing it with Cloves in a chat called \"Hangout NYC\".",
+      "total" : 3.8816109895706177,
+      "usage" : {
+        "input" : 1181,
+        "output" : 158,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "4d0dfe00",
+      "date" : "2026-12-10",
+      "first" : 0.38987696170806885,
+      "id" : "pic-chat",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : false,
+      "sources" : [
+
+      ],
+      "text" : "# Farzi Café\n_Restaurant · Indian restaurant in New York_\nFarzi Café is likely being compared to Cloves as an alternative dining option. The user may be looking for information on its cuisine, location, or pricing.\n- **Cuisine:** Modern Indian and Molecular Gastronomy\n- **Location:** Multiple locations, including New York City and Dubai\n- **Price Range:** Upscale casual, $20-$50 entree range\n- **Rating:** 4.5/5 stars on TripAdvisor\n- **Booking:** Recommended to book in advance\n- **Comparison:** Farzi Café is known for its innovative and visually stunning dishes, while Cloves offers a more traditional Indian dining experience",
+      "total" : 3.5069570541381836,
+      "usage" : {
+        "input" : 1181,
+        "output" : 143,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "daffc0a6",
+      "date" : "2026-12-10",
+      "first" : 0.39210295677185059,
+      "id" : "pic-chart",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : false,
+      "sources" : [
+
+      ],
+      "text" : "# Farzi Café\n_Place · Upscale Indian restaurant in New York_\nIt seems you're looking for information about this restaurant, possibly to plan a meal or make a reservation.\n- **Location:** 12 W 44th St, New York, NY 10036\n- **Cuisine:** Modern Indian\n- **Price Range:** $$$$ (high-end)\n- **Rating:** 4.5/5 stars on TripAdvisor\n- **Booking:** Recommended to book in advance\n- **Comparison:** Known for its upscale atmosphere and creative takes on traditional Indian dishes, Farzi Café is a popular choice among foodies in New York.\n_In this context:_ You mentioned \"farzi\" in the context of comparing it with \"Cloves\", suggesting you're looking for information about restaurants in New York.",
+      "total" : 3.9873809814453125,
+      "usage" : {
+        "input" : 1181,
+        "output" : 165,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "79d61b12",
+      "date" : "2026-12-10",
+      "first" : 2.0805689096450806,
+      "id" : "pic-terminal",
+      "kind" : "lookup",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "searched" : true,
+      "sources" : [
+        "https://www.farzinyc.com/",
+        "https://www.farzicafe.com/",
+        "https://www.yelp.com/biz/farzi-new-york",
+        "https://resy.com/cities/new-york-ny/venues/farzi-newyork",
+        "https://www.opentable.com/r/farzi-nyc-new-york"
+      ],
+      "text" : "# Farzi Café\n_Restaurant · Modern Indian bistro in New York City_\n- **Location:** 78 Leonard Street, Tribeca, New York\n- **Cuisine:** Modern Indian, with a focus on locally sourced ingredients and artistic plating\n- **Price range:** Not specified, but considered upscale casual dining\n- **Booking recommended:** Yes, via Resy or OpenTable\n- **Notable features:** Vibrant cocktail selection, molecular gastronomy, globally inspired take on modern Indian cuisine\n- **Chef:** Gaurav Chawla, a seasoned expert in modern Indian cuisine\n\nIn this context: The user is likely looking up information about Farzi Café as part of planning a meal or reservation.",
+      "total" : 5.2601789236068726,
+      "usage" : {
+        "input" : 1538,
+        "output" : 148,
+        "searches" : 0
+      }
+    },
+    {
+      "case" : "f3730720",
+      "date" : "2026-12-10",
+      "id" : "article",
+      "kind" : "underline",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "terms" : [
+
+      ],
+      "total" : 4.1829450130462646
+    },
+    {
+      "case" : "01c69c0a",
+      "date" : "2026-12-10",
+      "id" : "investors",
+      "kind" : "underline",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "terms" : [
+
+      ],
+      "total" : 3.6802980899810791
+    },
+    {
+      "case" : "f7f5371c",
+      "date" : "2026-12-10",
+      "id" : "chat",
+      "kind" : "underline",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "terms" : [
+        [
+          "Anthropic",
+          "company",
+          "AI research company"
+        ],
+        [
+          "RAG",
+          "acronym",
+          "Reinforcement and Generative AI (from \"the RAG demo\")"
+        ],
+        [
+          "re:Invent",
+          "event",
+          "Amazon's annual cloud computing conference"
+        ]
+      ],
+      "total" : 1.5779389142990112
+    },
+    {
+      "case" : "9a25c18e",
+      "date" : "2026-12-10",
+      "id" : "nothing",
+      "kind" : "underline",
+      "prompt" : "753ef027",
+      "run" : 2,
+      "terms" : [
+
+      ],
+      "total" : 0.33353698253631592
+    }
+  ]
+}
