@@ -142,6 +142,8 @@ struct LensView: View {
                 .padding(.bottom, 16)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .animation(.easeOut(duration: 0.25), value: vm.turns.count)
+                // A follow-up answer stays in view as it streams. The first answer is read from the top.
+                .background(FollowScroll(active: vm.isWorking && vm.turns.count > 1, run: vm.turns.count))
             }
             .scrollIndicators(.never)
             if !vm.sources.isEmpty {
