@@ -223,7 +223,7 @@ struct GeneralPane: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("• Point at a name, company or term and press \(AppSettings.shared.shortcut.label) for a card.")
                     Text("• Hold \(AppSettings.shared.shortcut.label) to underline the terms worth knowing on the page; hover over one or click it for its card. Esc, a click elsewhere or another press clears them.")
-                    Text("• Point at a link (or a web address in plain text) to open the page in a preview.")
+                    Text("• Point at a link (or a web address in plain text) to open it in your browser.")
                     Text("• Select text inside a card or preview and press the shortcut again to stack a new card.")
                     Text("• Esc closes the card you're in. Drag a card by its top bar to keep it open.")
                     Text("• Cards belong to the app you started in and hide while you're in other apps.")

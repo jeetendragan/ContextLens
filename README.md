@@ -22,7 +22,7 @@ Context Lens runs on the Claude API today. Support for open-source models is on 
 
 ## What it does
 
-- **Tap ⌥\`** to look up the word under your pointer, or whatever you've selected. It works in most apps, PDFs included. On a link, it opens the page in a preview.
+- **Tap ⌥\`** to look up the word under your pointer, or whatever you've selected. It works in most apps, PDFs included. On a link, with nothing selected, it opens the link in your browser.
 - **Hold ⌥\`** to underline the people, companies, acronyms and jargon in the front window. Hover over one for its card.
 - **Ask a follow-up** in the card, typed or spoken. Speech is turned into text on your Mac.
 - **Preview sources** beside the card by hovering over them.

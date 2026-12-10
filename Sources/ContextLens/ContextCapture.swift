@@ -188,6 +188,7 @@ enum ContextCapture {
         }
 
         ctx.linkURL = linkURL(at: el)
+        if ctx.linkURL == nil, ctx.selection == nil { ctx.linkURL = webLink(near: el, at: point, system: system) }
         readHovered(el, point: point, into: &ctx)
         if ctx.hoveredWord == nil, !inWebArea(el) {
             // Apps whose position lookup is unreliable but report bounds per range (Preview's PDFs).
@@ -361,6 +362,28 @@ enum ContextCapture {
         ctx.linkURL = linkURL(at: el)
         readHovered(el, point: point, into: &ctx)
         return ctx
+    }
+
+    /// The link at a point on a web page whose hit test didn't lead to one. Chrome answers the first hit test
+    /// with whatever it last knew and works out the real one in the background, so ask again, then look through
+    /// the page for a link around the point.
+    private static func webLink(near el: AXUIElement, at point: CGPoint, system: AXUIElement) -> URL? {
+        guard AX.role(el) == "AXWebArea" || inWebArea(el) else { return nil }
+        for _ in 0..<2 {
+            usleep(60_000)
+            var hit: AXUIElement?
+            if AXUIElementCopyElementAtPosition(system, Float(point.x), Float(point.y), &hit) == .success,
+               let h = hit, let u = linkURL(at: h) { return u }
+        }
+        let deadline = Date().addingTimeInterval(0.3)
+        var stack = [el], visited = 0
+        while let e = stack.popLast(), visited < 800, Date() < deadline {
+            visited += 1
+            if AX.role(e) == "AXLink", let u = linkURL(at: e) { return u }
+            // Last child first: later siblings draw on top.
+            stack += AX.children(e).filter { frame(of: $0)?.contains(point) == true }
+        }
+        return nil
     }
 
     /// The http(s) URL of the link the element belongs to, if any.

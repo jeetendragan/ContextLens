@@ -528,6 +528,11 @@ final class LensController {
                 if debug { DebugHarness.report(ctx, outcome: "preview", preview: link) }
                 // Pointing at a hyperlink: open the page itself rather than a card about it.
                 lensLog.notice("link: \(link.absoluteString, privacy: .public)")
+                // In another app, with nothing selected: follow the link in the browser.
+                if under == nil, ctx.selection == nil {
+                    Self.openInBrowser(link, from: front)
+                    return
+                }
                 let title = ctx.elementText ?? link.host ?? link.absoluteString
                 if let parent {
                     self.preview(link, title: link.host ?? title, from: parent)   // beside the card it came from
@@ -578,6 +583,16 @@ final class LensController {
             }
             recordCapture("card")
             card.vm.start(context: ctx, client: client)
+        }
+    }
+
+    /// Opens a link in the app in front if that's a browser, else in the default browser.
+    private static func openInBrowser(_ url: URL, from front: NSRunningApplication?) {
+        let browsers = NSWorkspace.shared.urlsForApplications(toOpen: url).compactMap { Bundle(url: $0)?.bundleIdentifier }
+        if let front, let id = front.bundleIdentifier, browsers.contains(id), let app = front.bundleURL {
+            NSWorkspace.shared.open([url], withApplicationAt: app, configuration: NSWorkspace.OpenConfiguration())
+        } else {
+            NSWorkspace.shared.open(url)
         }
     }
 
