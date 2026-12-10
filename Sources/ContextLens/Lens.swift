@@ -248,7 +248,8 @@ final class LensPanel: NSPanel {
         case .leftMouseDown:
             dragging = false
             grab = nil
-            if let h = dragHandle, h.window === self, h.bounds.contains(h.convert(event.locationInWindow, from: nil)) {
+            // The header, and the strip above it: page previews have a hidden title bar there.
+            if let h = dragHandle, h.window === self, event.locationInWindow.y >= h.convert(h.bounds, to: nil).minY {
                 grab = (NSEvent.mouseLocation, frame.origin)
             }
         case .leftMouseDragged:

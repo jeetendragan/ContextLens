@@ -351,6 +351,10 @@ enum DebugHarness {
         case "closewin":
             NSApp.windows.first { $0.isVisible && $0.styleMask.contains(.miniaturizable) }?.performClose(nil)
             write(["ok": true])
+        case "settings":
+            // settings <section>: show that section in the main window, if it's open.
+            NotificationCenter.default.post(name: .showSettingsSection, object: SettingsSection(rawValue: parts.dropFirst().joined(separator: " ")))
+            write(["ok": true])
         case "demo":
             Metrics.paused = parts.count > 1 && parts[1] == "1"
             write(["demo": Metrics.paused])

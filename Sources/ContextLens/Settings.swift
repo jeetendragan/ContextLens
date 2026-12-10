@@ -226,7 +226,7 @@ struct GeneralPane: View {
                     Text("• Point at a link (or a web address in plain text) to open it in your browser.")
                     Text("• Select text inside a card or preview and press the shortcut again to stack a new card.")
                     Text("• Esc closes the card you're in. Drag a card by its top bar to keep it open.")
-                    Text("• Cards belong to the app you started in and hide while you're in other apps.")
+                    Text("• Cards stay with the window or tab you started in, and hide while you're elsewhere.")
                 }
                 .font(.callout)
             }
@@ -303,7 +303,7 @@ struct CardsPane: View {
             }
             VoiceSettingsSection()
             Section("Closing cards") {
-                Text("Esc closes the card you're in. A new lookup outside the cards replaces any you haven't dragged. Cards hide while you're in other apps and come back when you return.")
+                Text("Esc closes the card you're in. A new lookup outside the cards replaces any you haven't dragged. Cards hide while you're in another tab, window or app, and come back when you return.")
                     .font(.callout).foregroundStyle(.secondary)
             }
         }

@@ -24,8 +24,8 @@ struct SourceKey: @unchecked Sendable, CustomStringConvertible {
     func matches(_ other: SourceKey) -> Bool {
         guard pid == other.pid else { return false }
         if let a = window, let b = other.window, !CFEqual(a, b) { return false }
-        if tab != nil || other.tab != nil {
-            guard let a = tab, let b = other.tab else { return true }
+        // A tab on one side only (Safari's strip appears with the second tab) is settled by the window's title, below.
+        if let a = tab, let b = other.tab {
             if CFEqual(a, b) { return true }
             // Some apps rebuild their tab buttons; then the same title at the same place is the same tab.
             guard let t1 = tabTitle, let t2 = other.tabTitle else { return false }
