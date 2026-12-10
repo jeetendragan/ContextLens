@@ -244,8 +244,10 @@ final class LensPanel: NSPanel {
 protocol StackCard: AnyObject {
     var panel: LensPanel { get }
     var pinned: Bool { get set }
-    /// The app the lookup started in: the card shows only while that app is frontmost.
+    /// The app the lookup started in.
     var originPID: pid_t? { get set }
+    /// The window and tab the lookup started in: the card shows only while that place is in front.
+    var source: SourceKey? { get set }
     func stop()
 }
 
@@ -287,6 +289,7 @@ final class LensCard: StackCard {
     let openedAt = Date()
     /// Pages previewed from this card's sources (for the health metrics).
     var previews = 0
+    var source: SourceKey?
 
     init(size: NSSize, onClose: @escaping (StackCard) -> Void, onPreview: @escaping (LensCard, URL, String) -> Void) {
         panel = makeCardPanel(size: size, glass: true)
@@ -313,10 +316,12 @@ final class LensController {
     private let panelSize = NSSize(width: 420, height: 510)
     private let cascade: CGFloat = 32
     private var activationObserver: NSObjectProtocol?
+    private var followTimer: Timer?
+    private var followInFlight = false
 
     init() {
-        // Cards belong to the app where the lookup started: hide them when another app comes forward,
-        // show them again when that app is back. Clicking a card doesn't activate us, so it doesn't count.
+        // Cards belong to the place where the lookup started (app → window → tab): hide them when the user
+        // switches away, show them again on return. Clicking a card doesn't activate us, so it doesn't count.
         activationObserver = NSWorkspace.shared.notificationCenter.addObserver(
             forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main
         ) { [weak self] note in
@@ -328,13 +333,77 @@ final class LensController {
 
     private func appActivated(_ pid: pid_t) {
         guard pid != ProcessInfo.processInfo.processIdentifier else { return }
+        // Other app: hide at once. Same app: show only the cards of the window/tab that is in front.
+        apply(pid: pid, current: nil)
+        followTick()
+    }
+
+    /// Shows the cards whose source is what's in front now, hides the rest.
+    /// `current == nil` means "we only know the app": cards of that app keep their state until we know more,
+    /// except that cards from other apps hide.
+    private func apply(pid: pid_t, current: SourceKey?) {
         for card in cards {
-            if card.originPID == nil || card.originPID == pid {
-                if !card.panel.isVisible { card.panel.orderFront(nil) }
-            } else if card.panel.isVisible {
+            let show: Bool
+            if let origin = card.originPID {
+                if origin != pid {
+                    show = false
+                } else if let current, let src = card.source {
+                    show = current.matches(src)
+                } else {
+                    show = current != nil || card.panel.isVisible || card.source == nil
+                }
+            } else {
+                show = true
+            }
+            if show, !card.panel.isVisible {
+                card.panel.orderFront(nil)
+                lensLog.notice("follow: show card (\(current?.brief ?? "app", privacy: .public))")
+            } else if !show, card.panel.isVisible {
                 card.panel.orderOut(nil)
+                lensLog.notice("follow: hide card (\(current?.brief ?? "other app", privacy: .public))")
             }
         }
+    }
+
+    /// Watches the front window / tab while there are cards (tabs switch without any app activation).
+    private func startFollowing() {
+        guard followTimer == nil else { return }
+        let t = Timer(timeInterval: 0.3, repeats: true) { [weak self] _ in
+            MainActor.assumeIsolated { self?.followTick() }
+        }
+        RunLoop.main.add(t, forMode: .common)
+        followTimer = t
+    }
+
+    private func stopFollowing() {
+        followTimer?.invalidate()
+        followTimer = nil
+    }
+
+    private func followTick() {
+        guard !cards.isEmpty else { return stopFollowing() }
+        guard !followInFlight, let front = NSWorkspace.shared.frontmostApplication?.processIdentifier,
+              front != ProcessInfo.processInfo.processIdentifier else { return }
+        guard cards.contains(where: { $0.originPID == front && $0.source != nil }) else {
+            return apply(pid: front, current: nil)
+        }
+        followInFlight = true
+        Task {
+            let now = await Task.detached { SourceTracker.current(pid: front) }.value
+            followInFlight = false
+            // Still the same app in front? (The user may have switched while we were reading.)
+            guard NSWorkspace.shared.frontmostApplication?.processIdentifier == front else { return }
+            apply(pid: front, current: now)
+        }
+    }
+
+    /// For the debug harness: each card's source and whether it is showing.
+    func sourceDebug() -> [String: Any] {
+        var r: [String: Any] = [:]
+        for (i, c) in cards.enumerated() {
+            r["\(i)"] = "\(c.panel.isVisible ? "shown" : "hidden") \(c.source?.description ?? "-")"
+        }
+        return r
     }
 
     /// `override` (top-left screen coordinates) and `captureOnly` come from the debug harness.
@@ -361,6 +430,10 @@ final class LensController {
         let parent = under as? LensCard
         let webUnder = under as? WebCard
         let origin = under?.originPID ?? frontPID
+        let inheritedSource = under?.source
+        // Where the lookup starts (window + tab), read alongside the text.
+        let sourceTask: Task<SourceKey?, Never>? = under == nil
+            ? frontPID.map { pid in Task.detached { SourceTracker.current(pid: pid) } } : nil
 
         let t0 = Date()
         Task {
@@ -385,7 +458,12 @@ final class LensController {
                 ctx = await Task.detached {
                     ContextCapture.captureText(at: point, frontPID: frontPID, frontName: frontName)
                 }.value
-                closeUnpinned(origin: origin)
+            }
+            var sourceKey = inheritedSource
+            if let sourceTask { sourceKey = await sourceTask.value }
+            if under == nil {
+                lensLog.notice("source: \(sourceKey?.brief ?? "-", privacy: .public)")
+                closeUnpinned(origin: origin, source: sourceKey)
             }
 
             if captureOnly {
@@ -414,7 +492,7 @@ final class LensController {
                     self.preview(link, title: link.host ?? title, from: parent)   // beside the card it came from
                     return
                 }
-                self.openPreview(link, title: title, owner: nil, origin: origin,
+                self.openPreview(link, title: title, owner: nil, origin: origin, source: sourceKey,
                                  beside: NSRect(x: mouse.x - 1, y: mouse.y - 1, width: 2, height: 2))
                 return
             }
@@ -423,6 +501,7 @@ final class LensController {
                                 onPreview: { [weak self] in self?.preview($1, title: $2, from: $0) })
             card.originPID = origin
             card.vm.metricsSource = source
+            card.source = sourceKey
             if debug {
                 let captured = ctx
                 card.vm.onDone = { DebugHarness.report(captured, outcome: "card", card: $0) }
@@ -466,7 +545,7 @@ final class LensController {
         let settings = AppSettings.shared
         guard let apiKey = settings.apiKey, !apiKey.isEmpty else { return }
         let client = ClaudeClient(apiKey: apiKey, model: settings.model, webSearch: settings.webSearch)
-        closeUnpinned(origin: origin)
+        let older = cards
         let card = LensCard(size: panelSize,
                             onClose: { [weak self] in self?.close($0) },
                             onPreview: { [weak self] in self?.preview($1, title: $2, from: $0) })
@@ -478,6 +557,12 @@ final class LensController {
         place(card, near: mouse, above: nil)
         lensLog.notice("term card: \(ctx.selection ?? "-", privacy: .public)")
         card.vm.start(context: ctx, client: client)
+        // Tie it to the window and tab it came from, then clear the cards it replaces there.
+        Task {
+            let key: SourceKey? = if let origin { await Task.detached { SourceTracker.current(pid: origin) }.value } else { nil }
+            card.source = key
+            closeUnpinned(origin: origin, source: key, among: older)
+        }
     }
 
     /// The card showing a lookup, if it's still open.
@@ -534,11 +619,13 @@ final class LensController {
     /// Opens a source link in a floating web panel beside the card it came from.
     func preview(_ url: URL, title: String, from owner: LensCard) {
         owner.previews += 1
-        openPreview(url, title: title, owner: owner, origin: owner.originPID, beside: owner.panel.frame)
+        openPreview(url, title: title, owner: owner, origin: owner.originPID, source: owner.source,
+                    beside: owner.panel.frame)
     }
 
     /// Opens a page in a floating web panel, beside `anchor` (a card's frame, or a small rect at the pointer).
-    private func openPreview(_ url: URL, title: String, owner: LensCard?, origin: pid_t?, beside anchor: NSRect) {
+    private func openPreview(_ url: URL, title: String, owner: LensCard?, origin: pid_t?, source: SourceKey?,
+                             beside anchor: NSRect) {
         // Already open? Just bring it forward.
         if let owner, let existing = cards.compactMap({ $0 as? WebCard }).first(where: { $0.owner === owner && $0.url == url }) {
             existing.panel.orderFront(nil)
@@ -552,6 +639,7 @@ final class LensController {
         let web = WebCard(url: url, title: title, owner: owner, size: previewSize,
                           onClose: { [weak self] in self?.close($0) })
         web.originPID = origin
+        web.source = source
         cards.append(web)
 
         let of = anchor
@@ -602,9 +690,12 @@ final class LensController {
         for card in cards { close(card) }
     }
 
-    /// Closes the undragged cards that belong to one app (leaves other apps' cards alone).
-    private func closeUnpinned(origin: pid_t?) {
-        for card in cards where !card.pinned && card.originPID == origin { close(card) }
+    /// Closes the undragged cards that belong to the same window/tab (leaves other tabs' and apps' cards alone).
+    private func closeUnpinned(origin: pid_t?, source: SourceKey?, among some: [StackCard]? = nil) {
+        for card in some ?? cards where !card.pinned && card.originPID == origin {
+            if let a = card.source, let b = source, !a.matches(b) { continue }
+            close(card)
+        }
     }
 
     private func closeIfPresent(_ card: StackCard) {
@@ -640,6 +731,7 @@ final class LensController {
     }
 
     private func installMonitors() {
+        startFollowing()
         // Cards stay put when you click into or switch to other apps; only Esc, ×,
         // or a new lookup from outside the cards (which replaces undragged ones) closes them.
         if keyMonitor == nil {
