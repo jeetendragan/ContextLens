@@ -76,10 +76,10 @@ struct CardContent {
     /// `_type · identity_` split into its parts. Tolerates a model that copies the format's
     /// placeholder brackets ("<concept>") or puts a full stop after the closing underscore.
     static func typeLine(_ line: String) -> [String] {
-        line.replacingOccurrences(of: #"[_*]+\.?$"#, with: "", options: .regularExpression)
+        line.replacingOccurrences(of: #"[_*>]+\.?\s*$"#, with: "", options: .regularExpression)
             .trimmingCharacters(in: CharacterSet(charactersIn: "_* "))
             .components(separatedBy: " · ")
-            .map { $0.trimmingCharacters(in: CharacterSet(charactersIn: "<> ")) }
+            .map { $0.trimmingCharacters(in: CharacterSet(charactersIn: "<>_* ")) }
     }
 }
 
