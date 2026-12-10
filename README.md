@@ -6,6 +6,18 @@ Point at any name, company or term on your Mac, press **⌥\`**, and a card tell
 
 ![Pointing at a name in an article opens a card about that person](images/lookup.jpg)
 
+## Why Context Lens
+
+Reading the news, an article or an AI chat, you keep hitting words and sentences you don't quite get. Looking them up means a new tab, a search, or another question to the chatbot, and each one breaks your focus.
+
+Context Lens keeps you where you are. Select the part you don't understand and press **⌥\`**, and a card explains it in context, right there. You don't have to type a question.
+
+When a card searches the web, it cites its sources, and each one opens in a pop-up beside it. Select something in a card or a source to go a level deeper, as many times as you like, and ask follow-ups on any card. Esc closes the pop-ups one at a time, newest first.
+
+It's built for curious, lazy nerds who love a good rabbit hole.
+
+Context Lens runs on the Claude API today. Support for open-source models is on the way.
+
 ## What it does
 
 - **Tap ⌥\`** to look up the word under your pointer, or whatever you've selected. It works in most apps, PDFs included. On a link, it opens the page in a preview.
