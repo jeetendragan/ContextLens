@@ -190,9 +190,7 @@ final class LensViewModel: ObservableObject {
         for line in markdown.split(separator: "\n").prefix(4) {
             let l = line.trimmingCharacters(in: .whitespaces)
             guard l.hasPrefix("_") || l.hasPrefix("*") else { continue }
-            let inner = l.trimmingCharacters(in: CharacterSet(charactersIn: "_* "))
-            let kind = (inner.components(separatedBy: " · ").first ?? inner)
-                .trimmingCharacters(in: .whitespaces).lowercased()
+            let kind = CardContent.typeLine(l)[0].lowercased()
             if !kind.isEmpty, kind.count <= 24 { return kind }
         }
         return nil

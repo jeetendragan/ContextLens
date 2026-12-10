@@ -63,16 +63,23 @@ struct CardContent {
             if let j = lines.firstIndex(where: { !$0.trimmed.isEmpty }) {
                 let l = lines[j].trimmed
                 if l.hasPrefix("_"), l.count > 1 {
-                    let inner = l.trimmingCharacters(in: CharacterSet(charactersIn: "_* "))
-                    let parts = inner.components(separatedBy: " · ")
+                    let parts = Self.typeLine(l)
                     kind = EntityKind.from(type: parts[0])
                     identity = parts.count > 1 ? parts.dropFirst().joined(separator: " · ") : nil
-                    if identity == nil { kind = EntityKind.from(type: inner) }
                     lines.remove(at: j)
                 }
             }
         }
         body = lines
+    }
+
+    /// `_type · identity_` split into its parts. Tolerates a model that copies the format's
+    /// placeholder brackets ("<concept>") or puts a full stop after the closing underscore.
+    static func typeLine(_ line: String) -> [String] {
+        line.replacingOccurrences(of: #"[_*]+\.?$"#, with: "", options: .regularExpression)
+            .trimmingCharacters(in: CharacterSet(charactersIn: "_* "))
+            .components(separatedBy: " · ")
+            .map { $0.trimmingCharacters(in: CharacterSet(charactersIn: "<> ")) }
     }
 }
 
