@@ -55,6 +55,12 @@ enum Prompt {
                 t += "Explain all of the selected text, not just one part. If it lists several things, write one bullet for each of them, in order.\n"
             }
         }
+        // The text may be a link without looking like one. Only its address goes, without anything after "?" or "#" (those can hold private keys).
+        if let s = c.selection, let e = c.elementText, e.contains(s) || s.contains(e),
+           let u = c.linkURL, var parts = URLComponents(url: u, resolvingAgainstBaseURL: true), parts.host != nil {
+            (parts.user, parts.password, parts.query, parts.fragment) = (nil, nil, nil, nil)
+            if let link = parts.string { t += "The selected text is a link to \(link). The card is about what's there: look for that page first.\n" }
+        }
         if let h = c.entityHint {
             t += "Already identified from the page as: \(h). Use the card layout for that kind of thing, and confirm with web search.\n"
         }
