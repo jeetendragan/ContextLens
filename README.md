@@ -14,7 +14,7 @@ Context Lens keeps you where you are. Select the part you don't understand and p
 
 When a card searches the web, it cites its sources, and each one opens in a pop-up beside it. Select something in a card or a source to go a level deeper, as many times as you like, and ask follow-ups on any card. Esc closes the pop-ups one at a time, newest first.
 
-The pop-ups stay with the app you opened them from. Switch to another app and they get out of the way; switch back and they're where you left them.
+The pop-ups stay with the window or tab you opened them from. Switch to another tab, window or app and they disappear; switch back and they're where you left them.
 
 It's built for curious, lazy nerds who love a good rabbit hole.
 
