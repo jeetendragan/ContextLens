@@ -96,6 +96,32 @@ enum DebugHarness {
                                                  "AXEnhancedUserInterface" as CFString,
                                                  (parts[2] == "1" ? kCFBooleanTrue : kCFBooleanFalse)!)
             write(["result": r.rawValue])
+        case "dragcard":
+            // dragcard <dx> <dy> [card|preview]: drag the top card (or preview) by its header with a real pointer, then report how far it moved.
+            let a = parts.dropFirst().joined(separator: " ").split(separator: " ").map(String.init)
+            guard a.count >= 2, let dx = Double(a[0]), let dy = Double(a[1]),
+                  let panel = a.count > 2 && a[2] == "preview" ? lens?.debugTopPreview()?.panel : lens?.debugTopCard()?.panel,
+                  let h = NSScreen.screens.first?.frame.maxY
+            else { return write(["error": "usage: dragcard <dx> <dy>, with a card open"]) }
+            let before = panel.frame.origin
+            let home = CGEvent(source: nil)?.location ?? .zero
+            let start = CGPoint(x: panel.frame.minX + 120, y: h - panel.frame.maxY + 20)
+            Task.detached {
+                func post(_ t: CGEventType, _ p: CGPoint) {
+                    CGEvent(mouseEventSource: nil, mouseType: t, mouseCursorPosition: p, mouseButton: .left)?.post(tap: .cghidEventTap)
+                    usleep(30_000)
+                }
+                post(.mouseMoved, start)
+                post(.leftMouseDown, start)
+                for i in 1...10 { post(.leftMouseDragged, CGPoint(x: start.x + dx * Double(i) / 10, y: start.y + dy * Double(i) / 10)) }
+                post(.leftMouseUp, CGPoint(x: start.x + dx, y: start.y + dy))
+                post(.mouseMoved, home)
+                usleep(200_000)
+                await MainActor.run {
+                    write(["movedRight": panel.frame.origin.x - before.x, "movedDown": before.y - panel.frame.origin.y,
+                           "visible": panel.isVisible])
+                }
+            }
         case "cardpreview":
             // cardpreview <url>: open a page beside the top card, like clicking a citation.
             if parts.count > 1, let u = URL(string: parts.dropFirst().joined(separator: " ")) { lens?.debugPreviewFromTopCard(u) }

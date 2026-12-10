@@ -235,6 +235,49 @@ final class LensViewModel: ObservableObject {
 final class LensPanel: NSPanel {
     override var canBecomeKey: Bool { true }
     override var canBecomeMain: Bool { false }
+
+    /// The header strip that moves the panel when dragged.
+    weak var dragHandle: WindowDragArea.DragView?
+    private var grab: (mouse: NSPoint, origin: NSPoint)?
+    private var dragging = false
+
+    /// Moves the panel itself rather than with `performDrag`, so it doesn't depend on which SwiftUI view
+    /// gets the click or on the panel being key. Clicks that don't move still reach the header's buttons.
+    override func sendEvent(_ event: NSEvent) {
+        switch event.type {
+        case .leftMouseDown:
+            dragging = false
+            grab = nil
+            if let h = dragHandle, h.window === self, h.bounds.contains(h.convert(event.locationInWindow, from: nil)) {
+                grab = (NSEvent.mouseLocation, frame.origin)
+            }
+        case .leftMouseDragged:
+            guard let grab else { break }
+            let now = NSEvent.mouseLocation
+            let dx = now.x - grab.mouse.x, dy = now.y - grab.mouse.y
+            if !dragging, hypot(dx, dy) > 3 {
+                dragging = true
+                dragHandle?.onDrag()
+            }
+            if dragging { setFrameOrigin(NSPoint(x: grab.origin.x + dx, y: grab.origin.y + dy)) }
+            return
+        case .leftMouseUp:
+            let moved = dragging
+            grab = nil
+            dragging = false
+            if moved {
+                // Ends the click far from any button, so letting go after a drag doesn't press one.
+                if let up = NSEvent.mouseEvent(with: .leftMouseUp, location: NSPoint(x: -9999, y: -9999),
+                                               modifierFlags: [], timestamp: event.timestamp, windowNumber: windowNumber,
+                                               context: nil, eventNumber: event.eventNumber, clickCount: 1, pressure: 0) {
+                    super.sendEvent(up)
+                }
+                return
+            }
+        default: break
+        }
+        super.sendEvent(event)
+    }
 }
 
 /// Anything that lives in the card stack.
@@ -266,7 +309,7 @@ func makeCardPanel(size: NSSize, glass: Bool = false) -> LensPanel {
     panel.level = .floating
     panel.titleVisibility = .hidden
     panel.titlebarAppearsTransparent = true
-    panel.isMovableByWindowBackground = true
+    panel.isMovable = false   // LensPanel moves itself, by its header
     panel.hidesOnDeactivate = false
     panel.isReleasedWhenClosed = false
     panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
@@ -764,6 +807,7 @@ final class LensController {
             .map { $0 is WebCard ? "preview" : "card" }
     }
 
+    func debugTopPreview() -> WebCard? { cards.last(where: { $0 is WebCard }) as? WebCard }
     /// For the debug harness: the topmost lookup card.
     func debugTopCard() -> LensCard? { cards.last(where: { $0 is LensCard }) as? LensCard }
 
@@ -873,9 +917,11 @@ struct WindowDragArea: NSViewRepresentable {
 
     final class DragView: NSView {
         var onDrag: () -> Void = {}
-        override func mouseDown(with event: NSEvent) {
-            onDrag()
-            window?.performDrag(with: event)
+        override var mouseDownCanMoveWindow: Bool { false }
+        override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            (window as? LensPanel)?.dragHandle = self
         }
         override func resetCursorRects() {
             addCursorRect(bounds, cursor: .openHand)
